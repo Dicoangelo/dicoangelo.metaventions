@@ -544,45 +544,48 @@ Dico's work includes workshop-paper coauthorship and AI-assisted implementation 
 
 ---
 
-## The 150+ Event Network
+## The 240+ Event Network
 
 ### AI & Research
-- **NeurIPS 2025** (premier ML conference)
-- AI Collective Detroit
-- AI Friends Toronto
-- Thermo AI Meetup
+- **NeurIPS 2025 & 2026 (Sydney)** (accepted LP4FM workshop poster #114 scheduled Dec 12, 2026)
+- The Hinton Lectures 2026 (Toronto)
+- Google Cloud Agents for Impact Hackathon (Toronto, Oct 2026)
+- Swarm Alignment Hackathon & LLM Formal Verification (Trajectory Labs, Toronto, Nov 2026)
+- Toronto Agentics Foundation (OneEleven) & Toronto Physical AI Workshop (Nebius x Voxel51, U of T)
+- Mindstone AI Toronto, AI Collective Detroit, AI Friends Toronto, Thermo AI Meetup
 
-### Builder Communities
-- Builder Series NYC (monthly)
-- Detroit Blockchain (15+ events, community leader)
-- Tavern Cohorts (application-only)
-- Web3 Toronto (every few months)
+### Builder & Partner Communities
+- Partnership Leaders Catalyst (Chicago 2024, Seattle 2025, Toronto & NYC 2026)
+- AWS Summit Toronto (2024 & 2026), AWS Summit LA (2024), The GTM Garage (MaRS Waterfront)
+- DMZ & Black Founders Network (Black Innovation Summit 2026, BFN Demo Day, Tech & Tax)
+- Detroit Blockchain Collective (30+ Detroit events) & Mass Fintech Hub (Bentley Bootcamp 2026)
+- Builder Series NYC (monthly), Tavern Cohorts (application-only), Web3 Toronto
 
 ### Conferences
+- Blockchain Futurist Conference / Canada Crypto Week (2024, 2025, 2026) & Cayman-Canada Summit
+- SecTor 2026 & OMNI PULSE TECH 2026 (Toronto)
+- Miami Art Basel / Miami Hack Week & NFT NYC
 - Capital Factory (Austin)
-- Miami Art Basel / Miami Hack Week
-- NFT NYC
-- Blockchain Futurist / EthToronto
 
 ### Investor Access
 - CoinFund (attended several events)
-- Pompliano Christmas Party (invited)
-- BitAngels network
-- Family Office Forums
+- Healthcare Family Office Leadership in AI Innovation (Southampton, Aug 2026) & Family Office Forums
+- Pompliano Christmas Party (invited) & BitAngels network
 
-**Geographic Presence:**
-- Miami (40+ events), Primary hub
-- Detroit (20+ events), Community leader
-- NYC (15+ events), Founder network
-- Toronto (15+ events), Canadian tech
+**Geographic Presence (2019-Nov 2026):**
+- Toronto (50+ events), Primary active hub (2026)
+- Miami (40+ events), Web3 & investor hub
+- Detroit (30+ events), Community leader
+- NYC (18+ events), Founder & Catalyst network
 - SF Bay (5+ events), Enterprise AI
-- International: Monaco, Hamptons, Cannes
+- Hamptons (4+ events) & Boston (2+ events)
+- International: Monaco, Cannes, Sydney (NeurIPS 2026 upcoming Dec)
 
 **Why This Matters:**
-- **Learning Network:** Access to frontier research discussions
-- **Pattern Recognition:** Cross-pollinate ideas across domains
-- **Credibility:** Invited to exclusive events (Pompliano, Family Offices)
-- **Community Leadership:** Detroit Blockchain leader (20+ events)
+- **Learning Network:** Direct proximity to frontier AI research, hackathons, and enterprise GTM operators
+- **Pattern Recognition:** Cross-pollinate ideas across AI, partnerships, fintech, and capital markets
+- **Credibility:** Consistent multi-year presence across vetted founder, partner, and investor rooms
+- **Community Leadership:** Active participant and mentor across Toronto, Detroit, and Boston fintech/AI ecosystems
 
 ---
 

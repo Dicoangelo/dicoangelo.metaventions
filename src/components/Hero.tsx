@@ -77,7 +77,7 @@ export default function Hero() {
           <div className="relative w-32 h-32 mx-auto rounded-full overflow-hidden border-4 border-[#6366f1] glow shadow-2xl">
             <Image
               src="/headshot.jpg"
-              alt="Dico Angelo — Revenue Technology Manager at EZRA"
+              alt="Dico Angelo - Revenue Technology Manager at EZRA"
               fill
               className="object-cover"
               priority

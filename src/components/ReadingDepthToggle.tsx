@@ -3,7 +3,7 @@
 import { useReadingDepth, type ReadingDepth } from "./ReadingDepthProvider";
 
 const options: { value: ReadingDepth; label: string; title: string }[] = [
-  { value: "skim", label: "Skim", title: "Titles only — fastest scan" },
+  { value: "skim", label: "Skim", title: "Titles only, fastest scan" },
   { value: "standard", label: "Standard", title: "Titles + summaries (default)" },
   { value: "deep", label: "Deep", title: "Everything expanded" },
 ];
@@ -79,7 +79,7 @@ export function ReadingDepthToggleMobile() {
       onClick={() => setDepth(next())}
       className="md:hidden inline-flex items-center gap-1.5 h-9 px-2.5 rounded-lg border border-[var(--border)] bg-[var(--card)]/40 text-[10px] font-semibold uppercase tracking-wider text-[var(--foreground)]/80 hover:text-[#6366f1] hover:border-[#6366f1] transition-colors"
       aria-label={`Reading depth: ${depth}. Tap to cycle.`}
-      title={`Reading depth: ${depth} — tap to cycle`}
+      title={`Reading depth: ${depth} (tap to cycle)`}
     >
       <span className="flex items-end gap-[2px]" aria-hidden="true">
         <span className={`w-[3px] h-[6px] rounded-sm ${activeBars >= 1 ? "bg-[#6366f1]" : "bg-current opacity-30"}`} />

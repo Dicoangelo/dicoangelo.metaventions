@@ -616,14 +616,14 @@ export default function FrontierOpsAssessment() {
             {/* CTAs */}
             <div className="flex flex-col sm:flex-row gap-3">
               <Link
-                href="/#frontier-ops"
+                href="/#proof"
                 className={`inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold transition-all hover:scale-105 border ${
                   isLight
                     ? "border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100"
                     : "border-emerald-500/30 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20"
                 }`}
               >
-                <span>Read Dico’s self-assessment →</span>
+                <span>See experience in practice →</span>
               </Link>
               <p className={`self-center text-sm ${isLight ? "text-gray-500" : "text-gray-500"}`}>
                 Want to develop these skills? Start by giving your AI agent a task that surprises you.

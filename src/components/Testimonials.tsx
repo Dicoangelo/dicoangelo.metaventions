@@ -29,7 +29,7 @@ const testimonials: Testimonial[] = [
     author: "Dico Angelo",
     role: "Participant",
     company: "Partnership Leaders Catalyst 2026",
-    source: "Partner Ecosystem Summit — NYC & Toronto",
+    source: "Partner Ecosystem Summit (NYC & Toronto)",
     sourceUrl: "https://www.joincatalyst.com/catalyst26",
     avatar: "/headshot.jpg",
   },

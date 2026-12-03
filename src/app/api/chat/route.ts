@@ -17,8 +17,10 @@ const CHAT_FALLBACK_MODEL = process.env.DEEPSEEK_FALLBACK_MODEL || "deepseek-v4-
 // Lazy init Supabase for logging
 let supabase: ReturnType<typeof createClient> | null = null;
 function getSupabase() {
-  if (!supabase && process.env.SUPABASE_URL && process.env.SUPABASE_KEY) {
-    supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_KEY);
+  const url = process.env.SUPABASE_URL?.trim();
+  const key = process.env.SUPABASE_KEY?.trim();
+  if (!supabase && url && key) {
+    supabase = createClient(url, key);
   }
   return supabase;
 }

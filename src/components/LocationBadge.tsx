@@ -3,11 +3,13 @@
 interface LocationBadgeProps {
   city: string;
   count: string;
+  unit?: string;
   role: string;
   isLight: boolean;
 }
 
-export function LocationBadge({ city, count, role, isLight }: LocationBadgeProps) {
+export function LocationBadge({ city, count, unit = "events", role, isLight }: LocationBadgeProps) {
+  const countLabel = unit ? `${count} ${unit}` : count;
   return (
     <div
       className={`px-3.5 py-2.5 rounded-xl border text-center backdrop-blur-sm transition-all hover:-translate-y-0.5 ${
@@ -23,7 +25,7 @@ export function LocationBadge({ city, count, role, isLight }: LocationBadgeProps
         className="text-[11px] font-bold text-[#6366f1] tabular-nums mt-0.5"
         style={{ fontFamily: "var(--font-jetbrains-mono, 'JetBrains Mono', ui-monospace, monospace)" }}
       >
-        {count} events
+        {countLabel}
       </div>
       <div className={`text-[10px] mt-0.5 ${isLight ? "text-gray-500" : "text-[#737373]"}`}>{role}</div>
     </div>

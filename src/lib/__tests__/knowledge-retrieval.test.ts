@@ -29,7 +29,7 @@ function databaseRows(rows: unknown[]) {
 beforeEach(() => {
   // Review expiry is part of eligibility. Tests must not depend on the machine date.
   vi.useFakeTimers({ toFake: ["Date"] });
-  vi.setSystemTime(new Date("2026-10-01T12:00:00Z"));
+  vi.setSystemTime(new Date("2026-11-21T12:00:00Z"));
   vi.stubEnv("SUPABASE_URL", "");
   vi.stubEnv("SUPABASE_KEY", "");
   vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("Unexpected network call")));
@@ -103,6 +103,18 @@ describe("reviewed knowledge for visitor questions", () => {
   });
 
   it.each([
+    "What events and conferences have you attended in 2026?",
+    "Which Toronto hackathons and meetups have you been to?",
+  ])("retrieves the indexed events network for %s", async (question) => {
+    const result = await getPublicKnowledgeContext(question);
+    expect(result.status).toBe("ready");
+    expect(result.sources[0].slug).toBe("community-events-network");
+    expect(result.context).toContain("240+ industry events");
+    expect(result.context).toContain("Toronto (50+ events");
+    expect(result.context).toContain("Swarm Alignment Hackathon");
+  });
+
+  it.each([
     "What is your salary?",
     "What is your favorite food?",
     "Do you have a security clearance?",
@@ -159,7 +171,7 @@ describe("database review boundaries before ranking", () => {
   });
 
   it("stops serving the local fallback after the review deadline", async () => {
-    vi.setSystemTime(new Date("2026-12-30T00:00:00Z"));
+    vi.setSystemTime(new Date("2027-02-28T00:00:00Z"));
     expect(await getPublicKnowledgeContext("What is the current EZRA role?")).toEqual({
       context: "",
       sources: [],

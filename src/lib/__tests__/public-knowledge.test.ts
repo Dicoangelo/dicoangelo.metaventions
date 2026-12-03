@@ -13,22 +13,25 @@ describe("reviewed public knowledge", () => {
     expect(entries.every((entry) => entry.id === entry.slug)).toBe(true);
     expect(rankPublicKnowledge("current role EZRA", entries)[0].slug).toBe("current-role-ezra");
     expect(rankPublicKnowledge("NeurIPS LP4FM burstiness accepted poster", entries)[0].slug).toBe("research-burstiness-lp4fm-2026");
+    expect(rankPublicKnowledge("Toronto events hackathons Luma conferences", entries)[0].slug).toBe("community-events-network");
   });
   it("rejects private, unreviewed, expired, altered and independently rewritten metadata", async () => {
     const [entry] = await local();
     for (const change of [{ visibility: "private" }, { status: "pending" }, { review_after: "2026-09-01" }, { reviewed_at: "2999-01-01" }, { content: "Fabricated result" }, { title: "Fabricated title" }, { summary: "Fabricated metric" }, { source_refs: [] }, { content_hash: "wrong" }]) {
       expect(isEligiblePublicKnowledge({ ...entry, ...change })).toBe(false);
     }
-    expect(isEligiblePublicKnowledge(entry, Date.parse("2027-01-01"))).toBe(false);
+    expect(isEligiblePublicKnowledge(entry, Date.parse("2027-03-01"))).toBe(false);
   });
   it("binds database dates, content and metadata to the current local review manifest", async () => {
     const entries = await local();
-    vi.stubEnv("SUPABASE_URL", "https://db.example"); vi.stubEnv("SUPABASE_KEY", "test");
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => [
-      { ...entries[0], reviewed_at: "2026-10-01T00:00:00+00:00", review_after: "2026-12-30T00:00:00+00:00" },
+    vi.stubEnv("SUPABASE_URL", "https://db.example\n"); vi.stubEnv("SUPABASE_KEY", "test\n");
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => [
+      { ...entries[0], reviewed_at: "2026-11-21T00:00:00+00:00", review_after: "2027-02-28T00:00:00+00:00" },
       { ...entries[1], summary: "Unreviewed summary" },
-    ] }));
+    ] });
+    vi.stubGlobal("fetch", fetchMock);
     expect((await getPublicKnowledgeEntries()).map((entry) => entry.slug)).toEqual([entries[0].slug]);
+    expect(String(fetchMock.mock.calls[0][0])).toMatch(/^https:\/\/db\.example\/rest\/v1\/portfolio_knowledge/);
   });
   it("keeps database quarantines effective and uses reviewed fallback only on unavailable service", async () => {
     vi.stubEnv("SUPABASE_URL", "https://db.example"); vi.stubEnv("SUPABASE_KEY", "test");

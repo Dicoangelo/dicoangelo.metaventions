@@ -21,10 +21,7 @@ import { ProofSection } from "@/components/sections/ProofSection";
 import { MidCTA } from "@/components/sections/MidCTA";
 import { ArenaSection } from "@/components/sections/ArenaSection";
 import { ContactSection } from "@/components/sections/ContactSection";
-import { UCWInsightsSection } from "@/components/sections/UCWInsightsSection";
 import { BridgeSection } from "@/components/sections/BridgeSection";
-import { FrontierOpsScore } from "@/components/sections/FrontierOpsScore";
-import { GoMotionSection } from "@/components/sections/GoMotionSection";
 import { ClientShowcase } from "@/components/sections/ClientShowcase";
 import { InTheFieldSection } from "@/components/sections/InTheFieldSection";
 import { DeepDivePivot } from "@/components/sections/DeepDivePivot";
@@ -89,7 +86,7 @@ export default function OriginalHome() {
       observer?.disconnect();
       frame = requestAnimationFrame(() => {
         const fragment = window.location.hash.slice(1);
-        const id = fragment === "ucw-insights" ? "systems" : fragment === "top" ? "in-the-field" : fragment;
+        const id = fragment === "ucw-insights" || fragment === "systems" ? "projects" : fragment === "top" ? "in-the-field" : fragment;
         const target = id ? document.getElementById(id) : null;
         if (!target) return;
         const align = () => {
@@ -164,22 +161,13 @@ export default function OriginalHome() {
       {/* Bridge Section - Partner + AI dual language positioning */}
       <BridgeSection isLight={isLight} />
 
-      {/* Frontier Operations Score */}
-      <FrontierOpsScore isLight={isLight} />
-
-      {/* GoMotion Case Study */}
-      <GoMotionSection isLight={isLight} />
-
       <ProofSection isLight={isLight} />
 
-      {/* Deep-dive pivot — fills the Proof→MidCTA gap with subpage navigation */}
+      {/* Deep-dive pivot - fills the Proof to MidCTA gap with subpage navigation */}
       <DeepDivePivot isLight={isLight} />
 
-      {/* Mid-page repeat CTA — don't make them wait for the footer */}
+      {/* Mid-page repeat CTA */}
       <MidCTA isLight={isLight} />
-
-      {/* UCW Cognitive Insights */}
-      <UCWInsightsSection isLight={isLight} />
 
       {/* Logo Wall */}
       <LogoWall animated={true} />

@@ -1,55 +1,53 @@
 "use client";
 
+import { useState } from "react";
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { WorldCard } from "@/components/WorldCard";
 import { LocationBadge } from "@/components/LocationBadge";
 import { useReadingDepth } from "@/components/ReadingDepthProvider";
+import {
+  ARENA_CIRCLES,
+  ARENA_MEANINGS,
+  ARENA_WORLDS,
+  EVENTS_OVERVIEW,
+  INDEXED_2026_EVENTS,
+  LOCATION_PRESENCE,
+  UPCOMING_CONFIRMED_EVENTS,
+  type EventCategory,
+} from "@/content/events";
 
 interface ArenaSectionProps {
   isLight: boolean;
 }
 
-const CIRCLES = [
-  {
-    title: "Investor Networks",
-    items: [
-      { name: "CoinFund", note: "Attended several events, Jake Brukhman's network" },
-      { name: "Pompliano", note: "Invited to annual Christmas party" },
-      { name: "BitAngels", note: "Angel investor network access" },
-      { name: "Maja Vujinovic", note: "OGroup MD, FinTech/Digital Assets" },
-    ],
-  },
-  {
-    title: "Builder Communities",
-    items: [
-      { name: "Detroit Blockchain", note: "15+ events, community leader" },
-      { name: "AI Collective Detroit", note: "Active builder participant" },
-      { name: "Web3 Toronto", note: "Conference, every few months" },
-      { name: "AI Friends Toronto", note: "Research community" },
-    ],
-  },
-  {
-    title: "Exclusive Access",
-    items: [
-      { name: "Tavern Cohorts", note: "Application-only founder programs" },
-      { name: "Jeremy Piven events", note: "Delmonico's, Legacy series" },
-      { name: "Hamptons Legacy", note: "Invitation" },
-      { name: "Health Board Advisors", note: "Mastermind member" },
-    ],
-  },
+const CATEGORIES: ("All" | EventCategory)[] = [
+  "All",
+  "AI & Research",
+  "Partnerships & GTM",
+  "Founders & Capital",
+  "Web3 & Fintech",
+  "Community",
 ];
 
-const MEANINGS = [
-  { title: "Cross-Cultural Fluency", body: "Comfortable with artists, researchers, executives, investors, and founders. Can translate between worlds." },
-  { title: "Early Adopter Pattern", body: "AI events in Feb 2023 — before the boom. Sees what's coming, positions early." },
-  { title: "Relationship Over Transaction", body: "Same communities for 3+ years. Builder Series, Detroit Blockchain, Blockchain Collective — consistent presence." },
-  { title: "Community Builder", body: "Not just attending — contributing. Education workshops, local scene building, advocacy." },
-];
+function formatShortDate(iso: string): string {
+  const [year, month, day] = iso.split("-").map(Number);
+  const names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  return `${names[(month || 1) - 1]} ${day}, ${year}`;
+}
 
 export function ArenaSection({ isLight }: ArenaSectionProps) {
   const { depth } = useReadingDepth();
   const showSummary = depth !== "skim";
   const showDeep = depth === "deep";
+  const [showFullLog, setShowFullLog] = useState(false);
+  const [activeCategory, setActiveCategory] = useState<"All" | EventCategory>("All");
+
+  const filtered2026 =
+    activeCategory === "All"
+      ? INDEXED_2026_EVENTS
+      : INDEXED_2026_EVENTS.filter((event) => event.category === activeCategory);
+
+  const visibleEvents = showFullLog || showDeep ? filtered2026 : filtered2026.slice(0, 8);
 
   return (
     <AnimatedSection id="arena" className="relative py-24 px-6">
@@ -76,42 +74,190 @@ export function ArenaSection({ isLight }: ArenaSectionProps) {
           </p>
           {showSummary && (
             <p className={`mt-5 max-w-2xl mx-auto text-[15px] leading-relaxed ${isLight ? "text-gray-600" : "text-[#a3a3a3]"}`}>
-              150+ events across 8 cities over 7 years. Not just attending — building relationships, contributing to communities, and moving between worlds that rarely overlap.
+              {EVENTS_OVERVIEW.totalCatalogued} catalogued events across {EVENTS_OVERVIEW.citiesLabel} over {EVENTS_OVERVIEW.yearsLabel} ({EVENTS_OVERVIEW.dateRange}). Building long-term relationships across AI research, GTM partnerships, founder rooms, and developer communities.
             </p>
           )}
         </div>
 
         {/* Worlds */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-16">
-          <WorldCard
-            title="Art & Culture"
-            events="3 consecutive Art Basel Miami"
-            insight="Where collectors, artists, VCs, and visionaries collide. Understanding taste, aesthetics, and the creative economy."
-            highlights={["BitBasel", "Kaliner Gallery", "Superchief NFT"]}
-            isLight={isLight}
-          />
-          <WorldCard
-            title="Global Finance"
-            events="F1: Miami, Monaco, Montreal"
-            insight="The paddock, not the grandstand. International mobility and comfort in high-context environments."
-            highlights={["Hamptons Legacy", "Family Office Forums", "Accredited Investor Roundtables"]}
-            isLight={isLight}
-          />
-          <WorldCard
-            title="Founder Networks"
-            events="Builder Series NYC (monthly)"
-            insight="Not transactional networking. Consistent presence, real relationships, mutual support over years."
-            highlights={["Tavern Cohorts", "CoinFund Miami", "Startup Detroit"]}
-            isLight={isLight}
-          />
-          <WorldCard
-            title="Frontier Research"
-            events="NeurIPS 2025"
-            insight="Where papers become products. Proximity to the researchers pushing boundaries."
-            highlights={["Thermo AI Meetup", "NVIDIA DGX Spark", "AWS Builder Loft"]}
-            isLight={isLight}
-          />
+          {ARENA_WORLDS.map((world) => (
+            <WorldCard
+              key={world.title}
+              title={world.title}
+              events={world.events}
+              insight={world.insight}
+              highlights={world.highlights}
+              isLight={isLight}
+            />
+          ))}
         </div>
+
+        {/* Geo */}
+        {showSummary && (
+          <div className="mb-16">
+            <h3 className={`text-center text-[12px] font-semibold uppercase tracking-[0.18em] mb-6 ${isLight ? "text-gray-500" : "text-[#737373]"}`}>
+              Geographic presence
+            </h3>
+            <div className="flex flex-wrap justify-center gap-2.5">
+              {LOCATION_PRESENCE.map((loc) => (
+                <LocationBadge
+                  key={loc.city}
+                  city={loc.city}
+                  count={loc.count}
+                  unit={loc.unit}
+                  role={loc.role}
+                  isLight={isLight}
+                />
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Indexed 2026 Events Log */}
+        {showSummary && (
+          <div className="mb-16">
+            <div className="text-center mb-6">
+              <h3 className={`text-[12px] font-semibold uppercase tracking-[0.18em] ${isLight ? "text-gray-500" : "text-[#737373]"}`}>
+                2026 Indexed Events ({INDEXED_2026_EVENTS.length} verified entries, updated Dec 2026)
+              </h3>
+              <p className={`mt-2 text-[12.5px] ${isLight ? "text-gray-500" : "text-[#8a8a8a]"}`}>
+                Reconciled from Luma, Eventbrite, and calendar confirmations. Upcoming NeurIPS 2026 Sydney sessions are listed separately below.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap justify-center gap-1.5 mb-6" role="group" aria-label="Filter 2026 events by category">
+              {CATEGORIES.map((category) => {
+                const isActive = activeCategory === category;
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    aria-pressed={isActive}
+                    onClick={() => setActiveCategory(category)}
+                    className={`px-3 py-1.5 rounded-full text-[11.5px] font-medium border transition-colors ${
+                      isActive
+                        ? "bg-[#6366f1] border-[#6366f1] text-white"
+                        : isLight
+                        ? "bg-white/70 border-gray-200 text-gray-600 hover:border-[#6366f1]/40"
+                        : "bg-white/[0.03] border-white/[0.08] text-[#a3a3a3] hover:border-[#6366f1]/40"
+                    }`}
+                  >
+                    {category}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              {visibleEvents.map((event) => (
+                <div
+                  key={`${event.date}-${event.title}`}
+                  className={`p-4 rounded-xl border backdrop-blur-sm transition-colors ${
+                    isLight
+                      ? "bg-white/75 border-gray-200/80 hover:border-[#6366f1]/35"
+                      : "bg-white/[0.025] border-white/[0.07] hover:border-[#6366f1]/35"
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className={`text-[13px] font-semibold leading-snug ${isLight ? "text-gray-900" : "text-white"}`}>
+                        {event.title}
+                      </p>
+                      <p className={`text-[11.5px] mt-1 ${isLight ? "text-gray-600" : "text-[#a3a3a3]"}`}>
+                        {event.city} · {event.venue}
+                      </p>
+                    </div>
+                    <span
+                      className={`shrink-0 text-[10.5px] font-mono tabular-nums px-2 py-0.5 rounded-md ${
+                        isLight ? "bg-indigo-50 text-indigo-700" : "bg-[#6366f1]/15 text-[#a5b4fc]"
+                      }`}
+                    >
+                      {formatShortDate(event.date)}
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-1.5 mt-2.5">
+                    <span
+                      className={`text-[10px] px-2 py-0.5 rounded font-medium ${
+                        isLight ? "bg-gray-100 text-gray-700" : "bg-white/[0.05] text-[#a3a3a3]"
+                      }`}
+                    >
+                      {event.category}
+                    </span>
+                    <span
+                      className={`text-[10px] px-2 py-0.5 rounded font-medium ${
+                        isLight ? "bg-emerald-50 text-emerald-700" : "bg-emerald-500/10 text-emerald-300"
+                      }`}
+                    >
+                      {event.status}
+                    </span>
+                    <span className={`text-[10px] ${isLight ? "text-gray-400" : "text-[#666666]"}`}>
+                      via {event.source}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {!showDeep && filtered2026.length > 8 && (
+              <div className="mt-6 text-center">
+                <button
+                  type="button"
+                  aria-expanded={showFullLog}
+                  onClick={() => setShowFullLog(!showFullLog)}
+                  className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border text-[12.5px] font-medium transition-colors ${
+                    isLight
+                      ? "border-indigo-300 text-indigo-700 hover:bg-indigo-50"
+                      : "border-indigo-500/40 text-indigo-300 hover:bg-indigo-500/10"
+                  }`}
+                >
+                  {showFullLog
+                    ? "Show recent highlights"
+                    : `Show all ${filtered2026.length} indexed 2026 events`}
+                </button>
+              </div>
+            )}
+
+            {/* Upcoming Confirmed Schedule (Dec 2026 NeurIPS Sydney) */}
+            {(showFullLog || showDeep) && (
+              <div className="mt-10">
+                <h4 className={`text-center text-[11.5px] font-semibold uppercase tracking-[0.18em] mb-4 ${isLight ? "text-gray-500" : "text-[#737373]"}`}>
+                  Upcoming Confirmed Schedule (Dec 2026 · NeurIPS Sydney &amp; Toronto)
+                </h4>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                  {UPCOMING_CONFIRMED_EVENTS.map((event) => (
+                    <div
+                      key={`upcoming-${event.date}-${event.title}`}
+                      className={`p-3.5 rounded-xl border border-dashed backdrop-blur-sm ${
+                        isLight
+                          ? "bg-indigo-50/40 border-indigo-200"
+                          : "bg-[#6366f1]/[0.05] border-[#6366f1]/25"
+                      }`}
+                    >
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0">
+                          <p className={`text-[12.5px] font-semibold leading-snug ${isLight ? "text-gray-900" : "text-white"}`}>
+                            {event.title}
+                          </p>
+                          <p className={`text-[11px] mt-1 ${isLight ? "text-gray-600" : "text-[#a3a3a3]"}`}>
+                            {event.city} · {event.venue}
+                          </p>
+                        </div>
+                        <span
+                          className={`shrink-0 text-[10px] font-mono tabular-nums px-2 py-0.5 rounded-md ${
+                            isLight ? "bg-amber-100 text-amber-800" : "bg-amber-500/15 text-amber-300"
+                          }`}
+                        >
+                          {formatShortDate(event.date)}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
 
         {/* Circles */}
         {showDeep && (
@@ -120,7 +266,7 @@ export function ArenaSection({ isLight }: ArenaSectionProps) {
               Circles &amp; access
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              {CIRCLES.map((circle) => (
+              {ARENA_CIRCLES.map((circle) => (
                 <div
                   key={circle.title}
                   className={`p-5 rounded-2xl border backdrop-blur-sm ${
@@ -150,25 +296,6 @@ export function ArenaSection({ isLight }: ArenaSectionProps) {
           </div>
         )}
 
-        {/* Geo */}
-        {showSummary && (
-          <div className="mb-16">
-            <h3 className={`text-center text-[12px] font-semibold uppercase tracking-[0.18em] mb-6 ${isLight ? "text-gray-500" : "text-[#737373]"}`}>
-              Geographic presence
-            </h3>
-            <div className="flex flex-wrap justify-center gap-2.5">
-              <LocationBadge city="Miami" count="40+" role="Primary Hub" isLight={isLight} />
-              <LocationBadge city="Detroit" count="20+" role="Community Leader" isLight={isLight} />
-              <LocationBadge city="NYC" count="15+" role="Founder Network" isLight={isLight} />
-              <LocationBadge city="Toronto" count="15+" role="Canadian Tech" isLight={isLight} />
-              <LocationBadge city="San Francisco" count="5+" role="Enterprise AI" isLight={isLight} />
-              <LocationBadge city="Monaco" count="F1" role="International" isLight={isLight} />
-              <LocationBadge city="Hamptons" count="3+" role="Investor Circuit" isLight={isLight} />
-              <LocationBadge city="Cannes" count="1" role="Global Summit" isLight={isLight} />
-            </div>
-          </div>
-        )}
-
         {/* Meaning */}
         {showDeep && (
           <div
@@ -182,10 +309,10 @@ export function ArenaSection({ isLight }: ArenaSectionProps) {
               style={{ background: "linear-gradient(90deg, transparent 0%, rgba(99,102,241,0.7) 50%, transparent 100%)" }}
             />
             <h3 className={`text-center text-[14px] font-semibold mb-6 tracking-tight ${isLight ? "text-gray-900" : "text-white"}`}>
-              What 150+ events actually means
+              What {EVENTS_OVERVIEW.totalCatalogued} events actually means
             </h3>
             <div className="grid md:grid-cols-2 gap-x-8 gap-y-5">
-              {MEANINGS.map((m) => (
+              {ARENA_MEANINGS.map((m) => (
                 <div key={m.title}>
                   <p className={`text-[10.5px] font-semibold uppercase tracking-[0.14em] mb-1.5 ${isLight ? "text-[#6366f1]/80" : "text-[#818cf8]"}`}>
                     {m.title}

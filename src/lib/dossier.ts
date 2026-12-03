@@ -30,6 +30,8 @@ const SEARCH_ALIASES: Record<string, string> = {
   "current-role-ezra": "current job employer title",
   "career-contentsquare": "partner alliance marketplace pipeline",
   "career-rocket-mortgage-canada": "edison mortgage rocket",
+  "career-mentoring-community": "mentor mentoring mass fintech hub bentley catalyst volunteer",
+  "community-events-network": "event events conference conferences meetup meetups hackathon hackathons luma eventbrite toronto miami detroit nyc sydney hamptons arena community network summit futurist catalyst hinton",
   "project-career-board": "career coach coaching careercoach resume job hiring build demo",
   "project-partnership-graph": "partner partnership graph demo build",
   "project-researchgravity": "research gravity researchgravity build",
@@ -60,7 +62,7 @@ function localEntries(): PublicKnowledgeEntryRecord[] {
 
 /** A bounded database read; outage fallback uses the same dated reviewed pack, never a legacy table. */
 export async function getPublicKnowledgeEntries(): Promise<PublicKnowledgeEntryRecord[]> {
-  const url = process.env.SUPABASE_URL, key = process.env.SUPABASE_KEY;
+  const url = process.env.SUPABASE_URL?.trim(), key = process.env.SUPABASE_KEY?.trim();
   if (!url || !key) return localEntries();
   try {
     const response = await fetch(`${url.replace(/\/$/, "")}/rest/v1/portfolio_knowledge?select=slug,title,category,content,summary,source_refs,content_hash,reviewed_at,review_after,visibility,status,revision&order=slug&limit=${Math.max(100, PUBLIC_KNOWLEDGE_ENTRIES.length)}`, {

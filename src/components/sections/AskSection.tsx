@@ -25,7 +25,7 @@ export function AskSection({ isLight }: AskSectionProps) {
           <h2 className="text-3xl font-bold mb-4">Ask Me Anything</h2>
           {showSummary && (
             <p className={isLight ? 'text-gray-600' : 'text-[#737373]'}>
-              Ask about my current role, experience, or independent projects — by voice or text.
+              Ask about my current role, experience, or independent projects, by voice or text.
             </p>
           )}
         </div>

@@ -56,8 +56,9 @@ const projects: Project[] = [
       "Accepted title: Can Prompting Reliably Close the Sentence-Length Dispersion Gap?",
       "NeurIPS 2026 LP4FM workshop · Accept (Poster) · Submission #114"
     ],
-    github: "https://github.com/Dicoangelo",
+    github: "https://github.com/burstiness-engine/sentence-length-dispersion",
     source: { label: "OpenReview paper", url: "https://openreview.net/forum?id=1E20ig92Zi" },
+    demo: "https://burstiness-research.metaventionsai.com",
     loc: "Accepted workshop poster"
   },
   {
@@ -152,9 +153,9 @@ const projects: Project[] = [
     ],
     techStack: ["AI-Directed Build", "Multi-Agent Systems", "DQ-Weighted Voting", "Vitest"],
     papers: [
-      "arXiv:2511.15755 — Drammeh; withdrawn Aug 31, 2026",
-      "arXiv:2511.13193 — Agent Auctions (DALA)",
-      "arXiv:2508.17536 — Voting vs Debate"
+      "arXiv:2511.15755: Drammeh (withdrawn Aug 31, 2026)",
+      "arXiv:2511.13193: Agent Auctions (DALA)",
+      "arXiv:2508.17536: Voting vs Debate"
     ],
     github: "https://github.com/Dicoangelo",
     demo: "https://app.metaventionsai.com",
