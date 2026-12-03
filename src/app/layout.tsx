@@ -32,11 +32,20 @@ export const metadata: Metadata = {
     url: SITE_URL,
     siteName: "Dico Angelo",
     locale: "en_CA",
+    images: [
+      {
+        url: "/og-founder-black-amethyst.png",
+        width: 1200,
+        height: 630,
+        alt: "Dico Angelo, Founder, Metaventions AI",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: PROFILE_TITLE,
     description: PROFILE_DESCRIPTION,
+    images: ["/og-founder-black-amethyst.png"],
   },
   robots: { index: true, follow: true },
 };
@@ -52,7 +61,9 @@ const personSchema = {
   nationality: "Canadian",
   sameAs: [
     "https://github.com/Dicoangelo",
-    "https://www.linkedin.com/in/dico-angelo/"
+    "https://www.linkedin.com/in/dico-angelo/",
+    "https://www.metaventionsai.com",
+    "https://x.com/dicoangelo"
   ],
   knowsAbout: [
     "Multi-Agent Systems",

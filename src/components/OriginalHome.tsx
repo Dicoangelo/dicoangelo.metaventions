@@ -28,6 +28,8 @@ import { GoMotionSection } from "@/components/sections/GoMotionSection";
 import { ClientShowcase } from "@/components/sections/ClientShowcase";
 import { InTheFieldSection } from "@/components/sections/InTheFieldSection";
 import { DeepDivePivot } from "@/components/sections/DeepDivePivot";
+import { BlackAmethystIdentitySection } from "@/components/BlackAmethystIdentitySection";
+import { MetaventionsConstellation } from "@/components/MetaventionsConstellation";
 
 // Loading skeletons
 import { JDAnalyzerSkeleton } from "@/components/LoadingSkeletons";
@@ -174,6 +176,12 @@ export default function OriginalHome() {
 
       {/* Deep-dive pivot — fills the Proof→MidCTA gap with subpage navigation */}
       <DeepDivePivot isLight={isLight} />
+
+      {/* Black Amethyst identity: living portrait, brand film, agent fleet */}
+      <BlackAmethystIdentitySection isLight={isLight} />
+
+      {/* Cross-links across the Metaventions properties */}
+      <MetaventionsConstellation isLight={isLight} />
 
       {/* Mid-page repeat CTA — don't make them wait for the footer */}
       <MidCTA isLight={isLight} />

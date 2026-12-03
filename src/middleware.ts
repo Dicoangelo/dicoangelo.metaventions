@@ -11,6 +11,7 @@ export function middleware(request: NextRequest) {
     style-src 'self' 'unsafe-inline' https:;
     img-src 'self' blob: data: https:;
     font-src 'self' data: https:;
+    media-src 'self' blob: https://grokbot-command-mcp.vercel.app;
     object-src 'none';
     base-uri 'self';
     form-action 'self';
