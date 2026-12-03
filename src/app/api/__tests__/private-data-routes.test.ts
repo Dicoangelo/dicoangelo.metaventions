@@ -3,12 +3,12 @@ import { hashSync } from "bcryptjs";
 import { ADMIN_SESSION_COOKIE, ADMIN_SESSION_DURATION, createAdminSession } from "@/lib/admin-auth";
 
 const mocks = vi.hoisted(() => ({
-  getSupabase: vi.fn(),
+  getFirestore: vi.fn(),
   getPublicKnowledgeEntries: vi.fn(),
   listArtifacts: vi.fn(), getArtifact: vi.fn(), createArtifact: vi.fn(),
   updateArtifact: vi.fn(), deleteArtifact: vi.fn(), rechunkArtifact: vi.fn(),
 }));
-vi.mock("@/lib/supabase-server", () => ({ getSupabase: mocks.getSupabase }));
+vi.mock("@/lib/firestore-server", () => ({ getFirestore: mocks.getFirestore }));
 vi.mock("@/lib/dossier", () => ({ getPublicKnowledgeEntries: mocks.getPublicKnowledgeEntries }));
 vi.mock("@/lib/artifacts", () => ({
   listArtifacts: mocks.listArtifacts, getArtifact: mocks.getArtifact,
@@ -130,7 +130,7 @@ describe("private data authorization", () => {
     const forged = Buffer.from(`admin:${Date.now()}:attacker`).toString("base64");
     const expired = createAdminSession(Date.now() - ADMIN_SESSION_DURATION - 1);
     for (const cookie of ["", forged, expired]) expect((await call(cookie)).status).toBe(401);
-    expect(mocks.getSupabase).not.toHaveBeenCalled();
+    expect(mocks.getFirestore).not.toHaveBeenCalled();
     expect(mocks.getArtifact).not.toHaveBeenCalled();
     expect(mocks.createArtifact).not.toHaveBeenCalled();
     expect(mocks.updateArtifact).not.toHaveBeenCalled();
@@ -148,10 +148,9 @@ describe("private data authorization", () => {
   });
 
   it("allows a signed admin session to read analyses", async () => {
-    const query: Record<string, unknown> = {};
-    for (const method of ["from", "select", "order"]) query[method] = vi.fn(() => query);
-    query.range = vi.fn().mockResolvedValue({ data: [{ id }], error: null, count: 1 });
-    mocks.getSupabase.mockReturnValue(query);
+    const get = vi.fn().mockResolvedValue({ docs: [{ id, data: () => ({ id }) }] });
+    const orderBy = vi.fn(() => ({ get }));
+    mocks.getFirestore.mockReturnValue({ collection: vi.fn(() => ({ orderBy })) });
     const response = await listAnalyses(request("GET", createAdminSession()));
     expect(response.status).toBe(200);
     expect((await response.json()).analyses).toEqual([{ id }]);
@@ -159,16 +158,16 @@ describe("private data authorization", () => {
   });
 
   it("allows authenticated analysis updates while preserving the field allowlist", async () => {
-    const query: Record<string, unknown> = {};
-    const update = vi.fn(() => query);
-    for (const method of ["from", "eq", "select"]) query[method] = vi.fn(() => query);
-    query.update = update;
-    query.single = vi.fn().mockResolvedValue({ data: { id, is_starred: true }, error: null });
-    mocks.getSupabase.mockReturnValue(query);
+    const set = vi.fn().mockResolvedValue(undefined);
+    const get = vi.fn()
+      .mockResolvedValueOnce({ exists: true, id, data: () => ({ id }) })
+      .mockResolvedValueOnce({ exists: true, id, data: () => ({ id, is_starred: true }) });
+    const doc = vi.fn(() => ({ get, set }));
+    mocks.getFirestore.mockReturnValue({ collection: vi.fn(() => ({ doc })) });
     const response = await updateAnalysis(request("PATCH", createAdminSession(), {
       is_starred: true, fit_score: 100,
     }), context());
     expect(response.status).toBe(200);
-    expect(update).toHaveBeenCalledWith({ is_starred: true });
+    expect(set).toHaveBeenCalledWith({ is_starred: true }, { merge: true });
   });
 });

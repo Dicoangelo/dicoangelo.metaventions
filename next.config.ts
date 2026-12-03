@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 import { withSentryConfig } from "@sentry/nextjs";
 
 const nextConfig: NextConfig = {
+  serverExternalPackages: ["@google-cloud/firestore", "google-auth-library"],
+
   /* ===== PROGRESSIVE LOADING & PERFORMANCE ===== */
 
   // Image optimization

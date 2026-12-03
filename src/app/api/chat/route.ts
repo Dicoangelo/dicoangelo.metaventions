@@ -1,5 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
-import { createClient } from "@supabase/supabase-js";
+import { getFirestoreIfConfigured } from "@/lib/firestore-server";
 import { getPublicKnowledgeContext, type PublicKnowledgeSource } from "@/lib/dossier";
 import { chatRateLimit, getClientIdentifier, createRateLimitHeaders } from "@/lib/ratelimit";
 import { chatMessageSchema, validateRequest } from "@/lib/schemas";
@@ -13,17 +13,6 @@ const deepseek = new Anthropic({
 
 const CHAT_MODEL = process.env.DEEPSEEK_CHAT_MODEL || "deepseek-v4-pro";
 const CHAT_FALLBACK_MODEL = process.env.DEEPSEEK_FALLBACK_MODEL || "deepseek-v4-flash";
-
-// Lazy init Supabase for logging
-let supabase: ReturnType<typeof createClient> | null = null;
-function getSupabase() {
-  const url = process.env.SUPABASE_URL?.trim();
-  const key = process.env.SUPABASE_KEY?.trim();
-  if (!supabase && url && key) {
-    supabase = createClient(url, key);
-  }
-  return supabase;
-}
 
 export async function POST(request: Request) {
   let ragSource = 'verified-profile';
@@ -160,7 +149,7 @@ export async function POST(request: Request) {
         }
 
         // Log to Supabase after streaming completes (non-blocking)
-        logChatToSupabase({
+        logChatToFirestore({
           query,
           ragSource,
           retrievalTimeMs,
@@ -222,7 +211,7 @@ export async function POST(request: Request) {
 }
 
 /** Log the reviewed records used for each answer, without copying their bodies. */
-async function logChatToSupabase(data: {
+async function logChatToFirestore(data: {
   query: string;
   ragSource: string;
   retrievalTimeMs: number;
@@ -236,29 +225,32 @@ async function logChatToSupabase(data: {
   knowledgeStatus: string;
   knowledgeSources: PublicKnowledgeSource[];
 }) {
-  const sb = getSupabase();
-  if (!sb) return;
+  const db = getFirestoreIfConfigured();
+  if (!db) return;
 
   try {
-    // Type assertion needed - chat_logs table not in generated types yet
-    await (sb.from('chat_logs') as ReturnType<typeof sb.from>).insert({
-      query: data.query.substring(0, 500), // Truncate long queries
+    await db.collection("chat_logs").add({
+      query: data.query.substring(0, 500),
       rag_source: data.ragSource,
       retrieval_time_ms: data.retrievalTimeMs,
       context_length: data.contextLength,
       response_preview: data.responsePreview,
       client_ip: data.clientIp,
       is_voice: data.isVoice,
+      created_at: new Date().toISOString(),
       metadata: {
         knowledge_status: data.knowledgeStatus,
-        knowledge_sources: data.knowledgeSources.map(({ slug, reviewedAt }) => ({ slug, reviewed_at: reviewedAt })),
-        model: data.model,
-        cache_hit_tokens: data.cacheHitTokens,
-        cache_miss_tokens: data.cacheMissTokens,
+        knowledge_sources: data.knowledgeSources.map(({ slug, reviewedAt }) => ({
+          slug,
+          reviewed_at: reviewedAt,
+        })),
+        model: data.model ?? null,
+        cache_hit_tokens: data.cacheHitTokens ?? null,
+        cache_miss_tokens: data.cacheMissTokens ?? null,
       },
-    } as Record<string, unknown>);
+    });
   } catch (err) {
-    // Silent fail - don't break chat for logging errors
-    console.error('Failed to log chat:', err);
+    // Silent fail - do not break chat for logging errors
+    console.error("Failed to log chat:", err);
   }
 }

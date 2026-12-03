@@ -20,7 +20,7 @@ const source = { slug: "current-role-ezra", title: "Current role: EZRA", url: "h
 
 beforeEach(() => {
   vi.clearAllMocks();
-  vi.stubEnv("SUPABASE_URL", "");
+  vi.stubEnv("PORTFOLIO_FIRESTORE_PROJECT", "");
   mocks.stream.mockImplementation(() => ({
     async *[Symbol.asyncIterator]() {
       yield { type: "content_block_delta", delta: { type: "text_delta", text: "Dico is Revenue Technology Manager at EZRA." } };

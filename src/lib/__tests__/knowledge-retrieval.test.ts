@@ -3,8 +3,25 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { PUBLIC_KNOWLEDGE_ENTRIES } from "@/content/knowledge/public-knowledge";
 import { buildKnowledgeQuery } from "../chat-grounding";
 import { getPublicKnowledgeContext, type PublicKnowledgeEntryRecord } from "../dossier";
+import { resetFirestoreForTests } from "../firestore-server";
 
 const hash = (content: string) => createHash("sha256").update(content).digest("hex");
+
+function toFirestoreValue(value: unknown): Record<string, unknown> {
+  if (value === null || value === undefined) return { nullValue: null };
+  if (typeof value === "boolean") return { booleanValue: value };
+  if (typeof value === "number") return Number.isInteger(value) ? { integerValue: String(value) } : { doubleValue: value };
+  if (typeof value === "string") return { stringValue: value };
+  if (Array.isArray(value)) return { arrayValue: { values: value.map(toFirestoreValue) } };
+  if (typeof value === "object") {
+    const fields: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
+      if (v !== undefined) fields[k] = toFirestoreValue(v);
+    }
+    return { mapValue: { fields } };
+  }
+  return { stringValue: String(value) };
+}
 
 function record(slug: string): PublicKnowledgeEntryRecord {
   const entry = PUBLIC_KNOWLEDGE_ENTRIES.find((item) => item.slug === slug)!;
@@ -19,9 +36,18 @@ function record(slug: string): PublicKnowledgeEntryRecord {
 }
 
 function databaseRows(rows: unknown[]) {
-  vi.stubEnv("SUPABASE_URL", "https://reviewed-db.example");
-  vi.stubEnv("SUPABASE_KEY", "test-only-key");
-  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify(rows), {
+  vi.stubEnv("PORTFOLIO_FIRESTORE_PROJECT", "reviewed-portfolio-db");
+  vi.stubEnv("PORTFOLIO_FIRESTORE_TEST_TOKEN", "test-only-token");
+  const documents = rows.map((row, idx) => {
+    const fields: Record<string, unknown> = {};
+    if (row && typeof row === "object") {
+      for (const [k, v] of Object.entries(row as Record<string, unknown>)) {
+        if (v !== undefined) fields[k] = toFirestoreValue(v);
+      }
+    }
+    return { name: `projects/reviewed-portfolio-db/databases/(default)/documents/portfolio_knowledge/doc-${idx}`, fields };
+  });
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify({ documents }), {
     headers: { "Content-Type": "application/json" },
   })));
 }
@@ -30,8 +56,9 @@ beforeEach(() => {
   // Review expiry is part of eligibility. Tests must not depend on the machine date.
   vi.useFakeTimers({ toFake: ["Date"] });
   vi.setSystemTime(new Date("2026-11-21T12:00:00Z"));
-  vi.stubEnv("SUPABASE_URL", "");
-  vi.stubEnv("SUPABASE_KEY", "");
+  vi.stubEnv("PORTFOLIO_FIRESTORE_PROJECT", "");
+  vi.stubEnv("PORTFOLIO_FIRESTORE_TEST_TOKEN", "");
+  resetFirestoreForTests();
   vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("Unexpected network call")));
 });
 
@@ -39,6 +66,7 @@ afterEach(() => {
   vi.useRealTimers();
   vi.unstubAllEnvs();
   vi.unstubAllGlobals();
+  resetFirestoreForTests();
 });
 
 describe("reviewed knowledge for visitor questions", () => {

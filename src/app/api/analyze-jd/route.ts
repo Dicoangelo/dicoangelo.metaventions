@@ -1,5 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
-import { getSupabase } from "@/lib/supabase-server";
+import { randomUUID } from "node:crypto";
+import { getFirestoreIfConfigured } from "@/lib/firestore-server";
 import { jdAnalyzerRateLimit, getClientIdentifier, createRateLimitHeaders } from "@/lib/ratelimit";
 import { jdAnalyzerSchema, validateRequest } from "@/lib/schemas";
 import { PROFESSIONAL_PROFILE_CONTEXT } from "@/lib/professional-profile";
@@ -186,39 +187,54 @@ Compare these requirements with the verified profile in your system instructions
 
     // Parse the completed response
     let assessment: JDAnalysisAssessment;
+    const db = getFirestoreIfConfigured();
     try {
       const cleanedResponse = cleanJsonResponse(fullResponse);
       assessment = JSON.parse(cleanedResponse);
     } catch (parseError) {
       console.error("Failed to parse analysis response:", parseError);
-      await getSupabase().from("jd_analyses").insert({
-        jd_raw_text: jd_text,
-        jd_title,
-        company_name,
-        assessment: { raw_response: fullResponse, parse_error: true },
-        model_used: modelUsed,
-        session_id: session_id || null,
-      });
+      if (db) {
+        const failedId = randomUUID();
+        await db.collection("jd_analyses").doc(failedId).set({
+          id: failedId,
+          jd_raw_text: jd_text,
+          jd_title,
+          company_name,
+          assessment: { raw_response: fullResponse, parse_error: true },
+          model_used: modelUsed,
+          session_id: session_id || null,
+          is_starred: false,
+          admin_notes: null,
+          created_at: new Date().toISOString(),
+        }).catch((err) => console.error("Failed to record parse error:", err));
+      }
       return new Response(
         JSON.stringify({ error: "Failed to parse analysis. Please try again." }),
         { status: 500, headers: { "Content-Type": "application/json" } }
       );
     }
 
-    // Store in database
-    const { error: dbError } = await getSupabase().from("jd_analyses").insert({
-      jd_raw_text: jd_text,
-      jd_title,
-      company_name,
-      fit_score: assessment.fit_score,
-      fit_tier: assessment.fit_tier,
-      assessment,
-      model_used: modelUsed,
-      session_id: session_id || null,
-    });
-
-    if (dbError) {
-      console.error("Failed to store analysis:", dbError);
+    // Store in Firestore
+    if (db) {
+      try {
+        const analysisId = randomUUID();
+        await db.collection("jd_analyses").doc(analysisId).set({
+          id: analysisId,
+          jd_raw_text: jd_text,
+          jd_title,
+          company_name,
+          fit_score: assessment.fit_score,
+          fit_tier: assessment.fit_tier,
+          assessment,
+          model_used: modelUsed,
+          session_id: session_id || null,
+          is_starred: false,
+          admin_notes: null,
+          created_at: new Date().toISOString(),
+        });
+      } catch (dbError) {
+        console.error("Failed to store analysis:", dbError);
+      }
     }
 
     // Update skill gap analytics
@@ -245,8 +261,13 @@ function extractFirstLine(text: string): string {
 async function updateSkillGapAnalytics(
   gaps: Array<{ requirement: string; reality: string; severity: string }>
 ): Promise<void> {
+  const db = getFirestoreIfConfigured();
+  if (!db) return;
+
+  const col = db.collection("skill_gap_analytics");
+  const now = new Date().toISOString();
+
   for (const gap of gaps) {
-    // Normalize skill name from requirement
     const skillName = gap.requirement
       .toLowerCase()
       .replace(/[^a-z0-9\s]/g, "")
@@ -255,27 +276,31 @@ async function updateSkillGapAnalytics(
 
     if (!skillName) continue;
 
-    const { data: existing } = await getSupabase()
-      .from("skill_gap_analytics")
-      .select("id, gap_count, total_occurrences")
-      .eq("skill_name", skillName)
-      .single();
-
-    if (existing) {
-      await getSupabase()
-        .from("skill_gap_analytics")
-        .update({
-          gap_count: existing.gap_count + 1,
-          total_occurrences: existing.total_occurrences + 1,
-          last_seen: new Date().toISOString(),
-        })
-        .eq("id", existing.id);
-    } else {
-      await getSupabase().from("skill_gap_analytics").insert({
-        skill_name: skillName,
-        gap_count: 1,
-        total_occurrences: 1,
-      });
+    try {
+      const snap = await col.where("skill_name", "==", skillName).limit(1).get();
+      if (!snap.empty) {
+        const doc = snap.docs[0];
+        const existing = doc.data();
+        await doc.ref.set(
+          {
+            gap_count: Number(existing.gap_count || 0) + 1,
+            total_occurrences: Number(existing.total_occurrences || 0) + 1,
+            last_seen: now,
+          },
+          { merge: true }
+        );
+      } else {
+        const id = randomUUID();
+        await col.doc(id).set({
+          id,
+          skill_name: skillName,
+          gap_count: 1,
+          total_occurrences: 1,
+          last_seen: now,
+        });
+      }
+    } catch (err) {
+      console.error("Failed to update skill gap analytics:", err);
     }
   }
 }

@@ -1,5 +1,5 @@
 import { isAdminRequest, adminUnauthorizedResponse } from "@/lib/admin-auth";
-import { getSupabase } from "@/lib/supabase-server";
+import { getFirestore } from "@/lib/firestore-server";
 
 interface RouteContext {
   params: Promise<{ id: string }>;
@@ -10,23 +10,26 @@ export async function GET(request: Request, context: RouteContext) {
 
   const { id } = await context.params;
 
-  const { data, error } = await getSupabase()
-    .from("jd_analyses")
-    .select("*")
-    .eq("id", id)
-    .single();
+  try {
+    const snap = await getFirestore().collection("jd_analyses").doc(id).get();
+    if (!snap.exists) {
+      return new Response(
+        JSON.stringify({ error: "Analysis not found" }),
+        { status: 404, headers: { "Content-Type": "application/json", "Cache-Control": "private, no-store" } }
+      );
+    }
 
-  if (error || !data) {
+    return new Response(JSON.stringify({ id: snap.id, ...snap.data() }), {
+      status: 200,
+      headers: { "Content-Type": "application/json", "Cache-Control": "private, no-store" },
+    });
+  } catch (error) {
+    console.error("Failed to read analysis:", error);
     return new Response(
       JSON.stringify({ error: "Analysis not found" }),
       { status: 404, headers: { "Content-Type": "application/json", "Cache-Control": "private, no-store" } }
     );
   }
-
-  return new Response(JSON.stringify(data), {
-    status: 200,
-    headers: { "Content-Type": "application/json", "Cache-Control": "private, no-store" },
-  });
 }
 
 export async function PATCH(request: Request, context: RouteContext) {
@@ -37,7 +40,6 @@ export async function PATCH(request: Request, context: RouteContext) {
   try {
     const updates = await request.json();
 
-    // Only allow specific fields to be updated
     const allowedFields = ["admin_notes", "is_starred", "jd_title", "company_name"];
     const sanitizedUpdates: Record<string, unknown> = {};
 
@@ -54,22 +56,19 @@ export async function PATCH(request: Request, context: RouteContext) {
       );
     }
 
-    const { data, error } = await getSupabase()
-      .from("jd_analyses")
-      .update(sanitizedUpdates)
-      .eq("id", id)
-      .select()
-      .single();
-
-    if (error) {
-      console.error("Update error:", error);
+    const ref = getFirestore().collection("jd_analyses").doc(id);
+    const existing = await ref.get();
+    if (!existing.exists) {
       return new Response(
-        JSON.stringify({ error: "Failed to update analysis" }),
-        { status: 500, headers: { "Content-Type": "application/json", "Cache-Control": "private, no-store" } }
+        JSON.stringify({ error: "Analysis not found" }),
+        { status: 404, headers: { "Content-Type": "application/json", "Cache-Control": "private, no-store" } }
       );
     }
 
-    return new Response(JSON.stringify(data), {
+    await ref.set(sanitizedUpdates, { merge: true });
+    const updated = await ref.get();
+
+    return new Response(JSON.stringify({ id: updated.id, ...updated.data() }), {
       status: 200,
       headers: { "Content-Type": "application/json", "Cache-Control": "private, no-store" },
     });
@@ -87,17 +86,17 @@ export async function DELETE(request: Request, context: RouteContext) {
 
   const { id } = await context.params;
 
-  const { error } = await getSupabase().from("jd_analyses").delete().eq("id", id);
-
-  if (error) {
+  try {
+    await getFirestore().collection("jd_analyses").doc(id).delete();
+    return new Response(JSON.stringify({ success: true }), {
+      status: 200,
+      headers: { "Content-Type": "application/json", "Cache-Control": "private, no-store" },
+    });
+  } catch (error) {
+    console.error("Failed to delete analysis:", error);
     return new Response(
       JSON.stringify({ error: "Failed to delete analysis" }),
       { status: 500, headers: { "Content-Type": "application/json", "Cache-Control": "private, no-store" } }
     );
   }
-
-  return new Response(JSON.stringify({ success: true }), {
-    status: 200,
-    headers: { "Content-Type": "application/json", "Cache-Control": "private, no-store" },
-  });
 }

@@ -1,6 +1,7 @@
-/** Public retrieval is an explicit reviewed allowlist. Historical dossier rows are admin-only. */
+/** Public retrieval is an explicit reviewed allowlist backed by Google Firestore. Historical dossier rows are admin-only. */
 import { createHash } from "node:crypto";
 import { PUBLIC_KNOWLEDGE_ENTRIES, type PublicKnowledgeEntry } from "@/content/knowledge/public-knowledge";
+import { getFirestoreAccessToken, getFirestoreProjectId } from "@/lib/firestore-server";
 
 export interface PublicKnowledgeEntryRecord extends PublicKnowledgeEntry {
   id: string;
@@ -39,6 +40,47 @@ const SEARCH_ALIASES: Record<string, string> = {
   "project-sbc-inspector": "sbc inspector autoops configuration build",
 };
 
+interface FirestoreValue {
+  stringValue?: string;
+  integerValue?: string;
+  doubleValue?: number;
+  booleanValue?: boolean;
+  nullValue?: null;
+  timestampValue?: string;
+  arrayValue?: { values?: FirestoreValue[] };
+  mapValue?: { fields?: Record<string, FirestoreValue> };
+}
+
+function decodeFirestoreValue(value: FirestoreValue | undefined): unknown {
+  if (!value || typeof value !== "object") return undefined;
+  if ("stringValue" in value) return value.stringValue;
+  if ("integerValue" in value) return Number(value.integerValue);
+  if ("doubleValue" in value) return value.doubleValue;
+  if ("booleanValue" in value) return value.booleanValue;
+  if ("nullValue" in value) return null;
+  if ("timestampValue" in value) return value.timestampValue;
+  if ("arrayValue" in value) return (value.arrayValue?.values ?? []).map(decodeFirestoreValue);
+  if ("mapValue" in value) {
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(value.mapValue?.fields ?? {})) {
+      out[k] = decodeFirestoreValue(v);
+    }
+    return out;
+  }
+  return undefined;
+}
+
+function decodeFirestoreDocument(doc: unknown): Record<string, unknown> | null {
+  if (!doc || typeof doc !== "object") return null;
+  const fields = (doc as { fields?: Record<string, FirestoreValue> }).fields;
+  if (!fields || typeof fields !== "object") return null;
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(fields)) {
+    out[k] = decodeFirestoreValue(v);
+  }
+  return out;
+}
+
 /** Fail closed on stale/private rows or independently changed titles, summaries or provenance. */
 export function isEligiblePublicKnowledge(value: unknown, now = Date.now()): value is PublicKnowledgeEntryRecord {
   if (!value || typeof value !== "object") return false;
@@ -60,22 +102,34 @@ function localEntries(): PublicKnowledgeEntryRecord[] {
   })).filter((entry) => isEligiblePublicKnowledge(entry));
 }
 
-/** A bounded database read; outage fallback uses the same dated reviewed pack, never a legacy table. */
+/** A bounded Google Firestore read; outage fallback uses the same dated reviewed pack, never a legacy table. */
 export async function getPublicKnowledgeEntries(): Promise<PublicKnowledgeEntryRecord[]> {
-  const url = process.env.SUPABASE_URL?.trim(), key = process.env.SUPABASE_KEY?.trim();
-  if (!url || !key) return localEntries();
+  const projectId = getFirestoreProjectId();
+  if (!projectId) return localEntries();
   try {
-    const response = await fetch(`${url.replace(/\/$/, "")}/rest/v1/portfolio_knowledge?select=slug,title,category,content,summary,source_refs,content_hash,reviewed_at,review_after,visibility,status,revision&order=slug&limit=${Math.max(100, PUBLIC_KNOWLEDGE_ENTRIES.length)}`, {
-      headers: { apikey: key, Authorization: `Bearer ${key}` }, cache: "no-store", signal: AbortSignal.timeout(1500),
+    const token = await getFirestoreAccessToken();
+    if (!token) return localEntries();
+    const pageSize = Math.max(100, PUBLIC_KNOWLEDGE_ENTRIES.length);
+    const endpoint = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/portfolio_knowledge?pageSize=${pageSize}`;
+    const response = await fetch(endpoint, {
+      headers: { Authorization: `Bearer ${token}` },
+      cache: "no-store",
+      signal: AbortSignal.timeout(1500),
     });
     if (!response.ok) return localEntries();
-    const rows: unknown = await response.json();
-    if (!Array.isArray(rows)) return localEntries();
+    const payload: unknown = await response.json();
+    if (!payload || typeof payload !== "object") return localEntries();
+    const docs = (payload as { documents?: unknown[] }).documents ?? [];
+    if (!Array.isArray(docs)) return localEntries();
     // An available database can intentionally quarantine a record. Do not replace missing rows with fallback.
-    return rows.filter((row) => isEligiblePublicKnowledge(row)).map((row) => ({
-      ...row, id: row.slug, origin: "database" as const,
-    }));
-  } catch { return localEntries(); }
+    const decoded: unknown[] = docs.map(decodeFirestoreDocument);
+    return decoded
+      .filter((row): row is PublicKnowledgeEntryRecord => isEligiblePublicKnowledge(row))
+      .sort((a, b) => a.slug.localeCompare(b.slug))
+      .map((row) => ({ ...row, id: row.slug, origin: "database" as const }));
+  } catch {
+    return localEntries();
+  }
 }
 
 export function rankPublicKnowledge(query: string, entries: PublicKnowledgeEntryRecord[], limit = 5): PublicKnowledgeEntryRecord[] {

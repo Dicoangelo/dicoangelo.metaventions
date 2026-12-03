@@ -1,6 +1,6 @@
 # Reviewed portfolio knowledge
 
-Public chat and the anonymous artifact API use `src/content/knowledge/public-knowledge.ts` through `src/lib/dossier.ts`. The publication allowlist has 20 reviewed records covering career history, current EZRA responsibilities, indexed events and community presence (2019-2026), selected projects, education, FAQs and the accepted LP4FM workshop paper. Historical source material remains available for authenticated administration and review.
+Public chat and the anonymous artifact API use `src/content/knowledge/public-knowledge.ts` through `src/lib/dossier.ts` backed by Google Cloud Firestore (`metaventions-portfolio-db`, `us-east4`, Vercel OIDC Workload Identity Federation). The publication allowlist has 20 reviewed records covering career history, current EZRA responsibilities, indexed events and community presence (2019-2026), selected projects, education, FAQs and the accepted LP4FM workshop paper. Historical source material remains available for authenticated administration and review.
 
 ## Publication contract
 

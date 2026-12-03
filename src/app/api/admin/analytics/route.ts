@@ -1,32 +1,40 @@
 import { isAdminRequest, adminUnauthorizedResponse } from "@/lib/admin-auth";
-import { getSupabase } from "@/lib/supabase-server";
+import { getFirestore } from "@/lib/firestore-server";
 
 export async function GET(request: Request) {
   if (!(await isAdminRequest(request))) return adminUnauthorizedResponse();
 
-  // Get skill gap analytics
-  const { data: skillGaps, error: gapsError } = await getSupabase()
-    .from("skill_gap_analytics")
-    .select("*")
-    .order("gap_count", { ascending: false })
-    .limit(20);
+  const db = getFirestore();
 
-  if (gapsError) {
+  let skillGaps: Array<Record<string, unknown>> = [];
+  try {
+    const gapsSnap = await db
+      .collection("skill_gap_analytics")
+      .orderBy("gap_count", "desc")
+      .limit(20)
+      .get();
+    skillGaps = gapsSnap.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
+  } catch (gapsError) {
     console.error("Failed to fetch skill gaps:", gapsError);
   }
 
-  // Get analysis summary stats
-  const { data: analyses, error: analysesError } = await getSupabase()
-    .from("jd_analyses")
-    .select("fit_tier, fit_score, created_at");
-
-  if (analysesError) {
+  let analyses: Array<{ fit_tier?: string; fit_score?: number; created_at?: string }> = [];
+  try {
+    const analysesSnap = await db.collection("jd_analyses").get();
+    analyses = analysesSnap.docs.map((doc) => {
+      const d = doc.data();
+      return {
+        fit_tier: typeof d.fit_tier === "string" ? d.fit_tier : undefined,
+        fit_score: typeof d.fit_score === "number" ? d.fit_score : undefined,
+        created_at: typeof d.created_at === "string" ? d.created_at : undefined,
+      };
+    });
+  } catch (analysesError) {
     console.error("Failed to fetch analyses for stats:", analysesError);
   }
 
-  // Calculate statistics
-  const totalAnalyses = analyses?.length || 0;
-  const avgScore = analyses?.length
+  const totalAnalyses = analyses.length;
+  const avgScore = analyses.length
     ? analyses.reduce((sum, a) => sum + (a.fit_score || 0), 0) / analyses.length
     : 0;
 
@@ -37,21 +45,20 @@ export async function GET(request: Request) {
     poor: 0,
   };
 
-  analyses?.forEach((a) => {
+  analyses.forEach((a) => {
     if (a.fit_tier && a.fit_tier in tierCounts) {
       tierCounts[a.fit_tier as keyof typeof tierCounts]++;
     }
   });
 
-  // Get analyses over time (last 30 days)
   const thirtyDaysAgo = new Date();
   thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
 
   const analysesOverTime = analyses
-    ?.filter((a) => new Date(a.created_at) >= thirtyDaysAgo)
+    .filter((a) => a.created_at && new Date(a.created_at) >= thirtyDaysAgo)
     .reduce(
       (acc, a) => {
-        const date = new Date(a.created_at).toISOString().split("T")[0];
+        const date = new Date(a.created_at!).toISOString().split("T")[0];
         acc[date] = (acc[date] || 0) + 1;
         return acc;
       },
@@ -60,13 +67,13 @@ export async function GET(request: Request) {
 
   return new Response(
     JSON.stringify({
-      skillGaps: skillGaps || [],
+      skillGaps,
       summary: {
         totalAnalyses,
         avgScore: Math.round(avgScore * 10) / 10,
         tierCounts,
       },
-      analysesOverTime: analysesOverTime || {},
+      analysesOverTime,
     }),
     { status: 200, headers: { "Content-Type": "application/json", "Cache-Control": "private, no-store" } }
   );
