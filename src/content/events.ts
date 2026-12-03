@@ -64,28 +64,28 @@ export const LOCATION_PRESENCE: CityPresence[] = [
 
 export const ARENA_WORLDS: ArenaWorld[] = [
   {
-    title: "Frontier AI & Research",
-    events: "NeurIPS 2025 & 2026 (Sydney)",
-    insight: "Where papers turn into systems. Close to the researchers, hackathons, and labs shipping agentic infrastructure.",
-    highlights: ["The Hinton Lectures 2026", "Google Agents for Impact", "Swarm Alignment Hackathon"],
-  },
-  {
-    title: "Partnerships & GTM",
+    title: "GTM & Partnerships",
     events: "Catalyst 2024, 2025 & 2026",
-    insight: "Building with partner operators, cloud ecosystems, and GTM leaders across Toronto, NYC, Seattle, and Chicago.",
+    insight: "Building with partner operators, cloud ecosystems, and revenue teams across Toronto, NYC, Seattle, and Chicago.",
     highlights: ["Catalyst NYC & Toronto", "AWS Summit Toronto", "GTM Garage MaRS"],
   },
   {
-    title: "Founder & Capital Networks",
-    events: "Builder Series, DMZ & Family Offices",
-    insight: "Consistent multi-year presence across founder rooms, venture demo days, and accredited investor roundtables.",
+    title: "Community & Third Places",
+    events: "Toronto, Detroit & Miami",
+    insight: "Trust built offline over coffee meetups, builder dinners, pickup basketball, and multi-year local collectives.",
+    highlights: ["10 DEAN Tech Coffee", "Builders Dinners & Basketball", "Detroit Blockchain Collective"],
+  },
+  {
+    title: "Founders & Capital",
+    events: "DMZ, BFN & Family Offices",
+    insight: "Consistent presence across founder demo days, mentoring cohorts, and cross-border investor roundtables.",
     highlights: ["Black Innovation Summit", "BFN Demo Day", "Hamptons Family Office AI"],
   },
   {
-    title: "Web3, Culture & Mobility",
-    events: "3x Art Basel Miami & F1 Circuit",
-    insight: "Moving naturally across creative, fintech, and digital-asset communities from Toronto and Detroit to Miami and Monaco.",
-    highlights: ["Blockchain Futurist 2026", "Cayman-Canada Summit", "Detroit Blockchain Collective"],
+    title: "Trust, Safety & Research",
+    events: "NeurIPS 2025 & 2026 (Sydney)",
+    insight: "Focused on verification, alignment, security, and empirical evaluation where AI claims meet human outcomes.",
+    highlights: ["The Hinton Lectures 2026", "After AGI (U of T)", "Swarm Alignment & LP4FM"],
   },
 ];
 

@@ -22,17 +22,6 @@ interface SkillsVisualizationProps {
 
 const skillCategories: SkillCategory[] = [
     {
-      category: "AI & Agentic Systems",
-      icon: "🤖",
-      skills: [
-        { name: "Prompt Engineering", level: 95, context: "Applied AI work" },
-        { name: "Multi-Agent Orchestration", level: 85, context: "Independent builds" },
-        { name: "Agentic Architectures", level: 85, context: "Independent builds" },
-        { name: "LLM Integration & Routing", level: 82, context: "Independent builds" },
-        { name: "RAG Systems (pgvector)", level: 78, context: "Independent builds" },
-      ],
-    },
-    {
       category: "Operations & Infrastructure",
       icon: "⚙️",
       skills: [
@@ -41,17 +30,6 @@ const skillCategories: SkillCategory[] = [
         { name: "Process Optimization", level: 92, context: "Operations practice" },
         { name: "Technical Program Management", level: 88, context: "Cross-team delivery" },
         { name: "Data Operations & Reporting", level: 85, context: "Operations reporting" },
-      ],
-    },
-    {
-      category: "AI-Assisted Development (Code in English)",
-      icon: "💬",
-      skills: [
-        { name: "Claude Code / Codex / Gemini CLI", level: 92, context: "Independent builds" },
-        { name: "Prompt Engineering for Code Generation", level: 90, context: "AI-assisted builds" },
-        { name: "MCP (Model Context Protocol)", level: 85, context: "Tool integrations" },
-        { name: "LLM Evaluation Frameworks", level: 82, context: "Prototype testing" },
-        { name: "Agentic Workflow Automation", level: 85, context: "AI-assisted builds" },
       ],
     },
     {
@@ -67,6 +45,17 @@ const skillCategories: SkillCategory[] = [
       ],
     },
     {
+      category: "Leadership & Community",
+      icon: "🌐",
+      skills: [
+        { name: "Community Building & Networking", level: 92, context: "Community programs" },
+        { name: "Youth & Professional Mentorship", level: 90, context: "Youth & professionals" },
+        { name: "Cross-Functional Coordination", level: 90, context: "Operations practice" },
+        { name: "Systems Thinking & Architecture", level: 92, context: "Systems design" },
+        { name: "Workshops & Professional Discussions", level: 85, context: "Community events" },
+      ],
+    },
+    {
       category: "Research & Knowledge Systems",
       icon: "🔬",
       skills: [
@@ -78,14 +67,25 @@ const skillCategories: SkillCategory[] = [
       ],
     },
     {
-      category: "Leadership & Community",
-      icon: "🌐",
+      category: "Applied AI Workflows",
+      icon: "💬",
       skills: [
-        { name: "Community Building & Networking", level: 92, context: "Community programs" },
-        { name: "Youth & Professional Mentorship", level: 90, context: "Youth & professionals" },
-        { name: "Cross-Functional Coordination", level: 90, context: "Operations practice" },
-        { name: "Systems Thinking & Architecture", level: 92, context: "Systems design" },
-        { name: "Workshops & Professional Discussions", level: 85, context: "Community events" },
+        { name: "Claude Code / Codex / Gemini CLI", level: 92, context: "Independent builds" },
+        { name: "Prompt Design & Verification", level: 90, context: "AI-assisted builds" },
+        { name: "MCP (Model Context Protocol)", level: 85, context: "Tool integrations" },
+        { name: "LLM Evaluation Frameworks", level: 82, context: "Prototype testing" },
+        { name: "Workflow Automation", level: 85, context: "AI-assisted builds" },
+      ],
+    },
+    {
+      category: "AI & Agentic Systems",
+      icon: "🤖",
+      skills: [
+        { name: "Prompt Engineering", level: 95, context: "Applied AI work" },
+        { name: "Multi-Agent Orchestration", level: 85, context: "Independent builds" },
+        { name: "Agentic Architectures", level: 85, context: "Independent builds" },
+        { name: "LLM Integration & Routing", level: 82, context: "Independent builds" },
+        { name: "RAG Systems (pgvector)", level: 78, context: "Independent builds" },
       ],
     },
   ];
@@ -178,7 +178,7 @@ export default function SkillsVisualization({ isLight }: SkillsVisualizationProp
               isLight ? "text-gray-900" : "text-white"
             }`}
           >
-            Operations + AI infrastructure.
+            Revenue operations, systems, and applied AI.
           </h2>
           {showBars && (
             <p

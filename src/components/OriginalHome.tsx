@@ -25,6 +25,7 @@ import { BridgeSection } from "@/components/sections/BridgeSection";
 import { ClientShowcase } from "@/components/sections/ClientShowcase";
 import { InTheFieldSection } from "@/components/sections/InTheFieldSection";
 import { DeepDivePivot } from "@/components/sections/DeepDivePivot";
+import { MetaventionsConstellation } from "@/components/MetaventionsConstellation";
 
 // Loading skeletons
 import { JDAnalyzerSkeleton } from "@/components/LoadingSkeletons";
@@ -163,8 +164,8 @@ export default function OriginalHome() {
 
       <ProofSection isLight={isLight} />
 
-      {/* Deep-dive pivot - fills the Proof to MidCTA gap with subpage navigation */}
-      <DeepDivePivot isLight={isLight} />
+      {/* In the Arena - promoted as real-world alignment anchor */}
+      <ArenaSection isLight={isLight} />
 
       {/* Mid-page repeat CTA */}
       <MidCTA isLight={isLight} />
@@ -187,11 +188,11 @@ export default function OriginalHome() {
       {/* Interactive Career Timeline */}
       <CareerTimeline isLight={isLight} />
 
-      {/* In the Arena */}
-      <ArenaSection isLight={isLight} />
-
       {/* Skills Visualization */}
       <SkillsVisualization isLight={isLight} />
+
+      {/* Deep-dive subpages for visitors who want technical & AI explorations */}
+      <DeepDivePivot isLight={isLight} />
 
       {/* JD Fit Analyzer */}
       <section id="analyze" className="relative py-20 px-6">
@@ -237,6 +238,9 @@ export default function OriginalHome() {
       </section>
 
       <ContactSection isLight={isLight} />
+
+      {/* Studio & Ecosystem Constellation Strip */}
+      <MetaventionsConstellation isLight={isLight} />
 
       {/* Footer */}
       <Footer isLight={isLight} />

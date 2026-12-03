@@ -10,10 +10,13 @@ interface Section {
 
 const sections: Section[] = [
   { id: "hero", label: "Home" },
-  { id: "bridge", label: "Approach" },
   { id: "ask", label: "Ask AI" },
+  { id: "bridge", label: "Approach" },
+  { id: "proof", label: "Proof" },
+  { id: "arena", label: "Arena" },
   { id: "testimonials", label: "Testimonials" },
-  { id: "projects", label: "Projects" },
+  { id: "clients", label: "Clients" },
+  { id: "projects", label: "Work" },
   { id: "resume", label: "Resume" },
   { id: "timeline", label: "Timeline" },
   { id: "skills", label: "Skills" },

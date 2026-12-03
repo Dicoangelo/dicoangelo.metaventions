@@ -137,42 +137,38 @@ export default function Hero() {
           </p>
         )}
 
-        {/* Featured projects */}
+        {/* Primary lanes anchored to work, research, and real-world rooms */}
         <div className="grid gap-3 sm:grid-cols-3 max-w-3xl mx-auto mb-4 animate-fade-in animate-delay-400">
           <a
-            href="https://frontier-alpha.metaventionsai.com"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#proof"
             className="btn-primary group"
-            aria-label="Explore Frontier Alpha investment research prototype"
+            aria-label="Jump to experience in practice and revenue systems outcomes"
           >
             <span>
-              <span className="block">Frontier Alpha</span>
-              <span className="block text-xs font-medium mt-1">Research prototype →</span>
+              <span className="block">Work &amp; Outcomes</span>
+              <span className="block text-xs font-medium mt-1">Revenue systems &amp; results →</span>
             </span>
           </a>
           <a
-            href="https://careers.metaventionsai.com/try"
+            href="https://burstiness-research.metaventionsai.com"
             target="_blank"
             rel="noopener noreferrer"
             className="btn-primary group"
-            aria-label="Try Career Board without signing up"
+            aria-label="Explore NeurIPS 2026 LP4FM accepted research poster"
           >
             <span>
-              <span className="block">Career Board</span>
-              <span className="block text-xs font-medium mt-1">Try without signing up →</span>
+              <span className="block">NeurIPS 2026 Research</span>
+              <span className="block text-xs font-medium mt-1">LP4FM accepted poster →</span>
             </span>
           </a>
           <a
-            href="https://partnerships.metaventionsai.com"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#arena"
             className="btn-primary group"
-            aria-label="View Partnership Graph concept demo"
+            aria-label="Jump to In the Arena events and communities"
           >
             <span>
-              <span className="block">Partnership Graph</span>
-              <span className="block text-xs font-medium mt-1">Concept demo →</span>
+              <span className="block">In the Arena</span>
+              <span className="block text-xs font-medium mt-1">240+ events, 10+ cities →</span>
             </span>
           </a>
         </div>

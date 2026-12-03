@@ -22,25 +22,6 @@ interface ProjectShowcaseProps {
 
 const projects: Project[] = [
   {
-    name: "SBC-AutoOps / SBC Inspector",
-    tagline: "Pre-Deploy Validation for Session Border Controllers",
-    description: "A configuration-validation prototype for supported session border controller formats. Combines deterministic checks with plain-English explanations and an MCP interface for inspection. Findings support human review before deployment; they do not guarantee a safe configuration.",
-    metrics: [
-      { label: "Input", value: "SBC configs" },
-      { label: "Checks", value: "Validation" },
-      { label: "Output", value: "Review notes" },
-      { label: "Interface", value: "MCP" }
-    ],
-    techStack: ["AI-Directed Build", "MCP Protocol", "Deterministic Validation", "Config Parsing"],
-    papers: [
-      "Deterministic pre-deployment config validation",
-      "Multi-vendor SBC normalization",
-      "Agent-surfaced infrastructure inspection (MCP)"
-    ],
-    github: "https://github.com/Dicoangelo",
-    loc: "Prototype"
-  },
-  {
     name: "Burstiness Engine",
     tagline: "Accepted Poster · NeurIPS 2026 LP4FM Workshop",
     description: "Can Prompting Reliably Close the Sentence-Length Dispersion Gap? Co-authored with Vittoria Lanzo and accepted as a poster at the NeurIPS 2026 LP4FM workshop on September 29, 2026. Studies sentence-length rhythm in generated language; Dico contributed research tooling, experiment infrastructure, data workflows and reproducibility checks.",
@@ -62,24 +43,43 @@ const projects: Project[] = [
     loc: "Accepted workshop poster"
   },
   {
-    name: "FriendlyFace",
-    tagline: "AI Evidence Prototype",
-    description: "A collaborative prototype exploring traceability and evidence sealing for AI systems. Draws on forensic facial-recognition research by other authors. Demonstrates implementation ideas rather than certified compliance, legal admissibility or validated recognition performance.",
+    name: "SBC-AutoOps / SBC Inspector",
+    tagline: "Pre-Deploy Validation for Session Border Controllers",
+    description: "A configuration-validation prototype for supported session border controller formats. Combines deterministic checks with plain-English explanations and an MCP interface for inspection. Findings support human review before deployment; they do not guarantee a safe configuration.",
     metrics: [
-      { label: "Architecture", value: "Evidence records" },
-      { label: "Research", value: "Forensic AI" },
-      { label: "Mode", value: "Prototype" },
-      { label: "Workflow", value: "Traceability" }
+      { label: "Input", value: "SBC configs" },
+      { label: "Checks", value: "Validation" },
+      { label: "Output", value: "Review notes" },
+      { label: "Interface", value: "MCP" }
     ],
-    techStack: ["Prompt Engineering", "Blockchain", "Computer Vision", "ForensicSeal"],
+    techStack: ["Deterministic Validation", "Config Parsing", "MCP Protocol", "AI-Assisted Build"],
     papers: [
-      "Forensic facial-recognition research (ICDF2C 2024)",
-      "Evidence-sealing implementation patterns",
-      "Traceability and review workflows"
+      "Deterministic pre-deployment config validation",
+      "Multi-vendor SBC normalization",
+      "Infrastructure inspection via MCP"
     ],
     github: "https://github.com/Dicoangelo",
-    demo: "https://friendlyface.metaventionsai.com",
     loc: "Prototype"
+  },
+  {
+    name: "Career Board",
+    tagline: "Practical Career & Resume Workflow App",
+    description: "A career-workflow app for resume review and role comparison, with a no-signup demo using sample inputs. Built through AI-assisted development, review and testing. Hiring-panel personas are simulations, not employer decisions.",
+    metrics: [
+      { label: "Workflow", value: "Resume review" },
+      { label: "Stack", value: "Next.js" },
+      { label: "Feedback", value: "Structured" },
+      { label: "Surface", value: "Web app" }
+    ],
+    techStack: ["Next.js 16", "React 19", "Tailwind 4", "TypeScript", "Stripe"],
+    papers: [
+      "Eligibility-gate-first hiring funnels",
+      "Warm-line conversion vs cold apply",
+      "ATS keyword fidelity in resume tailoring"
+    ],
+    github: "https://github.com/Dicoangelo",
+    demo: "https://careers.metaventionsai.com/try",
+    loc: "Application"
   },
   {
     name: "Frontier Alpha",
@@ -91,7 +91,7 @@ const projects: Project[] = [
       { label: "Output", value: "Explanations" },
       { label: "Stage", value: "Prototype" }
     ],
-    techStack: ["AI-Directed Build", "Factor Models", "Episodic Memory", "CVRF"],
+    techStack: ["Factor Models", "Episodic Memory", "CVRF", "AI-Assisted Build"],
     papers: [
       "CVRF episodic learning",
       "Multi-factor portfolio construction",
@@ -102,44 +102,101 @@ const projects: Project[] = [
     loc: "Prototype"
   },
   {
-    name: "Career Board",
-    tagline: "AI-Assisted Career Workflows",
-    description: "A career-workflow app for résumé review and role comparison, with a no-signup demo using sample inputs. Built through AI-assisted development, review and testing. Hiring-panel personas are simulations, not employer decisions.",
-    metrics: [
-      { label: "Workflow", value: "Résumé review" },
-      { label: "Stack", value: "Next.js" },
-      { label: "Feedback", value: "AI-assisted" },
-      { label: "Surface", value: "Web app" }
-    ],
-    techStack: ["Next.js 16", "React 19", "Tailwind 4", "TypeScript", "Stripe", "Prompt Engineering"],
-    papers: [
-      "Eligibility-gate-first hiring funnels",
-      "Warm-line conversion vs cold apply",
-      "ATS keyword fidelity in resume tailoring"
-    ],
-    github: "https://github.com/Dicoangelo",
-    demo: "https://careers.metaventionsai.com/try",
-    loc: "Application"
-  },
-  {
     name: "Partnership Graph (Concept Demo)",
-    tagline: "Hypothetical partner-intelligence layer, custom-built concept demo",
+    tagline: "Partner-intelligence concept demo",
     description: "A concept demo for partner intelligence: an MCP interface and dashboard for exploring partner health, co-sell workflows and attribution. Partner data is illustrative; named platforms and partners are unaffiliated. No commercial deployment or live CRM integration is claimed.",
     metrics: [
       { label: "Interface", value: "MCP" },
       { label: "Surface", value: "Dashboard + MCP" },
-      { label: "Substrate", value: "UCW" },
+      { label: "Data", value: "Illustrative" },
       { label: "Stack", value: "React 19" }
     ],
-    techStack: ["Prompt Engineering", "MCP Protocol", "AI Scoring", "Multi-Agent Orchestration"],
+    techStack: ["MCP Protocol", "Partner Ops Workflows", "React 19", "TypeScript"],
     papers: [
-      "Partnership intelligence as a category",
+      "Partnership intelligence workflows",
       "MCP-native B2B tooling patterns",
-      "Cognitive equity for relationship graphs"
+      "Relationship graph modeling"
     ],
     github: "https://github.com/Dicoangelo",
     demo: "https://partnerships.metaventionsai.com",
     loc: "Concept"
+  },
+  {
+    name: "ResearchGravity",
+    tagline: "Research Capture & Retrieval Tools",
+    description: "Research capture and retrieval tools with a FastAPI backend, vector search and an MCP interface. Organizes session notes, source URLs and findings so prior work can be retrieved and reviewed. No error-prevention accuracy is claimed.",
+    metrics: [
+      { label: "Capture", value: "Research notes" },
+      { label: "Search", value: "Vectors" },
+      { label: "Sources", value: "URL records" },
+      { label: "Interface", value: "MCP" }
+    ],
+    techStack: ["FastAPI", "Qdrant", "Vector Search", "MCP Protocol"],
+    papers: [
+      "Temporal knowledge graphs",
+      "Structured source archiving",
+      "Retrieval workflows for independent research"
+    ],
+    github: "https://github.com/Dicoangelo",
+    loc: "Research tools"
+  },
+  {
+    name: "UCW",
+    tagline: "Universal Cognitive Wallet",
+    description: "A cross-platform research capture and retrieval project. Normalizes captured session records, stores searchable context and explores relationships between records. Coverage depends on configured integrations; semantic similarity is not proof of independent discovery or cognition.",
+    metrics: [
+      { label: "Capture", value: "Session records" },
+      { label: "Retrieval", value: "Semantic search" },
+      { label: "Access", value: "MCP tools" },
+      { label: "Context", value: "Cross-platform" }
+    ],
+    techStack: ["PostgreSQL", "pgvector", "MCP Protocol", "Python"],
+    papers: [
+      "Cross-platform capture architecture",
+      "Vector similarity retrieval",
+      "Structured session indexing"
+    ],
+    github: "https://github.com/Dicoangelo",
+    loc: "Research tools"
+  },
+  {
+    name: "META-VENGINE",
+    tagline: "Workflow Infrastructure & Routing",
+    description: "Connected routing, error handling, memory and monitoring components for AI-assisted work. Uses recorded feedback to propose changes that can be reviewed; performance and reliability are not independently validated.",
+    metrics: [
+      { label: "Recovery", value: "Error handling" },
+      { label: "Memory", value: "Pattern records" },
+      { label: "Routing", value: "Heuristic" },
+      { label: "Design", value: "Connected" }
+    ],
+    techStack: ["Pattern Recognition", "Error Recovery", "SQLite", "Python"],
+    papers: [
+      "Feedback loop review workflows",
+      "Heuristic routing patterns",
+      "Structured error recovery"
+    ],
+    github: "https://github.com/Dicoangelo",
+    loc: "Internal tools"
+  },
+  {
+    name: "ARCHON",
+    tagline: "Task Coordinator Prototype",
+    description: "An experimental coordinator for delegating tasks across agents and model providers. Explores complexity-based routing, token budgets and review checkpoints; it does not establish a measured speed improvement or autonomous reliability.",
+    metrics: [
+      { label: "Workflow", value: "Coordination" },
+      { label: "Routing", value: "Configurable" },
+      { label: "Providers", value: "Multi-model" },
+      { label: "Budgets", value: "Token-aware" }
+    ],
+    techStack: ["Multi-Provider Routing", "Workflow Checkpoints", "TypeScript"],
+    papers: [
+      "arXiv:2601.09742 - Adaptive Orchestration",
+      "arXiv:2506.12508 - AgentOrchestra",
+      "arXiv:2508.07407 - Self-Evolving Agents"
+    ],
+    github: "https://github.com/Dicoangelo",
+    demo: "https://app.metaventionsai.com",
+    loc: "Prototype"
   },
   {
     name: "ACE",
@@ -151,7 +208,7 @@ const projects: Project[] = [
       { label: "Thresholds", value: "Configurable" },
       { label: "Status", value: "Experimental" }
     ],
-    techStack: ["AI-Directed Build", "Multi-Agent Systems", "DQ-Weighted Voting", "Vitest"],
+    techStack: ["Multi-Agent Systems", "Configurable Voting", "Vitest", "TypeScript"],
     papers: [
       "arXiv:2511.15755: Drammeh (withdrawn Aug 31, 2026)",
       "arXiv:2511.13193: Agent Auctions (DALA)",
@@ -160,83 +217,6 @@ const projects: Project[] = [
     github: "https://github.com/Dicoangelo",
     demo: "https://app.metaventionsai.com",
     loc: "Prototype"
-  },
-  {
-    name: "ARCHON",
-    tagline: "Meta-Orchestrator",
-    description: "An experimental coordinator for delegating tasks across agents and model providers. Explores complexity-based routing, token budgets and review checkpoints; it does not establish a measured speed improvement or autonomous reliability.",
-    metrics: [
-      { label: "Workflow", value: "Coordination" },
-      { label: "Routing", value: "Configurable" },
-      { label: "Providers", value: "Multi-model" },
-      { label: "Budgets", value: "Token-aware" }
-    ],
-    techStack: ["Prompt Engineering", "Multi-Provider Routing", "Multi-Agent Orchestration"],
-    papers: [
-      "arXiv:2601.09742 - Adaptive Orchestration",
-      "arXiv:2506.12508 - AgentOrchestra",
-      "arXiv:2508.07407 - Self-Evolving Agents"
-    ],
-    github: "https://github.com/Dicoangelo",
-    demo: "https://app.metaventionsai.com",
-    loc: "Prototype"
-  },
-  {
-    name: "META-VENGINE",
-    tagline: "AI Workflow Infrastructure",
-    description: "Connected routing, error handling, memory and monitoring components for AI-assisted work. Uses recorded feedback to propose changes that can be reviewed; performance and reliability are not independently validated.",
-    metrics: [
-      { label: "Recovery", value: "Error handling" },
-      { label: "Memory", value: "Pattern records" },
-      { label: "Routing", value: "Heuristic" },
-      { label: "Design", value: "Connected" }
-    ],
-    techStack: ["AI-Directed Build", "Pattern Recognition", "Self-Healing Systems", "SQLite"],
-    papers: [
-      "Self-healing systems",
-      "Feedback loop optimization",
-      "Cognitive pattern learning"
-    ],
-    github: "https://github.com/Dicoangelo",
-    loc: "Internal tools"
-  },
-  {
-    name: "UCW",
-    tagline: "Universal Cognitive Wallet",
-    description: "A cross-platform research capture and retrieval project. Normalizes captured AI session records, stores searchable context and explores relationships between records. Coverage depends on configured integrations; semantic similarity is not proof of independent discovery or cognition.",
-    metrics: [
-      { label: "Capture", value: "Session records" },
-      { label: "Retrieval", value: "Semantic search" },
-      { label: "Access", value: "MCP tools" },
-      { label: "Context", value: "Cross-platform" }
-    ],
-    techStack: ["AI-Directed Build", "PostgreSQL", "pgvector", "MCP Protocol"],
-    papers: [
-      "Cognitive equity thesis",
-      "Cross-platform capture architecture",
-      "Vector similarity search at scale"
-    ],
-    github: "https://github.com/Dicoangelo",
-    loc: "Research tools"
-  },
-  {
-    name: "ResearchGravity",
-    tagline: "Research Orchestration MCP Server",
-    description: "Research capture and retrieval tools with a FastAPI backend, vector search and an MCP interface. Organizes session notes, source URLs and findings so prior work can be retrieved and reviewed. No error-prevention accuracy is claimed.",
-    metrics: [
-      { label: "Capture", value: "Research notes" },
-      { label: "Search", value: "Vectors" },
-      { label: "Sources", value: "URL records" },
-      { label: "Interface", value: "MCP" }
-    ],
-    techStack: ["AI-Directed Build", "FastAPI", "Qdrant", "Vector Search"],
-    papers: [
-      "Temporal knowledge graphs",
-      "ReACT synthesis agents",
-      "Meta-learning error prevention"
-    ],
-    github: "https://github.com/Dicoangelo",
-    loc: "Research tools"
   }
 ];
 
@@ -255,21 +235,21 @@ export default function ProjectShowcase({ isLight }: ProjectShowcaseProps) {
               isLight ? "text-[#6366f1]/80" : "text-[#818cf8]"
             }`}
           >
-            Owned Projects
+            Selected Work &amp; Research
           </span>
           <h2
             className={`text-4xl md:text-5xl font-bold tracking-tight ${
               isLight ? "text-gray-900" : "text-white"
             }`}
           >
-            Specified in English. Built by AI.
+            Research, tools, and prototypes.
           </h2>
           <p
             className={`mt-5 max-w-2xl mx-auto text-[15px] leading-relaxed ${
               isLight ? "text-gray-600" : "text-[#a3a3a3]"
             }`}
           >
-            Projects specified in English, implemented with AI coding tools, then reviewed and tested. Includes applications, internal tools, prototypes and co-authored research. Burstiness research with Vittoria Lanzo was accepted as a poster at the NeurIPS 2026 LP4FM workshop; other research references are credited to their authors.
+            Co-authored empirical research, practical validation tools, and independent applications. Experimental Metaventions AI studio prototypes are expandable below.
           </p>
         </div>
 

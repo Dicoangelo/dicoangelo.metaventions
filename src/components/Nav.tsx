@@ -8,13 +8,13 @@ import ReadingDepthToggle, { ReadingDepthToggleMobile } from "./ReadingDepthTogg
 
 const navLinks = [
     { href: "#ask", label: "Ask AI", id: "ask" },
+    { href: "#proof", label: "Proof", id: "proof" },
+    { href: "#arena", label: "Arena", id: "arena" },
+    { href: "#clients", label: "Clients", id: "clients" },
+    { href: "#projects", label: "Work", id: "projects" },
     { href: "#resume", label: "Resume", id: "resume" },
     { href: "#timeline", label: "Timeline", id: "timeline" },
     { href: "#skills", label: "Skills", id: "skills" },
-    { href: "#arena", label: "Arena", id: "arena" },
-    { href: "#clients", label: "Clients", id: "clients" },
-    { href: "#projects", label: "Projects", id: "projects" },
-    { href: "#analyze", label: "Analyze", id: "analyze" },
     { href: "#contact", label: "Contact", id: "contact" },
     { href: "/showcase", label: "Showcase", id: "showcase" },
   ];
