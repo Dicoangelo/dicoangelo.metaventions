@@ -52,7 +52,7 @@ export default function TLDRBanner() {
               </span>
             </p>
             <p className={`text-[13px] md:text-[13.5px] leading-relaxed mt-2.5 ${isLight ? "text-gray-500" : "text-[#737373]"}`}>
-              Explore my experience, independent projects and the AI guide below.
+              Explore my experience, community rooms, research, and interactive guide below.
             </p>
           </div>
 

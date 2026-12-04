@@ -73,7 +73,7 @@ function getUser(id: string): Promise<User> {
             <div className="pl-6 space-y-2 text-sm font-mono">
               <div className="text-[#a3a3a3]">id: <span className="text-[#8b5cf6]">string</span></div>
               <div className="text-[#a3a3a3]">name: <span className="text-[#8b5cf6]">string</span></div>
-              <div className="text-[#a3a3a3]">role: <span className="text-[#a855f7]">'admin' | 'user'</span></div>
+              <div className="text-[#a3a3a3]">role: <span className="text-[#a855f7]">&apos;admin&apos; | &apos;user&apos;</span></div>
             </div>
           </div>
         </div>
@@ -168,7 +168,7 @@ function getUser(id: string): Promise<User> {
         <div className="text-center mb-12">
           <h2 className="text-3xl font-bold mb-4">Specified in English. Built by AI Agents.</h2>
           <p className={`text-sm max-w-2xl mx-auto ${isLight ? "text-gray-600" : "text-[#737373]"}`}>
-            Dico specifies patterns like these in English, directs Claude Code / Codex / Gemini to implement them, then reviews and ships. No claim of hand-fluency in TypeScript, JavaScript, Python, SQL, or Bash — the AI agents close that gap.
+            Dico specifies patterns like these in English, directs Claude Code / Codex / Gemini to implement them, then reviews and ships. No claim of hand-fluency in TypeScript, JavaScript, Python, SQL, or Bash; the AI agents close that gap.
           </p>
         </div>
 

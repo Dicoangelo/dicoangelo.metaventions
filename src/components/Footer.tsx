@@ -11,10 +11,12 @@ export default function Footer({ isLight }: FooterProps) {
   const currentYear = new Date().getFullYear();
 
   const quickLinks = [
-    { label: "Resume", href: "/#resume" },
-    { label: "Skills", href: "/#skills" },
-    { label: "Timeline", href: "/#timeline" },
+    { label: "Outcomes", href: "/#proof" },
+    { label: "In the Arena", href: "/#arena" },
     { label: "Projects", href: "/#projects" },
+    { label: "Timeline", href: "/#timeline" },
+    { label: "Skills", href: "/#skills" },
+    { label: "Resume", href: "/#resume" },
     { label: "Contact", href: "/#contact" },
   ];
 
@@ -59,8 +61,8 @@ export default function Footer({ isLight }: FooterProps) {
 
   const stats = [
     { value: "GTM", label: "Systems and operations" },
-    { value: "AI", label: "Practical implementation" },
-    { value: "People", label: "Adoption and enablement" },
+    { value: "NeurIPS", label: "2026 LP4FM co-author" },
+    { value: "People", label: "Adoption and community" },
   ];
 
   return (
@@ -227,7 +229,6 @@ export default function Footer({ isLight }: FooterProps) {
             <span aria-hidden="true" className={`hidden md:inline ${isLight ? "text-gray-300" : "text-[#404040]"}`}>
               ·
             </span>
-            <span>Built with AI-assisted development</span>
             <span
               className={`px-2 py-1 rounded-md text-[10.5px] font-semibold tracking-tight backdrop-blur-sm ${
                 isLight
@@ -235,7 +236,7 @@ export default function Footer({ isLight }: FooterProps) {
                   : "bg-[#6366f1]/15 text-[#818cf8] border border-[#6366f1]/25"
               }`}
             >
-              AI-assisted builds
+              AI-assisted build
             </span>
           </div>
         </div>

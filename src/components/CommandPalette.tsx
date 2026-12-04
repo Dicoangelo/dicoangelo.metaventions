@@ -26,6 +26,24 @@ export default function CommandPalette({ className = "" }: CommandPaletteProps) 
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
 
+  const openPalette = useCallback(() => {
+    setSearch("");
+    setSelectedIndex(0);
+    setIsOpen(true);
+  }, []);
+
+  const scrollToSection = useCallback((id: string) => {
+    setIsOpen(false);
+    if (!id) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+  }, []);
+
   // Define commands
   const commands: Command[] = useMemo(() => [
     // Navigation
@@ -187,7 +205,7 @@ export default function CommandPalette({ className = "" }: CommandPaletteProps) 
       category: "easter-egg",
       keywords: ["job", "work", "opportunity"],
     },
-  ], [isLight, toggleTheme]);
+  ], [isLight, toggleTheme, scrollToSection]);
 
   // Fuzzy search filter
   const filteredCommands = useMemo(() => {
@@ -222,25 +240,17 @@ export default function CommandPalette({ className = "" }: CommandPaletteProps) 
     return groups;
   }, [filteredCommands]);
 
-  const scrollToSection = (id: string) => {
-    setIsOpen(false);
-    if (!id) {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      return;
-    }
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
   // Keyboard shortcuts
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       // Open with ⌘K or Ctrl+K
       if ((e.metaKey || e.ctrlKey) && e.key === "k") {
         e.preventDefault();
-        setIsOpen((prev) => !prev);
+        if (isOpen) {
+          setIsOpen(false);
+        } else {
+          openPalette();
+        }
         return;
       }
 
@@ -272,21 +282,14 @@ export default function CommandPalette({ className = "" }: CommandPaletteProps) 
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, filteredCommands, selectedIndex]);
+  }, [isOpen, filteredCommands, selectedIndex, openPalette]);
 
   // Focus input when opened
   useEffect(() => {
-    if (isOpen) {
-      setSearch("");
-      setSelectedIndex(0);
-      setTimeout(() => inputRef.current?.focus(), 50);
-    }
+    if (!isOpen) return;
+    const timer = setTimeout(() => inputRef.current?.focus(), 50);
+    return () => clearTimeout(timer);
   }, [isOpen]);
-
-  // Reset selection when search changes
-  useEffect(() => {
-    setSelectedIndex(0);
-  }, [search]);
 
   // Scroll selected item into view
   useEffect(() => {
@@ -309,7 +312,7 @@ export default function CommandPalette({ className = "" }: CommandPaletteProps) 
     <>
       {/* Mobile Trigger Button */}
       <button
-        onClick={() => setIsOpen(true)}
+        onClick={openPalette}
         className={`
           fixed bottom-24 right-6 z-40 md:hidden
           w-12 h-12 rounded-full shadow-lg
@@ -319,6 +322,7 @@ export default function CommandPalette({ className = "" }: CommandPaletteProps) 
             ? "bg-white border border-gray-200 text-gray-700 hover:bg-gray-50"
             : "bg-[#1a1a1a] border border-white/10 text-white hover:bg-[#252525]"
           }
+          ${className}
         `}
         aria-label="Open command palette"
       >
@@ -370,7 +374,10 @@ export default function CommandPalette({ className = "" }: CommandPaletteProps) 
               ref={inputRef}
               type="text"
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                setSelectedIndex(0);
+              }}
               placeholder="Type a command or search..."
               className={`
                 flex-1 bg-transparent outline-none text-base

@@ -91,7 +91,7 @@ const dimensions: Dimension[] = [
     name: "Failure Model Maintenance",
     max: 20,
     definition:
-      "Maintaining an accurate current mental model of HOW agents fail — not just that they fail.",
+      "Maintaining an accurate current mental model of HOW agents fail, not just that they fail.",
     questions: [
       {
         text: "Can you describe HOW your AI tools fail on specific task types (not just that they fail)?",
@@ -118,7 +118,7 @@ const dimensions: Dimension[] = [
     name: "Capability Forecasting",
     max: 20,
     definition:
-      "Ability to forecast where the AI boundary will move next — tracking model releases and adjusting workflows before the seam shifts.",
+      "Ability to forecast where the AI boundary will move next: tracking model releases and adjusting workflows before the seam shifts.",
     questions: [
       {
         text: "Do you track AI model releases and how they affect your workflow?",
@@ -145,7 +145,7 @@ const dimensions: Dimension[] = [
     name: "Attention Calibration",
     max: 20,
     definition:
-      "Knowing where human attention creates most value at the current boundary — managing attention across agent-assisted work.",
+      "Knowing where human attention creates most value at the current boundary: managing attention across agent-assisted work.",
     questions: [
       {
         text: "Do you review AI output at different depths depending on task risk?",
@@ -556,7 +556,7 @@ export default function FrontierOpsAssessment() {
                 <span className={`text-sm font-normal ${isLight ? "text-gray-500" : "text-gray-400"}`}>
                   / 100
                 </span>
-                <span className="text-base font-semibold">— {tier.label}</span>
+                <span className="text-base font-semibold">· {tier.label}</span>
               </div>
 
               {/* Dico comparison */}

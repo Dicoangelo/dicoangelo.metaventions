@@ -148,7 +148,7 @@ export async function POST(request: Request) {
           // Best-effort metrics, don't fail the response.
         }
 
-        // Log to Supabase after streaming completes (non-blocking)
+        // Log to Firestore after streaming completes (non-blocking)
         logChatToFirestore({
           query,
           ragSource,

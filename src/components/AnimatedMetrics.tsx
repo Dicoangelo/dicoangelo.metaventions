@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useCountAnimation } from "@/hooks/useCountAnimation";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { useTheme } from "./ThemeProvider";
@@ -199,7 +199,7 @@ export default function AnimatedMetrics({ className = "" }: AnimatedMetricsProps
       value: 20,
       suffix: "M+",
       label: "Cognitive Graph Edges",
-      subLabel: "UCW — 8.9K items, 9.4K learnings",
+      subLabel: "UCW: 8.9K items, 9.4K learnings",
       accentColor: "#8b5cf6",
       icon: (
         <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">

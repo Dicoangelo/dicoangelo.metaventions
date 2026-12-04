@@ -128,7 +128,7 @@ export default function ShowcasePage() {
             onClick={() => { setPresStartIndex(0); setShowPresentation(true); }}
             className="px-5 py-2.5 rounded-lg text-sm font-bold tracking-wider uppercase transition-all hover:scale-105 bg-amber-500/15 text-amber-400 border border-amber-500/30 hover:bg-amber-500/25"
           >
-            PRESENT — Full Walkthrough
+            PRESENT · Full Walkthrough
           </button>
         </div>
       </section>

@@ -18,36 +18,37 @@ interface PivotCard {
 
 const CARDS: PivotCard[] = [
   {
-    href: "/showcase",
-    kicker: "Gallery",
-    title: "AI Systems Showcase",
-    body: "Architecture and workflow snapshots across five independent AI-assisted systems.",
-    tag: "20 shots · 5 systems",
-    accent: "#4f8fff",
+    href: "https://burstiness-research.metaventionsai.com",
+    kicker: "Research",
+    title: "NeurIPS 2026 Research",
+    body: "Empirical evaluation of sentence-length dispersion and prompting reliability in language models.",
+    tag: "LP4FM · Poster #114",
+    accent: "#10b981",
+    external: true,
   },
   {
-    href: "/frontier-ops",
-    kicker: "Self-score",
-    title: "Frontier Ops Score",
-    body: "Reflect on your AI workflows across five informal self-assessment dimensions.",
-    tag: "Self-assessment",
-    accent: "#10b981",
+    href: "/ai-augmented",
+    kicker: "Operator",
+    title: "GTM & Operator Profile",
+    body: "How enterprise revenue operations and partner workflows inform practical tool design and review.",
+    tag: "Revenue Tech · GTM",
+    accent: "#ec4899",
   },
   {
     href: "/see-more",
     kicker: "Architecture",
     title: "Technical Deep Dive",
-    body: "Independent system architecture, illustrative code examples, and an interactive 3D network.",
-    tag: "9 systems · 3D",
+    body: "Independent system architecture, illustrative code patterns, and an interactive 3D network.",
+    tag: "Architecture · 3D",
     accent: "#8b5cf6",
   },
   {
-    href: "/ai-augmented",
-    kicker: "Operator",
-    title: "AI-Augmented Operator",
-    body: "How operations experience informs AI-assisted workflow design, implementation, and review.",
-    tag: "Operator profile",
-    accent: "#ec4899",
+    href: "/showcase",
+    kicker: "Gallery",
+    title: "Build & Visual Showcase",
+    body: "Screen-by-screen visual walkthroughs across shipped applications, client sites, and research tools.",
+    tag: "20 shots · 5 builds",
+    accent: "#4f8fff",
   },
 ];
 
@@ -73,21 +74,21 @@ export function DeepDivePivot({ isLight }: DeepDivePivotProps) {
               isLight ? "text-[#6366f1]/80" : "text-[#818cf8]"
             }`}
           >
-            Deeper Proof
+            Explore Further
           </span>
           <h2
             className={`text-3xl md:text-4xl font-bold tracking-tight ${
               isLight ? "text-gray-900" : "text-white"
             }`}
           >
-            The headline above. The gallery below.
+            Want to go deeper?
           </h2>
           <p
             className={`mt-4 max-w-xl mx-auto text-[14px] leading-relaxed ${
               isLight ? "text-gray-600" : "text-[#a3a3a3]"
             }`}
           >
-            Receipts are summaries. Pick a thread and pull.
+            Pick a thread: published research, operator profile, system architecture, or visual builds.
           </p>
         </div>
 

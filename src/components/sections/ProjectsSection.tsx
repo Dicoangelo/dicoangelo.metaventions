@@ -73,7 +73,7 @@ export function ProjectsSection({ isLight }: ProjectsSectionProps) {
                 </div>
               </div>
               <p className={`text-sm mb-4 ${isLight ? "text-gray-600" : "text-[#a3a3a3]"}`}>
-                Cognitive Precision Bridge — multi-provider orchestration and configurable model routing. DQ scores are internal heuristics, not independently validated measures of decision quality.
+                Cognitive Precision Bridge: multi-provider orchestration and configurable model routing. DQ scores are internal heuristics, not independently validated measures of decision quality.
               </p>
               <code
                 className={`text-sm px-3 py-2 rounded block ${
@@ -129,13 +129,13 @@ export function ProjectsSection({ isLight }: ProjectsSectionProps) {
               {
                 name: "Portfolio",
                 url: "https://dicoangelo.metaventionsai.com",
-                description: "This site — career dossier, JD Fit Analyzer & AI chat",
+                description: "This site: career dossier, JD Fit Analyzer & AI chat",
                 subdomain: "dicoangelo.",
               },
               {
                 name: "OS-App",
                 url: "https://app.metaventionsai.com",
-                description: "Application prototype — voice and agent workflows",
+                description: "Application prototype: voice and agent workflows",
                 subdomain: "app.",
               },
               {
@@ -153,13 +153,13 @@ export function ProjectsSection({ isLight }: ProjectsSectionProps) {
               {
                 name: "Enterprise Deck",
                 url: "https://dicoangelo.metaventionsai.com/showcase",
-                description: "Historical enterprise concept — current project overview",
+                description: "Historical enterprise concept (current project overview)",
                 subdomain: "Project overview",
               },
               {
                 name: "Sovereign Deck",
                 url: "https://dicoangelo.metaventionsai.com/showcase",
-                description: "Historical architecture concept — current project overview",
+                description: "Historical architecture concept (current project overview)",
                 subdomain: "Project overview",
               },
               {
@@ -195,7 +195,7 @@ export function ProjectsSection({ isLight }: ProjectsSectionProps) {
               {
                 name: "FriendlyFace",
                 url: "https://friendlyface.metaventionsai.com",
-                description: "Collaborative prototype — AI evidence records and traceability",
+                description: "Collaborative prototype: AI evidence records and traceability",
                 subdomain: "friendlyface.",
               },
               {

@@ -128,7 +128,7 @@ export function SystemsSection({ isLight }: SystemsSectionProps) {
             </div>
             {showSummary && (
               <p className={`text-[12px] text-center mt-4 ${isLight ? "text-gray-500" : "text-[#737373]"}`}>
-                Interactive 3D architecture — hover to explore each system
+                Interactive 3D architecture: hover to explore each system
               </p>
             )}
           </div>

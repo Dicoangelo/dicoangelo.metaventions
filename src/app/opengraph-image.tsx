@@ -2,7 +2,7 @@ import { ImageResponse } from 'next/og'
 
 export const runtime = 'edge'
 
-export const alt = 'Dico Angelo — Revenue Technology & GTM Operations'
+export const alt = 'Dico Angelo | Revenue Technology & GTM Operations'
 export const size = {
   width: 1200,
   height: 630,

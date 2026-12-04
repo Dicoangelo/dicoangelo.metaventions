@@ -173,7 +173,7 @@ export default function GtmHome() {
           </div>
           <div className={styles.experienceList}>
             <article className={styles.experience}>
-              <div className={styles.experienceMeta}><span>Jun 2026 — Present</span><span className={styles.currentLabel}>Current role</span></div>
+              <div className={styles.experienceMeta}><span>Jun 2026 - Present</span><span className={styles.currentLabel}>Current role</span></div>
               <div>
                 <p className={styles.company}>{CURRENT_ROLE.company}</p>
                 <h3>{CURRENT_ROLE.title}</h3>
@@ -187,7 +187,7 @@ export default function GtmHome() {
               </div>
             </article>
             <article className={styles.experience}>
-              <div className={styles.experienceMeta}><span>May 2023 — Nov 2025</span></div>
+              <div className={styles.experienceMeta}><span>May 2023 - Nov 2025</span></div>
               <div>
                 <p className={styles.company}>Contentsquare</p>
                 <h3>Sr. Partner Systems and Operations Specialist</h3>
@@ -196,7 +196,7 @@ export default function GtmHome() {
               </div>
             </article>
             <article className={styles.experience}>
-              <div className={styles.experienceMeta}><span>Jun 2020 — May 2023</span></div>
+              <div className={styles.experienceMeta}><span>Jun 2020 - May 2023</span></div>
               <div>
                 <p className={styles.company}>Rocket Mortgage Canada</p>
                 <h3>Product Operations Specialist</h3>
