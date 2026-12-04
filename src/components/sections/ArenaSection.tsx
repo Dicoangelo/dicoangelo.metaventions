@@ -80,7 +80,7 @@ export function ArenaSection({ isLight }: ArenaSectionProps) {
         </div>
 
         {/* Worlds */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mb-14">
           {ARENA_WORLDS.map((world) => (
             <WorldCard
               key={world.title}
@@ -95,11 +95,11 @@ export function ArenaSection({ isLight }: ArenaSectionProps) {
 
         {/* Geo */}
         {showSummary && (
-          <div className="mb-16">
-            <h3 className={`text-center text-[12px] font-semibold uppercase tracking-[0.18em] mb-6 ${isLight ? "text-gray-500" : "text-[#737373]"}`}>
+          <div className="mb-14">
+            <h3 className={`text-center text-[11.5px] font-semibold uppercase tracking-[0.18em] mb-5 ${isLight ? "text-gray-500" : "text-[#737373]"}`}>
               Geographic presence
             </h3>
-            <div className="flex flex-wrap justify-center gap-2.5">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5">
               {LOCATION_PRESENCE.map((loc) => (
                 <LocationBadge
                   key={loc.city}
@@ -116,12 +116,12 @@ export function ArenaSection({ isLight }: ArenaSectionProps) {
 
         {/* Indexed 2026 Events Log */}
         {showSummary && (
-          <div className="mb-16">
+          <div className="mb-14">
             <div className="text-center mb-6">
-              <h3 className={`text-[12px] font-semibold uppercase tracking-[0.18em] ${isLight ? "text-gray-500" : "text-[#737373]"}`}>
+              <h3 className={`text-[11.5px] font-semibold uppercase tracking-[0.18em] ${isLight ? "text-gray-500" : "text-[#737373]"}`}>
                 2026 Indexed Events ({INDEXED_2026_EVENTS.length} verified entries, updated Dec 2026)
               </h3>
-              <p className={`mt-2 text-[12.5px] ${isLight ? "text-gray-500" : "text-[#8a8a8a]"}`}>
+              <p className={`mt-2 max-w-xl mx-auto text-[13px] leading-relaxed ${isLight ? "text-gray-500" : "text-[#8a8a8a]"}`}>
                 Reconciled from Luma, Eventbrite, and calendar confirmations. Upcoming NeurIPS 2026 Sydney sessions are listed separately below.
               </p>
             </div>

@@ -10,10 +10,55 @@ interface Skill {
   context?: string;
 }
 
+type SkillIconId = "ops" | "enterprise" | "community" | "research" | "workflows" | "agents";
+
 interface SkillCategory {
   category: string;
-  icon: string;
+  icon: SkillIconId;
   skills: Skill[];
+}
+
+function CategoryIcon({ id }: { id: SkillIconId }) {
+  switch (id) {
+    case "ops":
+      return (
+        <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+          <path d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+        </svg>
+      );
+    case "enterprise":
+      return (
+        <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+          <path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9v.01M9 12v.01M9 15v.01M9 18v.01" />
+        </svg>
+      );
+    case "community":
+      return (
+        <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M3.6 9h16.8M3.6 15h16.8M11.5 3a17 17 0 000 18M12.5 3a17 17 0 010 18" />
+        </svg>
+      );
+    case "research":
+      return (
+        <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+          <path d="M9 3h6M10 3v6.2L5.2 18a2 2 0 001.7 3h10.2a2 2 0 001.7-3L14 9.2V3" />
+        </svg>
+      );
+    case "workflows":
+      return (
+        <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+          <path d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>
+      );
+    case "agents":
+      return (
+        <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+          <rect x="6" y="6" width="12" height="12" rx="2" />
+          <path d="M9 9h6v6H9zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
+        </svg>
+      );
+  }
 }
 
 interface SkillsVisualizationProps {
@@ -23,7 +68,7 @@ interface SkillsVisualizationProps {
 const skillCategories: SkillCategory[] = [
     {
       category: "Operations & Infrastructure",
-      icon: "⚙️",
+      icon: "ops",
       skills: [
         { name: "Cloud Marketplace Operations", level: 95, context: "Partner operations" },
         { name: "GTM Automation & Workflow Design", level: 90, context: "Revenue technology" },
@@ -34,7 +79,7 @@ const skillCategories: SkillCategory[] = [
     },
     {
       category: "Enterprise Tools",
-      icon: "🏢",
+      icon: "enterprise",
       skills: [
         { name: "Google Workspace", level: 95, context: "Workplace tools" },
         { name: "Microsoft 365 / Office Suite", level: 95, context: "Workplace tools" },
@@ -46,7 +91,7 @@ const skillCategories: SkillCategory[] = [
     },
     {
       category: "Leadership & Community",
-      icon: "🌐",
+      icon: "community",
       skills: [
         { name: "Community Building & Networking", level: 92, context: "Community programs" },
         { name: "Youth & Professional Mentorship", level: 90, context: "Youth & professionals" },
@@ -57,7 +102,7 @@ const skillCategories: SkillCategory[] = [
     },
     {
       category: "Research & Knowledge Systems",
-      icon: "🔬",
+      icon: "research",
       skills: [
         { name: "Research Review & Synthesis", level: 95, context: "Independent study" },
         { name: "Self-Directed Learning & Meta-Learning", level: 95, context: "Ongoing practice" },
@@ -68,7 +113,7 @@ const skillCategories: SkillCategory[] = [
     },
     {
       category: "Applied AI Workflows",
-      icon: "💬",
+      icon: "workflows",
       skills: [
         { name: "Claude Code / Codex / Gemini CLI", level: 92, context: "Independent builds" },
         { name: "Prompt Design & Verification", level: 90, context: "AI-assisted builds" },
@@ -79,7 +124,7 @@ const skillCategories: SkillCategory[] = [
     },
     {
       category: "AI & Agentic Systems",
-      icon: "🤖",
+      icon: "agents",
       skills: [
         { name: "Prompt Engineering", level: 95, context: "Applied AI work" },
         { name: "Multi-Agent Orchestration", level: 85, context: "Independent builds" },
@@ -240,14 +285,25 @@ export default function SkillsVisualization({ isLight }: SkillsVisualizationProp
                   aria-label={`${category.category}, ${catIndex + 1} of ${skillCategories.length}`}
                   aria-hidden={!isActive}
                   inert={!isActive}
-                  className={`${isSkim ? "p-4" : "p-5 md:p-6"} min-w-0 rounded-xl border-2 ${prefersReducedMotion ? "" : "transition-opacity duration-500"} ${
-                    isLight ? "bg-white border-gray-200 shadow-lg" : "bg-[#0f0f1f] border-[#6366f1]/20 shadow-2xl"
+                  className={`${isSkim ? "p-4" : "p-5 md:p-6"} min-w-0 rounded-2xl border backdrop-blur-sm ${prefersReducedMotion ? "" : "transition-opacity duration-500"} ${
+                    isLight
+                      ? "bg-white/85 border-gray-200/80 shadow-[0_12px_32px_-16px_rgba(15,23,42,0.12)]"
+                      : "bg-white/[0.025] border-white/[0.08] shadow-[0_16px_40px_-20px_rgba(0,0,0,0.6)]"
                   } ${isActive ? "visible opacity-100" : "invisible pointer-events-none opacity-0"}`}
                   style={{ gridRow: 1, gridColumn: (catIndex % cardsPerView) + 1 }}
                 >
-                  <div className={`flex items-center gap-3 ${showBars ? "mb-5 min-h-12" : ""}`}>
-                    <span className={isSkim ? "text-xl" : "text-2xl"} aria-hidden="true">{category.icon}</span>
-                    <h3 className={`${isSkim ? "text-base" : "text-lg"} font-bold leading-snug ${isLight ? "text-gray-900" : "text-white"}`}>
+                  <div className={`flex items-center gap-3 ${showBars ? "mb-5 min-h-10" : ""}`}>
+                    <span
+                      className={`inline-flex items-center justify-center w-9 h-9 rounded-xl shrink-0 ${
+                        isLight
+                          ? "bg-[#6366f1]/10 text-[#4f46e5]"
+                          : "bg-[#6366f1]/15 text-[#a5b4fc]"
+                      }`}
+                      aria-hidden="true"
+                    >
+                      <CategoryIcon id={category.icon} />
+                    </span>
+                    <h3 className={`${isSkim ? "text-[15px]" : "text-[17px]"} font-bold tracking-tight leading-snug ${isLight ? "text-gray-900" : "text-white"}`}>
                       {category.category}
                     </h3>
                   </div>
@@ -303,34 +359,27 @@ export default function SkillsVisualization({ isLight }: SkillsVisualizationProp
           <h3 className={`text-lg font-semibold mb-4 ${isLight ? 'text-gray-700' : 'text-[#ededed]'}`}>
             Training & Accreditations
           </h3>
-          <div className="flex flex-wrap justify-center gap-3">
-            <div className={`px-4 py-2 rounded-lg border ${isLight ? 'bg-white border-gray-200' : 'bg-[#141414] border-[#262626]'}`}>
-              <span className="text-sm">☁️ AWS Partner: Business Accreditation</span>
-            </div>
-            <div className={`px-4 py-2 rounded-lg border ${isLight ? 'bg-white border-gray-200' : 'bg-[#141414] border-[#262626]'}`}>
-              <span className="text-sm">🤖 AWS Partner: GenAI on AWS Essentials</span>
-            </div>
-            <div className={`px-4 py-2 rounded-lg border ${isLight ? 'bg-white border-gray-200' : 'bg-[#141414] border-[#262626]'}`}>
-              <span className="text-sm">☁️ AWS Knowledge: Cloud Essentials</span>
-            </div>
-            <div className={`px-4 py-2 rounded-lg border ${isLight ? 'bg-white border-gray-200' : 'bg-[#141414] border-[#262626]'}`}>
-              <span className="text-sm">🔒 Microsoft Copilot for Security</span>
-            </div>
-            <div className={`px-4 py-2 rounded-lg border ${isLight ? 'bg-white border-gray-200' : 'bg-[#141414] border-[#262626]'}`}>
-              <span className="text-sm">🔷 Microsoft Azure AI Cloud Week</span>
-            </div>
-            <div className={`px-4 py-2 rounded-lg border ${isLight ? 'bg-white border-gray-200' : 'bg-[#141414] border-[#262626]'}`}>
-              <span className="text-sm">🛒 Microsoft Marketplace Private Offer Best Practices</span>
-            </div>
-            <div className={`px-4 py-2 rounded-lg border ${isLight ? 'bg-white border-gray-200' : 'bg-[#141414] border-[#262626]'}`}>
-              <span className="text-sm">📈 Mastering Cloud Marketplaces: Partner Insight</span>
-            </div>
-            <div className={`px-4 py-2 rounded-lg border ${isLight ? 'bg-white border-gray-200' : 'bg-[#141414] border-[#262626]'}`}>
-              <span className="text-sm">🧠 AI-First Product Leader (LinkedIn Learning)</span>
-            </div>
-            <div className={`px-4 py-2 rounded-lg border ${isLight ? 'bg-white border-gray-200' : 'bg-[#141414] border-[#262626]'}`}>
-              <span className="text-sm">📋 Project Management (Coursera)</span>
-            </div>
+          <div className="flex flex-wrap justify-center gap-2.5">
+            {[
+              "AWS Partner: Business Accreditation",
+              "AWS Partner: GenAI on AWS Essentials",
+              "AWS Knowledge: Cloud Essentials",
+              "Microsoft Copilot for Security",
+              "Microsoft Azure AI Cloud Week",
+              "Microsoft Marketplace Private Offer Best Practices",
+              "Mastering Cloud Marketplaces: Partner Insight",
+              "AI-First Product Leader (LinkedIn Learning)",
+              "Project Management (Coursera)",
+            ].map((item) => (
+              <div
+                key={item}
+                className={`px-3.5 py-2 rounded-xl border text-[13px] ${
+                  isLight ? "bg-white/80 border-gray-200/80 text-gray-700" : "bg-white/[0.03] border-white/[0.08] text-[#d4d4d4]"
+                }`}
+              >
+                {item}
+              </div>
+            ))}
           </div>
         </div>
         )}
@@ -338,43 +387,40 @@ export default function SkillsVisualization({ isLight }: SkillsVisualizationProp
         {/* Achievements & Recognition */}
         {showExtras && (
         <div className="mt-8 text-center">
-          <h3 className={`text-lg font-semibold mb-4 ${isLight ? 'text-gray-700' : 'text-[#ededed]'}`}>
-            Achievements & Recognition
+          <h3 className={`text-[15px] font-semibold mb-4 ${isLight ? 'text-gray-700' : 'text-[#ededed]'}`}>
+            Achievements &amp; Recognition
           </h3>
-          <div className="flex flex-wrap justify-center gap-3">
+          <div className="flex flex-wrap justify-center gap-2.5">
             <a
               href="https://openreview.net/forum?id=1E20ig92Zi"
               target="_blank"
               rel="noopener noreferrer"
               title="Can Prompting Reliably Close the Sentence-Length Dispersion Gap? (co-authored with Vittoria Lanzo)"
-              className={`px-4 py-2 rounded-lg border text-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6366f1] ${isLight ? 'bg-white border-gray-200' : 'bg-[#141414] border-[#262626]'}`}
+              className={`px-3.5 py-2 rounded-xl border text-[13px] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6366f1] ${
+                isLight ? "bg-white/80 border-indigo-200 text-indigo-700" : "bg-[#6366f1]/10 border-[#6366f1]/30 text-[#c7d2fe]"
+              }`}
             >
-              🧠 NeurIPS 2026 · LP4FM Workshop · Accepted Poster · Co-author
+              NeurIPS 2026 · LP4FM Workshop · Accepted Poster · Co-author
             </a>
-            <div className={`px-4 py-2 rounded-lg border ${isLight ? 'bg-white border-gray-200' : 'bg-[#141414] border-[#262626]'}`}>
-              <span className="text-sm">🏆 Microsoft Partner Awards (2024, 2025) · Team Contributor</span>
-            </div>
-            <div className={`px-4 py-2 rounded-lg border ${isLight ? 'bg-white border-gray-200' : 'bg-[#141414] border-[#262626]'}`}>
-              <span className="text-sm">🤝 Catalyst 2026 Participant</span>
-            </div>
-            <div className={`px-4 py-2 rounded-lg border ${isLight ? 'bg-white border-gray-200' : 'bg-[#141414] border-[#262626]'}`}>
-              <span className="text-sm">📰 Contentsquare / Suger Case Study</span>
-            </div>
-            <div className={`px-4 py-2 rounded-lg border ${isLight ? 'bg-white border-gray-200' : 'bg-[#141414] border-[#262626]'}`}>
-              <span className="text-sm">🧠 NeurIPS 2025 Attendee</span>
-            </div>
-            <div className={`px-4 py-2 rounded-lg border ${isLight ? 'bg-white border-gray-200' : 'bg-[#141414] border-[#262626]'}`}>
-              <span className="text-sm">🚀 SpaceX Hyperloop 2019 Finalist</span>
-            </div>
-            <div className={`px-4 py-2 rounded-lg border ${isLight ? 'bg-white border-gray-200' : 'bg-[#141414] border-[#262626]'}`}>
-              <span className="text-sm">📦 Open-Source Tools</span>
-            </div>
-            <div className={`px-4 py-2 rounded-lg border ${isLight ? 'bg-white border-gray-200' : 'bg-[#141414] border-[#262626]'}`}>
-              <span className="text-sm">📚 Research-Informed Prototypes</span>
-            </div>
-            <div className={`px-4 py-2 rounded-lg border ${isLight ? 'bg-white border-gray-200' : 'bg-[#141414] border-[#262626]'}`}>
-              <span className="text-sm">🎓 BBA Marketing, University of Windsor</span>
-            </div>
+            {[
+              "Microsoft Partner Awards (2024, 2025) · Team Contributor",
+              "Catalyst 2026 Participant",
+              "Contentsquare / Suger Case Study",
+              "NeurIPS 2025 Attendee",
+              "SpaceX Hyperloop 2019 Finalist",
+              "Open-Source Tools",
+              "Research-Informed Prototypes",
+              "BBA Marketing, University of Windsor",
+            ].map((item) => (
+              <div
+                key={item}
+                className={`px-3.5 py-2 rounded-xl border text-[13px] ${
+                  isLight ? "bg-white/80 border-gray-200/80 text-gray-700" : "bg-white/[0.03] border-white/[0.08] text-[#d4d4d4]"
+                }`}
+              >
+                {item}
+              </div>
+            ))}
           </div>
         </div>
         )}

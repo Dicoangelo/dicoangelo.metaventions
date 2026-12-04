@@ -38,7 +38,7 @@ export function AnimatedSection({
   className = '',
   variant = 'fade-up',
   delay = 0,
-  duration = 0.8,
+  duration = 0.45,
 }: AnimatedSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -52,21 +52,22 @@ export function AnimatedSection({
       }
 
       const animations = {
-        'fade-up': { y: 60, opacity: 0 },
+        'fade-up': { y: 24, opacity: 0 },
         'fade-in': { opacity: 0 },
-        'slide-left': { x: -60, opacity: 0 },
-        'slide-right': { x: 60, opacity: 0 },
+        'slide-left': { x: -24, opacity: 0 },
+        'slide-right': { x: 24, opacity: 0 },
       };
 
       gsap.from(sectionRef.current, {
         ...animations[variant],
         duration,
         delay,
-        ease: 'power3.out',
+        ease: 'power2.out',
+        clearProps: 'opacity,transform',
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: 'top 80%',
-          toggleActions: 'play none none reverse',
+          start: 'top 92%',
+          once: true,
         },
       });
     },

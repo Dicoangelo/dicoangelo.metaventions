@@ -6,8 +6,18 @@ import Link from "next/link";
 import { ThemeToggle, useTheme } from "./ThemeProvider";
 import ReadingDepthToggle, { ReadingDepthToggleMobile } from "./ReadingDepthToggle";
 
+const desktopNavLinks = [
+    { href: "#ask", label: "Ask", id: "ask" },
+    { href: "#proof", label: "Proof", id: "proof" },
+    { href: "#arena", label: "Arena", id: "arena" },
+    { href: "#projects", label: "Work", id: "projects" },
+    { href: "#timeline", label: "Timeline", id: "timeline" },
+    { href: "#skills", label: "Skills", id: "skills" },
+    { href: "#contact", label: "Contact", id: "contact" },
+  ];
+
 const navLinks = [
-    { href: "#ask", label: "Ask AI", id: "ask" },
+    { href: "#ask", label: "Ask", id: "ask" },
     { href: "#proof", label: "Proof", id: "proof" },
     { href: "#arena", label: "Arena", id: "arena" },
     { href: "#clients", label: "Clients", id: "clients" },
@@ -219,24 +229,24 @@ export default function Nav() {
 
           {/* Desktop Navigation */}
           <div
-            className={`hidden xl:flex shrink-0 items-center gap-0.5 text-sm ${
+            className={`hidden lg:flex shrink-0 items-center gap-1 text-[13.5px] font-medium ${
               theme === "light" ? "text-gray-600" : "text-[#a3a3a3]"
             }`}
           >
-            {navLinks.map((link) => {
+            {desktopNavLinks.map((link) => {
               const isRoute = link.href.startsWith("/");
               const isActive = currentSection === link.id;
-              const className = `relative shrink-0 whitespace-nowrap px-2 py-1.5 rounded-lg transition-all duration-200 ${
+              const className = `relative shrink-0 whitespace-nowrap px-2.5 py-1.5 rounded-lg transition-all duration-200 ${
                 isActive
                   ? theme === "light"
                     ? "text-[var(--accent)] bg-[var(--accent)]/10"
                     : "text-white bg-[var(--accent)]/20"
                   : theme === "light"
-                  ? "hover:text-gray-900 hover:bg-gray-100"
-                  : "hover:text-white hover:bg-white/5"
+                  ? "hover:text-gray-900 hover:bg-gray-100/80"
+                  : "hover:text-white hover:bg-white/[0.06]"
               }`;
               const dot = isActive && (
-                <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[var(--accent)]" />
+                <span className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[var(--accent)]" />
               );
 
               return isRoute ? (
@@ -257,14 +267,48 @@ export default function Nav() {
                 </a>
               );
             })}
-            <div className="ml-2 pl-2 border-l border-[var(--border)] flex shrink-0 items-center gap-2">
+            <div className="ml-2 pl-2.5 border-l border-[var(--border)] flex shrink-0 items-center gap-2">
+              {isHomePage && (
+                <button
+                  type="button"
+                  onClick={() => window.dispatchEvent(new CustomEvent("open-command-palette"))}
+                  aria-label="Open command palette"
+                  title="Quick jump (⌘K)"
+                  className={`inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border text-xs font-medium transition-colors ${
+                    theme === "light"
+                      ? "border-gray-200/90 bg-white/80 text-gray-500 hover:border-gray-300 hover:text-gray-800"
+                      : "border-white/[0.09] bg-white/[0.03] text-[#8a8a8a] hover:border-white/[0.18] hover:text-white"
+                  }`}
+                >
+                  <svg aria-hidden="true" className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                  </svg>
+                  <kbd className="font-mono text-[10px]">⌘K</kbd>
+                </button>
+              )}
               <ReadingDepthToggle />
               <ThemeToggle />
             </div>
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="flex shrink-0 items-center gap-1 sm:gap-2 xl:hidden">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 lg:hidden">
+            {isHomePage && (
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new CustomEvent("open-command-palette"))}
+                aria-label="Open quick jump search"
+                className={`inline-flex items-center justify-center h-9 w-9 rounded-lg border transition-colors ${
+                  theme === "light"
+                    ? "border-gray-200/90 bg-white/80 text-gray-600 hover:bg-gray-100"
+                    : "border-white/[0.09] bg-white/[0.03] text-[#a3a3a3] hover:bg-white/10"
+                }`}
+              >
+                <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+              </button>
+            )}
             <ReadingDepthToggleMobile />
             <div className="hidden md:block">
               <ReadingDepthToggle />
@@ -310,7 +354,7 @@ export default function Nav() {
           id="mobile-navigation-links"
           inert={!isMobileMenuOpen}
           aria-hidden={!isMobileMenuOpen}
-          className={`xl:hidden overflow-x-hidden transition-all duration-300 ease-out ${
+          className={`lg:hidden overflow-x-hidden transition-all duration-300 ease-out ${
             isMobileMenuOpen ? "max-h-[calc(100dvh-5rem)] overflow-y-auto opacity-100 mt-3 pt-3" : "max-h-0 overflow-y-hidden opacity-0"
           } ${theme === "light" ? "border-gray-200" : "border-[#262626]"} ${
             isMobileMenuOpen ? "border-t" : ""

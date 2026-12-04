@@ -93,7 +93,7 @@ export function DeepDivePivot({ isLight }: DeepDivePivotProps) {
         </div>
 
         {/* Tab/card grid */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 md:gap-4">
           {CARDS.map((card) => (
             <Link
               key={card.href}

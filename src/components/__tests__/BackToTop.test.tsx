@@ -68,8 +68,8 @@ describe('BackToTop', () => {
     fireEvent.scroll(window);
 
     const button = screen.getByLabelText('Back to top');
-    expect(button).toHaveClass('bg-white');
-    expect(button).toHaveClass('border-gray-200');
+    expect(button).toHaveClass('bg-white/85');
+    expect(button).toHaveClass('border-gray-200/90');
   });
 
   it('should apply dark theme styles when isLight is false', () => {
@@ -82,9 +82,9 @@ describe('BackToTop', () => {
     fireEvent.scroll(window);
 
     const button = screen.getByLabelText('Back to top');
-    expect(button).toHaveClass('btn-icon');
-    expect(button).toHaveClass('w-12');
-    expect(button).toHaveClass('h-12');
+    expect(button).toHaveClass('bg-[#111116]/85');
+    expect(button).toHaveClass('w-10');
+    expect(button).toHaveClass('h-10');
   });
 
   it('should have proper accessibility attributes', () => {

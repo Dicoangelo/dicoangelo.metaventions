@@ -34,18 +34,18 @@ export default function BackToTop({ isLight }: BackToTopProps) {
 
   return (
     <button
+      type="button"
       onClick={scrollToTop}
-      className={`fixed bottom-6 left-6 z-40 btn-icon w-12 h-12 hidden md:inline-flex ${
-        isLight ? "bg-white text-gray-700 border border-gray-200" : ""
+      className={`fixed bottom-5 left-5 z-40 hidden md:inline-flex items-center justify-center w-10 h-10 rounded-full border backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6366f1] ${
+        isLight
+          ? "bg-white/85 border-gray-200/90 text-gray-600 shadow-sm hover:border-[#6366f1]/40 hover:text-[#6366f1] hover:bg-white"
+          : "bg-[#111116]/85 border-white/[0.10] text-[#a3a3a3] shadow-lg hover:border-[#818cf8]/40 hover:text-white"
       }`}
       aria-label="Back to top"
-      style={{
-        animation: "fadeInUp 0.3s ease-out",
-      }}
     >
       <svg
         aria-hidden="true"
-        className={`w-6 h-6 ${isLight ? "text-gray-700" : "text-white"}`}
+        className="w-4 h-4"
         fill="none"
         stroke="currentColor"
         viewBox="0 0 24 24"
