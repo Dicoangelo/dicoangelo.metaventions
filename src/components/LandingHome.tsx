@@ -225,6 +225,8 @@ export default function LandingHome() {
   const isLight = theme === "light";
   const router = useRouter();
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>("");
+  const [activePhotoIndex, setActivePhotoIndex] = useState<number | null>(null);
 
   const handleCopyEmail = async () => {
     try {
@@ -249,6 +251,44 @@ export default function LandingHome() {
     window.addEventListener("hashchange", syncLegacyHash);
     return () => window.removeEventListener("hashchange", syncLegacyHash);
   }, [router]);
+
+  // Subtle active scroll-spy for sticky navigation links
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+    const ids = ["career", "highlights", "contact"];
+    const nodes = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    if (nodes.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: "-25% 0px -55% 0px", threshold: 0.1 }
+    );
+
+    nodes.forEach((node) => observer.observe(node));
+    return () => observer.disconnect();
+  }, []);
+
+  // Keyboard controls for photo lightbox
+  useEffect(() => {
+    if (activePhotoIndex === null) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setActivePhotoIndex(null);
+      } else if (e.key === "ArrowRight") {
+        setActivePhotoIndex((prev) => (prev === null ? null : (prev + 1) % ROOM_PHOTOS.length));
+      } else if (e.key === "ArrowLeft") {
+        setActivePhotoIndex((prev) => (prev === null ? null : (prev - 1 + ROOM_PHOTOS.length) % ROOM_PHOTOS.length));
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [activePhotoIndex]);
 
   const surfaceBg = isLight ? "bg-[#fafafa] text-gray-900" : "bg-[#050508] text-[#f3f4f6]";
   const cardSurface = isLight
@@ -297,36 +337,31 @@ export default function LandingHome() {
           </Link>
 
           <nav aria-label="Primary navigation" className="flex items-center gap-1 sm:gap-2">
-            <a
-              href="#career"
-              className={`hidden md:inline-flex px-3 py-1.5 rounded-lg text-[13.5px] font-medium transition-colors ${
-                isLight
-                  ? "text-gray-600 hover:text-gray-950 hover:bg-gray-100"
-                  : "text-[#9ca3af] hover:text-white hover:bg-white/[0.06]"
-              }`}
-            >
-              Experience
-            </a>
-            <a
-              href="#highlights"
-              className={`hidden md:inline-flex px-3 py-1.5 rounded-lg text-[13.5px] font-medium transition-colors ${
-                isLight
-                  ? "text-gray-600 hover:text-gray-950 hover:bg-gray-100"
-                  : "text-[#9ca3af] hover:text-white hover:bg-white/[0.06]"
-              }`}
-            >
-              Highlights
-            </a>
-            <a
-              href="#contact"
-              className={`hidden sm:inline-flex px-3 py-1.5 rounded-lg text-[13.5px] font-medium transition-colors ${
-                isLight
-                  ? "text-gray-600 hover:text-gray-950 hover:bg-gray-100"
-                  : "text-[#9ca3af] hover:text-white hover:bg-white/[0.06]"
-              }`}
-            >
-              Contact
-            </a>
+            {[
+              { id: "career", label: "Experience", visibility: "hidden md:inline-flex" },
+              { id: "highlights", label: "Highlights", visibility: "hidden md:inline-flex" },
+              { id: "contact", label: "Contact", visibility: "hidden sm:inline-flex" },
+            ].map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  aria-current={isActive ? "location" : undefined}
+                  className={`${item.visibility} px-3 py-1.5 rounded-lg text-[13.5px] font-medium transition-colors ${
+                    isActive
+                      ? isLight
+                        ? "text-[#4f46e5] bg-indigo-50"
+                        : "text-white bg-white/[0.09]"
+                      : isLight
+                        ? "text-gray-600 hover:text-gray-950 hover:bg-gray-100"
+                        : "text-[#9ca3af] hover:text-white hover:bg-white/[0.06]"
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
 
             <div className="mx-1 h-4 w-px bg-current opacity-15 hidden sm:block" aria-hidden="true" />
 
@@ -734,11 +769,14 @@ export default function LandingHome() {
 
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
                 {ROOM_PHOTOS.map((photo, index) => (
-                  <figure
+                  <button
                     key={photo.src}
-                    className={`group relative aspect-[4/3] overflow-hidden rounded-xl border ${
+                    type="button"
+                    onClick={() => setActivePhotoIndex(index)}
+                    aria-label={`Inspect photo: ${photo.caption}, ${photo.meta}`}
+                    className={`group relative aspect-[4/3] overflow-hidden rounded-xl border text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a855f7] ${
                       index === 4 ? "col-span-2 sm:col-span-1" : ""
-                    } ${isLight ? "border-gray-200/80 bg-gray-100" : "border-white/[0.08] bg-[#10111B]"}`}
+                    } ${isLight ? "border-gray-200/80 bg-gray-100 hover:border-indigo-300" : "border-white/[0.08] bg-[#10111B] hover:border-[#a855f7]/50"}`}
                   >
                     <Image
                       src={photo.src}
@@ -752,11 +790,11 @@ export default function LandingHome() {
                       aria-hidden="true"
                       className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/80 via-black/30 to-transparent"
                     />
-                    <figcaption className="absolute inset-x-2.5 bottom-2 text-white">
+                    <div className="absolute inset-x-2.5 bottom-2 text-white">
                       <p className="text-[11.5px] font-semibold leading-tight truncate">{photo.caption}</p>
                       <p className="text-[10px] text-white/70 truncate">{photo.meta}</p>
-                    </figcaption>
-                  </figure>
+                    </div>
+                  </button>
                 ))}
               </div>
             </div>
@@ -961,6 +999,13 @@ export default function LandingHome() {
                 >
                   Word (.docx)
                 </a>
+                <a
+                  href="/dico-angelo.vcf"
+                  download
+                  className={`transition-colors ${isLight ? "hover:text-gray-900" : "hover:text-white"}`}
+                >
+                  Save Contact (.vcf)
+                </a>
               </div>
 
               <Link
@@ -993,6 +1038,12 @@ export default function LandingHome() {
               Showcase
             </Link>
             <a
+              href="/llms.txt"
+              className={isLight ? "hover:text-gray-900" : "hover:text-white"}
+            >
+              llms.txt
+            </a>
+            <a
               href="https://www.metaventionsai.com"
               target="_blank"
               rel="noopener noreferrer"
@@ -1003,6 +1054,78 @@ export default function LandingHome() {
           </div>
         </div>
       </footer>
+
+      {/* Lightweight Photo Lightbox Modal */}
+      {activePhotoIndex !== null && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={ROOM_PHOTOS[activePhotoIndex].caption}
+          onClick={() => setActivePhotoIndex(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-4 sm:p-6 print:hidden"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-3xl overflow-hidden rounded-2xl border border-white/15 bg-[#0b0c14] shadow-2xl"
+          >
+            <div className="relative aspect-[16/10] w-full bg-black">
+              <Image
+                src={ROOM_PHOTOS[activePhotoIndex].src}
+                alt={ROOM_PHOTOS[activePhotoIndex].alt}
+                fill
+                unoptimized={ROOM_PHOTOS[activePhotoIndex].unoptimized}
+                sizes="(max-width: 768px) 95vw, 768px"
+                className="object-contain"
+              />
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-t border-white/10 text-white">
+              <div>
+                <p className="text-[15px] font-semibold">{ROOM_PHOTOS[activePhotoIndex].caption}</p>
+                <p className="text-[12.5px] text-[#9ca3af]">
+                  {ROOM_PHOTOS[activePhotoIndex].meta} · {activePhotoIndex + 1} of {ROOM_PHOTOS.length}
+                </p>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActivePhotoIndex((prev) => (prev === null ? 0 : (prev - 1 + ROOM_PHOTOS.length) % ROOM_PHOTOS.length))
+                  }
+                  aria-label="Previous photo"
+                  className="px-3 py-1.5 rounded-lg border border-white/15 text-[12.5px] text-white/80 hover:text-white hover:border-white/30 cursor-pointer"
+                >
+                  Prev
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActivePhotoIndex((prev) => (prev === null ? 0 : (prev + 1) % ROOM_PHOTOS.length))
+                  }
+                  aria-label="Next photo"
+                  className="px-3 py-1.5 rounded-lg border border-white/15 text-[12.5px] text-white/80 hover:text-white hover:border-white/30 cursor-pointer"
+                >
+                  Next
+                </button>
+                <Link
+                  href="/full#in-the-field"
+                  onClick={() => setActivePhotoIndex(null)}
+                  className="px-3 py-1.5 rounded-lg bg-[#6366f1] hover:bg-[#5558e3] text-[12.5px] font-semibold text-white"
+                >
+                  Full Gallery
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setActivePhotoIndex(null)}
+                  aria-label="Close photo preview"
+                  className="px-3 py-1.5 rounded-lg border border-white/15 text-[12.5px] text-white/80 hover:text-white hover:border-white/30 cursor-pointer"
+                >
+                  Close
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -1,0 +1,15 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Angelo;Dico;;;
+FN:Dico Angelo
+ORG:EZRA (Adecco Group);Metaventions AI
+TITLE:Revenue Technology Manager | Founder, Metaventions AI
+EMAIL;TYPE=WORK,INTERNET:dicoangelo@metaventionsai.com
+EMAIL;TYPE=HOME,INTERNET:dico.angelo97@gmail.com
+URL;TYPE=Portfolio:https://dicoangelo.metaventionsai.com
+URL;TYPE=LinkedIn:https://www.linkedin.com/in/dico-angelo/
+URL;TYPE=GitHub:https://github.com/Dicoangelo
+URL;TYPE=Metaventions:https://www.metaventionsai.com
+ADR;TYPE=WORK:;;Toronto;ON;;Canada
+NOTE:Revenue Technology Manager at EZRA (Adecco Group). Concurrent Founder at Metaventions AI. NeurIPS 2026 LP4FM Workshop Poster #114 Co-Author.
+END:VCARD

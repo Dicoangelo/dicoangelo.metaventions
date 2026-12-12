@@ -2349,3 +2349,46 @@ select:focus-visible {
 .reduced-motion .metacognitive-dashboard__panel:hover {
   box-shadow: none !important;
 }
+
+/* ===== PRINT / SAVE-AS-PDF EXECUTIVE MODE ===== */
+@media print {
+  @page {
+    size: letter;
+    margin: 0.55in 0.6in;
+  }
+
+  html,
+  body,
+  [data-theme="dark"],
+  [data-theme="light"] {
+    background: #ffffff !important;
+    color: #111827 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  header,
+  nav,
+  footer,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  section,
+  article {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  p,
+  span,
+  a {
+    color: #111827 !important;
+    -webkit-text-fill-color: #111827 !important;
+  }
+}

@@ -79,4 +79,17 @@ describe("LandingHome", () => {
     await waitFor(() => expect(writeText).toHaveBeenCalledWith("dicoangelo@metaventionsai.com"));
     expect(screen.getByText("Copied")).toBeInTheDocument();
   });
+
+  it("opens and closes the field photo lightbox and exposes the vCard contact download", () => {
+    render(<LandingHome />);
+
+    const vcardLink = screen.getByRole("link", { name: /Save Contact/i });
+    expect(vcardLink).toHaveAttribute("href", "/dico-angelo.vcf");
+
+    fireEvent.click(screen.getByRole("button", { name: /Inspect photo: Catalyst Summit/i }));
+    expect(screen.getByRole("dialog", { name: /Catalyst Summit/i })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /Close photo preview/i }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
 });

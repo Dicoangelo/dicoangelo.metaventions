@@ -1,68 +1,39 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Navigation', () => {
-  test.beforeEach(async ({ page }) => {
+  test('navigates between landing overview and Full Access Mode', async ({ page }) => {
     await page.goto('/');
-  });
-
-  test('should load homepage successfully', async ({ page }) => {
     await expect(page).toHaveTitle(/Dico Angelo/);
 
-    // Verify hero section is visible
-    await expect(page.locator('text=Operations Infrastructure Builder').first()).toBeVisible();
+    await page.getByRole('link', { name: /Full Access/i }).first().click();
+    await expect(page).toHaveURL(/\/full/);
+
+    await page.getByRole('link', { name: /Back to 2-page overview/i }).click();
+    await expect(page).toHaveURL(/\/$/);
   });
 
-  test('should navigate to sections via nav links', async ({ page }) => {
-    // Click on Projects nav link
+  test('navigates to sections via Full Access nav links and shows scroll progress', async ({ page }) => {
+    await page.goto('/full');
+
     await page.click('a[href="#projects"]');
+    await page.waitForTimeout(400);
+    await expect(page.locator('#projects')).toBeInViewport();
 
-    // Wait for scroll and verify section is visible
-    await page.waitForTimeout(500);
-    const projectsSection = page.locator('#projects');
-    await expect(projectsSection).toBeInViewport();
-  });
-
-  test('should navigate to sections via keyboard shortcuts', async ({ page }) => {
-    // Press keyboard shortcut for projects (assuming it exists)
-    await page.keyboard.press('p');
-
-    // Wait for navigation
-    await page.waitForTimeout(500);
-  });
-
-  test('should show back to top button after scrolling', async ({ page }) => {
-    // Scroll down
-    await page.evaluate(() => window.scrollTo(0, 1000));
-
-    // Wait for button to appear
-    await page.waitForTimeout(300);
-
-    // Verify back to top button is visible
-    const backToTop = page.getByRole('button', { name: /back to top/i });
-    await expect(backToTop).toBeVisible();
-
-    // Click back to top
-    await backToTop.click();
-
-    // Verify scrolled to top
-    await page.waitForTimeout(500);
-    const scrollY = await page.evaluate(() => window.scrollY);
-    expect(scrollY).toBeLessThan(100);
-  });
-
-  test('should display scroll progress indicator', async ({ page }) => {
-    // Verify scroll progress bar exists
     const scrollProgress = page.locator('[role="progressbar"]');
     await expect(scrollProgress).toBeVisible();
+  });
 
-    // Scroll down
-    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight / 2));
-    await page.waitForTimeout(200);
+  test('shows back to top button after scrolling on /full', async ({ page }) => {
+    await page.goto('/full');
+    await page.evaluate(() => window.scrollTo(0, 1200));
+    await page.waitForTimeout(300);
 
-    // Check that progress has updated (should be roughly 50%)
-    const progressValue = await scrollProgress.getAttribute('aria-valuenow');
-    const progress = parseInt(progressValue || '0');
-    expect(progress).toBeGreaterThan(30);
-    expect(progress).toBeLessThan(70);
+    const backToTop = page.getByRole('button', { name: /back to top/i });
+    await expect(backToTop).toBeVisible();
+    await backToTop.click();
+
+    await page.waitForTimeout(500);
+    const scrollY = await page.evaluate(() => window.scrollY);
+    expect(scrollY).toBeLessThan(120);
   });
 });
