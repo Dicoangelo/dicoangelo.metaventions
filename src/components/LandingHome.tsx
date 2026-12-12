@@ -788,7 +788,7 @@ export default function LandingHome() {
                     />
                     <div
                       aria-hidden="true"
-                      className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/80 via-black/30 to-transparent"
+                      className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/90 via-black/45 to-transparent"
                     />
                     <div className="absolute inset-x-2.5 bottom-2 text-white">
                       <p className="text-[11.5px] font-semibold leading-tight truncate">{photo.caption}</p>
@@ -1085,14 +1085,14 @@ export default function LandingHome() {
                   {ROOM_PHOTOS[activePhotoIndex].meta} · {activePhotoIndex + 1} of {ROOM_PHOTOS.length}
                 </p>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={() =>
                     setActivePhotoIndex((prev) => (prev === null ? 0 : (prev - 1 + ROOM_PHOTOS.length) % ROOM_PHOTOS.length))
                   }
                   aria-label="Previous photo"
-                  className="px-3 py-1.5 rounded-lg border border-white/15 text-[12.5px] text-white/80 hover:text-white hover:border-white/30 cursor-pointer"
+                  className="inline-flex h-9 items-center justify-center whitespace-nowrap px-3 rounded-lg border border-white/15 text-[12.5px] text-white/80 hover:text-white hover:border-white/30 cursor-pointer"
                 >
                   Prev
                 </button>
@@ -1102,14 +1102,14 @@ export default function LandingHome() {
                     setActivePhotoIndex((prev) => (prev === null ? 0 : (prev + 1) % ROOM_PHOTOS.length))
                   }
                   aria-label="Next photo"
-                  className="px-3 py-1.5 rounded-lg border border-white/15 text-[12.5px] text-white/80 hover:text-white hover:border-white/30 cursor-pointer"
+                  className="inline-flex h-9 items-center justify-center whitespace-nowrap px-3 rounded-lg border border-white/15 text-[12.5px] text-white/80 hover:text-white hover:border-white/30 cursor-pointer"
                 >
                   Next
                 </button>
                 <Link
                   href="/full#in-the-field"
                   onClick={() => setActivePhotoIndex(null)}
-                  className="px-3 py-1.5 rounded-lg bg-[#6366f1] hover:bg-[#5558e3] text-[12.5px] font-semibold text-white"
+                  className="inline-flex h-9 items-center justify-center whitespace-nowrap px-3.5 rounded-lg bg-[#6366f1] hover:bg-[#5558e3] text-[12.5px] font-semibold text-white"
                 >
                   Full Gallery
                 </Link>
@@ -1117,7 +1117,7 @@ export default function LandingHome() {
                   type="button"
                   onClick={() => setActivePhotoIndex(null)}
                   aria-label="Close photo preview"
-                  className="px-3 py-1.5 rounded-lg border border-white/15 text-[12.5px] text-white/80 hover:text-white hover:border-white/30 cursor-pointer"
+                  className="inline-flex h-9 items-center justify-center whitespace-nowrap px-3 rounded-lg border border-white/15 text-[12.5px] text-white/80 hover:text-white hover:border-white/30 cursor-pointer"
                 >
                   Close
                 </button>
