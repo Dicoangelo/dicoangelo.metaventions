@@ -75,7 +75,7 @@ export default function ResumeDownload({ isLight }: ResumeDownloadProps) {
             )}
             {showDeep && (
               <p className={`text-[12px] ${isLight ? 'text-gray-500' : 'text-[#737373]'}`}>
-                Updated October 2026 · PDF and Word formats
+                Updated December 2026 · PDF and Word formats
               </p>
             )}
           </div>
@@ -115,7 +115,7 @@ export default function ResumeDownload({ isLight }: ResumeDownloadProps) {
             <button
               onClick={() => handleDownload('pdf')}
               disabled={downloading}
-              className="group px-8 py-4 bg-[#6366f1] hover:bg-[#5558e3] disabled:bg-gray-400 rounded-xl font-semibold transition-all shadow-lg hover:shadow-xl hover:scale-105 flex items-center justify-center gap-2"
+              className="group px-8 py-4 bg-[#6366f1] hover:bg-[#5558e3] disabled:bg-gray-400 text-white rounded-xl font-semibold transition-all shadow-lg hover:shadow-xl hover:scale-105 flex items-center justify-center gap-2"
               aria-label="Download resume as PDF"
             >
               {downloading ? (
@@ -160,6 +160,30 @@ export default function ResumeDownload({ isLight }: ResumeDownloadProps) {
               Or view my work directly:
             </p>
             <div className="flex flex-wrap gap-3 justify-center">
+              <a
+                href="/RECRUITER_QUICK_FACTS.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`text-sm px-4 py-2 rounded-lg border transition-colors ${
+                  isLight
+                    ? 'border-gray-200 hover:bg-gray-50'
+                    : 'border-[#262626] hover:bg-[#1a1a1a]'
+                }`}
+              >
+                Recruiter Quick Facts →
+              </a>
+              <a
+                href="/TECHNICAL_DOSSIER.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`text-sm px-4 py-2 rounded-lg border transition-colors ${
+                  isLight
+                    ? 'border-gray-200 hover:bg-gray-50'
+                    : 'border-[#262626] hover:bg-[#1a1a1a]'
+                }`}
+              >
+                Technical Overview →
+              </a>
               <a
                 href="https://github.com/Dicoangelo"
                 target="_blank"

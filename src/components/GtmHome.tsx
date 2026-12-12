@@ -246,7 +246,7 @@ export default function GtmHome() {
           <div className={styles.resumeActions}>
             <a href="/Dico_Angelo_Resume.pdf" className={styles.primaryLink} download>Download PDF <span aria-hidden="true">↓</span></a>
             <a href="/Dico_Angelo_Resume.docx" className={styles.textLink} download>Word document <Arrow /></a>
-            <span className={styles.updated}>Updated September 2026</span>
+            <span className={styles.updated}>Updated December 2026</span>
           </div>
         </section>
 

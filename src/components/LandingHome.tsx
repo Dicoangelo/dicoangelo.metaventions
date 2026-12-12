@@ -111,6 +111,7 @@ const HIGHLIGHTS = [
     links: [
       { label: "Research & Rhythm Lab", href: "https://burstiness-research.metaventionsai.com", external: true },
       { label: "OpenReview", href: "https://openreview.net/forum?id=1E20ig92Zi", external: true },
+      { label: "Hugging Face", href: "https://huggingface.co/datasets/burstiness-engine/sentence-length-dispersion", external: true },
     ],
   },
   {
@@ -910,6 +911,13 @@ export default function LandingHome() {
                   className={`transition-colors ${isLight ? "hover:text-gray-900" : "hover:text-white"}`}
                 >
                   Resume PDF
+                </a>
+                <a
+                  href="/Dico_Angelo_Resume.docx"
+                  download
+                  className={`transition-colors ${isLight ? "hover:text-gray-900" : "hover:text-white"}`}
+                >
+                  Word (.docx)
                 </a>
               </div>
 
