@@ -38,6 +38,11 @@ export const metadata: Metadata = {
     title: PROFILE_TITLE,
     description: PROFILE_DESCRIPTION,
   },
+  appleWebApp: {
+    capable: true,
+    title: "Dico Angelo",
+    statusBarStyle: "black-translucent",
+  },
   robots: { index: true, follow: true },
 };
 

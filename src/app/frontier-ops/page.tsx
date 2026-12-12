@@ -387,17 +387,27 @@ export default function FrontierOpsAssessment() {
       {/* Back nav */}
       <div className={`border-b ${isLight ? "border-gray-200 bg-white" : "border-white/10 bg-[#0a0a0a]"}`}>
         <div className="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
-          <Link
-            href="/"
-            className={`flex items-center gap-2 text-sm font-medium transition-colors ${
-              isLight ? "text-gray-500 hover:text-gray-900" : "text-gray-500 hover:text-white"
-            }`}
-          >
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-            </svg>
-            Back to portfolio
-          </Link>
+          <div className="flex items-center gap-4">
+            <Link
+              href="/"
+              className={`flex items-center gap-2 text-sm font-medium transition-colors ${
+                isLight ? "text-gray-500 hover:text-gray-900" : "text-gray-400 hover:text-white"
+              }`}
+            >
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+              </svg>
+              2-Page Overview
+            </Link>
+            <Link
+              href="/full"
+              className={`hidden sm:inline-flex items-center gap-1 text-sm font-medium transition-colors ${
+                isLight ? "text-indigo-600 hover:text-indigo-700" : "text-indigo-400 hover:text-indigo-300"
+              }`}
+            >
+              Full Access →
+            </Link>
+          </div>
           <div className="flex items-center gap-2">
             <span className={`text-xs ${isLight ? "text-gray-400" : "text-gray-600"}`}>
               {answeredCount}/{TOTAL_QUESTIONS} answered

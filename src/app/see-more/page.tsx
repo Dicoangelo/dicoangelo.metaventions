@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useTheme } from "@/components/ThemeProvider";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
@@ -57,22 +58,31 @@ export default function SeeMorePage() {
         </div>
       </section>
 
-      {/* Back to Home CTA */}
+      {/* Return navigation */}
       <section className="py-16 px-6">
-        <div className="max-w-4xl mx-auto text-center">
-          <a
+        <div className="max-w-4xl mx-auto flex flex-wrap items-center justify-center gap-3">
+          <Link
             href="/"
-            className={`inline-flex items-center gap-2 px-8 py-4 rounded-xl font-semibold transition-all hover:scale-105 ${
+            className={`inline-flex items-center gap-2 px-6 py-3.5 rounded-xl border font-semibold transition-all hover:-translate-y-0.5 ${
               isLight
-                ? 'bg-indigo-600 text-white hover:bg-indigo-700'
-                : 'bg-indigo-600 text-white hover:bg-indigo-500'
+                ? "bg-white border-gray-200 text-gray-900 hover:border-indigo-300"
+                : "bg-[#141414] border-[#262626] text-white hover:border-indigo-500/50"
             }`}
           >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
             </svg>
-            Back to Home
-          </a>
+            2-Page Overview
+          </Link>
+          <Link
+            href="/full"
+            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-white bg-indigo-600 hover:bg-indigo-500 transition-all hover:-translate-y-0.5"
+          >
+            Full Access Mode
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </Link>
         </div>
       </section>
 
