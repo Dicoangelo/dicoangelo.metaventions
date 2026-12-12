@@ -91,5 +91,10 @@ describe("LandingHome", () => {
 
     fireEvent.click(screen.getByRole("button", { name: /Close photo preview/i }));
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /^QR Card$/i }));
+    expect(screen.getByRole("dialog", { name: /Dico Angelo QR Card/i })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Close QR card/i }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 });

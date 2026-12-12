@@ -46,7 +46,7 @@ export const EVENTS_OVERVIEW = {
   citiesLabel: "10+ cities",
   yearsLabel: "7+ years",
   dateRange: "Jan 2019 - Dec 2026",
-  lastIndexed: "2026-12-03",
+  lastIndexed: "2026-12-12",
 } as const;
 
 export const LOCATION_PRESENCE: CityPresence[] = [
@@ -199,20 +199,20 @@ export const INDEXED_2026_EVENTS: IndexedEvent[] = [
 ];
 
 /**
- * Confirmed upcoming events (Dec 2026), kept strictly separate
- * from past attendance counts until completed.
+ * Confirmed December 2026 schedule (NeurIPS Sydney & Toronto), kept separate
+ * from verified past attendance counts until reconciled.
  */
 export const UPCOMING_CONFIRMED_EVENTS: IndexedEvent[] = [
-  { date: "2026-12-05", title: "Frontier AI @ Sydney Workshop", city: "Sydney", venue: "University of Sydney", category: "AI & Research", source: "Luma", status: "Upcoming" },
-  { date: "2026-12-06", title: "NeurIPS 2026 Main Conference & Workshops (Dec 6-12)", city: "Sydney", venue: "ICC Sydney, Australia", category: "AI & Research", source: "Conference", status: "Upcoming", highlight: true },
-  { date: "2026-12-07", title: "The State of Frontier AI Evaluation and Red Teaming", city: "Sydney", venue: "Rydges World Square, Sydney", category: "AI & Research", source: "Luma", status: "Upcoming" },
-  { date: "2026-12-08", title: "Atlassian AI Talks: Sydney & Latent Space Drinks on the Harbour", city: "Sydney", venue: "Sydney CBD / Jones Bay Wharf", category: "Partnerships & GTM", source: "Luma", status: "Upcoming" },
-  { date: "2026-12-08", title: "AI Infra Builders Social (SGLang + OCI) & i14 Sydney Workshop", city: "Sydney", venue: "ICC Sydney / 2 Market St", category: "AI & Research", source: "Luma", status: "Upcoming" },
-  { date: "2026-12-09", title: "The Human Context of AI & Under the Southern Sky Founders' Night", city: "Sydney", venue: "Australian National Maritime Museum", category: "Founders & Capital", source: "Luma", status: "Upcoming" },
-  { date: "2026-12-09", title: "Vinci Catalyst, Constellation Happy Hour & AMD After Party", city: "Sydney", venue: "Darling Harbour / Sofitel", category: "AI & Research", source: "Luma", status: "Upcoming" },
-  { date: "2026-12-10", title: "AI Building AI: Yoshua Bengio in Conversation", city: "Sydney", venue: "Sydney Nanoscience Hub, U of Sydney", category: "AI & Research", source: "Luma", status: "Upcoming", highlight: true },
-  { date: "2026-12-10", title: "AWS Trainium Frontier Results, Unfiltered AI & On-Device AI Rooftop", city: "Sydney", venue: "Darling Harbour / W Sydney / Pyrmont", category: "AI & Research", source: "Luma", status: "Upcoming" },
-  { date: "2026-12-11", title: "Morning Run at Bondi Beach (G-Research)", city: "Sydney", venue: "Harrys Bondi, Bondi Beach", category: "Community", source: "Luma", status: "Upcoming" },
-  { date: "2026-12-12", title: "NeurIPS 2026 LP4FM Workshop Poster Session (#114)", city: "Sydney", venue: "ICC Sydney", category: "AI & Research", source: "Conference", status: "Upcoming", highlight: true },
+  { date: "2026-12-05", title: "Frontier AI @ Sydney Workshop", city: "Sydney", venue: "University of Sydney", category: "AI & Research", source: "Luma", status: "Confirmed" },
+  { date: "2026-12-06", title: "NeurIPS 2026 Main Conference & Workshops (Dec 6-12)", city: "Sydney", venue: "ICC Sydney, Australia", category: "AI & Research", source: "Conference", status: "Confirmed", highlight: true },
+  { date: "2026-12-07", title: "The State of Frontier AI Evaluation and Red Teaming", city: "Sydney", venue: "Rydges World Square, Sydney", category: "AI & Research", source: "Luma", status: "Confirmed" },
+  { date: "2026-12-08", title: "Atlassian AI Talks: Sydney & Latent Space Drinks on the Harbour", city: "Sydney", venue: "Sydney CBD / Jones Bay Wharf", category: "Partnerships & GTM", source: "Luma", status: "Confirmed" },
+  { date: "2026-12-08", title: "AI Infra Builders Social (SGLang + OCI) & i14 Sydney Workshop", city: "Sydney", venue: "ICC Sydney / 2 Market St", category: "AI & Research", source: "Luma", status: "Confirmed" },
+  { date: "2026-12-09", title: "The Human Context of AI & Under the Southern Sky Founders' Night", city: "Sydney", venue: "Australian National Maritime Museum", category: "Founders & Capital", source: "Luma", status: "Confirmed" },
+  { date: "2026-12-09", title: "Vinci Catalyst, Constellation Happy Hour & AMD After Party", city: "Sydney", venue: "Darling Harbour / Sofitel", category: "AI & Research", source: "Luma", status: "Confirmed" },
+  { date: "2026-12-10", title: "AI Building AI: Yoshua Bengio in Conversation", city: "Sydney", venue: "Sydney Nanoscience Hub, U of Sydney", category: "AI & Research", source: "Luma", status: "Confirmed", highlight: true },
+  { date: "2026-12-10", title: "AWS Trainium Frontier Results, Unfiltered AI & On-Device AI Rooftop", city: "Sydney", venue: "Darling Harbour / W Sydney / Pyrmont", category: "AI & Research", source: "Luma", status: "Confirmed" },
+  { date: "2026-12-11", title: "Morning Run at Bondi Beach (G-Research)", city: "Sydney", venue: "Harrys Bondi, Bondi Beach", category: "Community", source: "Luma", status: "Confirmed" },
+  { date: "2026-12-12", title: "NeurIPS 2026 LP4FM Workshop Poster Session (#114)", city: "Sydney", venue: "ICC Sydney", category: "AI & Research", source: "Conference", status: "Confirmed", highlight: true },
   { date: "2026-12-19", title: "Enterprise AI Summit Toronto 2026 & Toronto Tech Coffee Meetup", city: "Toronto", venue: "MTCC / 10 DEAN Waverley", category: "Partnerships & GTM", source: "Luma", status: "Upcoming" },
 ];

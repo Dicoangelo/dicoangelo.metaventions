@@ -122,7 +122,7 @@ export function ArenaSection({ isLight }: ArenaSectionProps) {
                 2026 Indexed Events ({INDEXED_2026_EVENTS.length} verified entries, updated Dec 2026)
               </h3>
               <p className={`mt-2 max-w-xl mx-auto text-[13px] leading-relaxed ${isLight ? "text-gray-500" : "text-[#8a8a8a]"}`}>
-                Reconciled from Luma, Eventbrite, and calendar confirmations. Upcoming NeurIPS 2026 Sydney sessions are listed separately below.
+                Reconciled from Luma, Eventbrite, and calendar confirmations. December 2026 NeurIPS Sydney and Toronto registrations are listed separately below.
               </p>
             </div>
 
@@ -222,7 +222,7 @@ export function ArenaSection({ isLight }: ArenaSectionProps) {
             {(showFullLog || showDeep) && (
               <div className="mt-10">
                 <h4 className={`text-center text-[11.5px] font-semibold uppercase tracking-[0.18em] mb-4 ${isLight ? "text-gray-500" : "text-[#737373]"}`}>
-                  Upcoming Confirmed Schedule (Dec 2026 · NeurIPS Sydney &amp; Toronto)
+                  December 2026 Confirmed Schedule (NeurIPS Sydney &amp; Toronto)
                 </h4>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                   {UPCOMING_CONFIRMED_EVENTS.map((event) => (

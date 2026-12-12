@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ThemeToggle, useTheme } from "@/components/ThemeProvider";
 import SkipToContent from "@/components/SkipToContent";
+import QrCardView from "@/components/QrCardView";
 import { CURRENT_ROLE } from "@/lib/current-role";
 
 const FULL_ACCESS_HASHES = new Set([
@@ -227,6 +228,7 @@ export default function LandingHome() {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
   const [activePhotoIndex, setActivePhotoIndex] = useState<number | null>(null);
+  const [showQrModal, setShowQrModal] = useState(false);
 
   const handleCopyEmail = async () => {
     try {
@@ -289,6 +291,16 @@ export default function LandingHome() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [activePhotoIndex]);
+
+  // Escape closes QR Card modal
+  useEffect(() => {
+    if (!showQrModal) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setShowQrModal(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [showQrModal]);
 
   const surfaceBg = isLight ? "bg-[#fafafa] text-gray-900" : "bg-[#050508] text-[#f3f4f6]";
   const cardSurface = isLight
@@ -1006,6 +1018,13 @@ export default function LandingHome() {
                 >
                   Save Contact (.vcf)
                 </a>
+                <button
+                  type="button"
+                  onClick={() => setShowQrModal(true)}
+                  className={`transition-colors cursor-pointer ${isLight ? "hover:text-gray-900" : "hover:text-white"}`}
+                >
+                  QR Card
+                </button>
               </div>
 
               <Link
@@ -1033,6 +1052,9 @@ export default function LandingHome() {
           <div className="flex flex-wrap items-center gap-4">
             <Link href="/full" className={isLight ? "hover:text-gray-900" : "hover:text-white"}>
               Full Access Mode
+            </Link>
+            <Link href="/card" className={isLight ? "hover:text-gray-900" : "hover:text-white"}>
+              QR Card
             </Link>
             <Link href="/showcase" className={isLight ? "hover:text-gray-900" : "hover:text-white"}>
               Showcase
@@ -1123,6 +1145,20 @@ export default function LandingHome() {
                 </button>
               </div>
             </div>
+          </div>
+        </div>
+      )}
+      {/* QR Conference Card Modal */}
+      {showQrModal && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Dico Angelo QR Card"
+          onClick={() => setShowQrModal(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4 print:hidden"
+        >
+          <div onClick={(e) => e.stopPropagation()} className="w-full max-w-md">
+            <QrCardView mode="modal" onClose={() => setShowQrModal(false)} />
           </div>
         </div>
       )}

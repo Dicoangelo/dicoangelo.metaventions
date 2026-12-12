@@ -8,6 +8,7 @@ Last updated: December 12, 2026
 
 - [2-Page Executive Overview](https://dicoangelo.metaventionsai.com/): Concise overview covering current role, career ledger, 3 core highlights, field presence, and direct contact.
 - [Full Access Mode](https://dicoangelo.metaventionsai.com/full): Complete interactive portfolio with AI voice and text guide, JD fit analyzer, 240+ catalogued events log, full career timeline, client showcase, projects, and skills matrix.
+- [Digital Business Card & QR](https://dicoangelo.metaventionsai.com/card): Mobile-first scannable QR card for Portfolio, 1-tap vCard contact download, and NeurIPS 2026 LP4FM Poster #114.
 - [Build & Visual Showcase](https://dicoangelo.metaventionsai.com/showcase): Visual walkthrough across shipped apps, internal tools, and research prototypes.
 - [Technical Deep Dive](https://dicoangelo.metaventionsai.com/see-more): Independent system architecture and interactive code patterns.
 - [GTM & Operator Profile](https://dicoangelo.metaventionsai.com/ai-augmented): Perspective on human judgment and practical AI adoption in enterprise workflows.
@@ -16,6 +17,7 @@ Last updated: December 12, 2026
 
 - [Resume (PDF)](https://dicoangelo.metaventionsai.com/Dico_Angelo_Resume.pdf): 2-page December 2026 resume (Revenue Tech & AI Systems lead).
 - [Resume (Word DOCX)](https://dicoangelo.metaventionsai.com/Dico_Angelo_Resume.docx): Editable Word format matching the PDF.
+- [Contact Card (vCard .vcf)](https://dicoangelo.metaventionsai.com/dico-angelo.vcf): 1-tap mobile contact import (no personal phone number).
 - [Recruiter Quick Facts](https://dicoangelo.metaventionsai.com/RECRUITER_QUICK_FACTS.md): Concise verified facts and attribution summary.
 - [Technical Overview](https://dicoangelo.metaventionsai.com/TECHNICAL_DOSSIER.md): Implementation notes, retrieval architecture, and research status.
 
