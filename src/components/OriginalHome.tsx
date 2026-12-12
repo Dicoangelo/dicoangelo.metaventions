@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import Link from "next/link";
 import dynamic from "next/dynamic";
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
@@ -144,8 +145,44 @@ export default function OriginalHome() {
       {/* Navigation */}
       <Nav />
 
+      {/* Full Access Mode banner with quick return to clean 1-2 page overview */}
+      <div
+        className={`pt-24 pb-2 px-4 sm:px-6 ${
+          isLight ? "bg-white" : "bg-[#050505]"
+        }`}
+      >
+        <div
+          className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-4 sm:px-5 py-2.5 text-[12.5px] backdrop-blur-md transition-colors"
+          style={{
+            background: isLight ? "rgba(248, 250, 252, 0.9)" : "rgba(16, 17, 27, 0.78)",
+            borderColor: isLight ? "rgba(99, 102, 241, 0.22)" : "rgba(168, 85, 247, 0.28)",
+          }}
+        >
+          <div className="flex items-center gap-2.5 min-w-0">
+            <span className="inline-flex h-2 w-2 shrink-0 rounded-full bg-[#a855f7]" aria-hidden="true" />
+            <span className={`font-semibold shrink-0 ${isLight ? "text-gray-900" : "text-white"}`}>
+              Full Access Mode
+            </span>
+            <span className={`hidden md:inline truncate ${isLight ? "text-gray-500" : "text-[#9ca3af]"}`}>
+              Complete interactive portfolio, AI voice guide, JD analyzer, and full archive.
+            </span>
+          </div>
+          <Link
+            href="/"
+            className={`inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 font-semibold transition-colors ${
+              isLight ? "text-[#4f46e5] hover:text-[#3730a3]" : "text-[#c4b5fd] hover:text-white"
+            }`}
+          >
+            <svg aria-hidden="true" className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M19 12H5m6 6-6-6 6-6" />
+            </svg>
+            <span>Back to 2-page overview</span>
+          </Link>
+        </div>
+      </div>
+
       {/* People and community first */}
-      <InTheFieldSection isLight={isLight} />
+      <InTheFieldSection isLight={isLight} compactTop={true} />
 
       {/* Hero */}
       <Hero />

@@ -11,13 +11,14 @@ export default function Footer({ isLight }: FooterProps) {
   const currentYear = new Date().getFullYear();
 
   const quickLinks = [
-    { label: "Outcomes", href: "/#proof" },
-    { label: "In the Arena", href: "/#arena" },
-    { label: "Projects", href: "/#projects" },
-    { label: "Timeline", href: "/#timeline" },
-    { label: "Skills", href: "/#skills" },
-    { label: "Resume", href: "/#resume" },
-    { label: "Contact", href: "/#contact" },
+    { label: "2-Page Overview", href: "/" },
+    { label: "Outcomes", href: "/full#proof" },
+    { label: "In the Arena", href: "/full#arena" },
+    { label: "Projects", href: "/full#projects" },
+    { label: "Timeline", href: "/full#timeline" },
+    { label: "Skills", href: "/full#skills" },
+    { label: "Resume", href: "/full#resume" },
+    { label: "Contact", href: "/full#contact" },
   ];
 
   const socialLinks = [

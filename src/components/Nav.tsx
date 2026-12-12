@@ -17,6 +17,7 @@ const desktopNavLinks = [
   ];
 
 const navLinks = [
+    { href: "/", label: "Overview (2-Page)", id: "overview" },
     { href: "#ask", label: "Ask", id: "ask" },
     { href: "#proof", label: "Proof", id: "proof" },
     { href: "#arena", label: "Arena", id: "arena" },
@@ -49,8 +50,8 @@ export default function Nav() {
   const lastScrollY = useRef(0);
   const ticking = useRef(false);
 
-  const isHomePage = pathname === "/";
-  const currentSection = isHomePage ? activeSection : pathname.slice(1);
+  const isFullPage = pathname === "/full";
+  const currentSection = isFullPage ? activeSection : pathname.slice(1);
 
   useEffect(() => {
     if (!isMobileMenuOpen) return;
@@ -97,9 +98,9 @@ export default function Nav() {
     };
   }, [handleScroll]);
 
-  // Track active section using IntersectionObserver (home page only)
+  // Track active section using IntersectionObserver (Full Access page only)
   useEffect(() => {
-    if (!isHomePage) return;
+    if (!isFullPage) return;
 
     const sections = navLinks
       .filter((link) => link.href.startsWith("#"))
@@ -127,11 +128,11 @@ export default function Nav() {
     return () => {
       sections.forEach((section) => observer.unobserve(section));
     };
-  }, [isHomePage]);
+  }, [isFullPage]);
 
-  // Smooth scroll to hash on page load (for /#section navigation)
+  // Smooth scroll to hash on page load (for /full#section navigation)
   useEffect(() => {
-    if (!isHomePage) return;
+    if (!isFullPage) return;
     const hash = window.location.hash;
     if (hash) {
       const id = hash.replace("#", "");
@@ -144,18 +145,18 @@ export default function Nav() {
         }
       });
     }
-  }, [isHomePage]);
+  }, [isFullPage]);
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     setIsMobileMenuOpen(false);
 
     // Preserve native cross-page fragment navigation and modified clicks.
-    if (!isHomePage || href.startsWith("/")) return;
+    if (!isFullPage || href.startsWith("/")) return;
 
     e.preventDefault();
 
-    // Anchor links on home page — smooth scroll
+    // Anchor links on Full Access page — smooth scroll
     const targetId = href.replace("#", "");
     const element = document.getElementById(targetId);
     if (element) {
@@ -166,14 +167,8 @@ export default function Nav() {
     }
   };
 
-  const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const handleLogoClick = () => {
     setIsMobileMenuOpen(false);
-    if (!isHomePage) return; // let Next.js Link navigate to "/"
-    e.preventDefault();
-    window.scrollTo({ top: 0, behavior: scrollBehavior() });
-    setActiveSection("");
-    window.history.replaceState(window.history.state, "", "/");
   };
 
   return (
@@ -257,7 +252,7 @@ export default function Nav() {
               ) : (
                 <a
                   key={link.href}
-                  href={isHomePage ? link.href : `/${link.href}`}
+                  href={isFullPage ? link.href : `/full${link.href}`}
                   aria-current={isActive ? "location" : undefined}
                   onClick={(e) => handleLinkClick(e, link.href)}
                   className={className}
@@ -268,7 +263,7 @@ export default function Nav() {
               );
             })}
             <div className="ml-2 pl-2.5 border-l border-[var(--border)] flex shrink-0 items-center gap-2">
-              {isHomePage && (
+              {isFullPage && (
                 <button
                   type="button"
                   onClick={() => window.dispatchEvent(new CustomEvent("open-command-palette"))}
@@ -293,7 +288,7 @@ export default function Nav() {
 
           {/* Mobile Menu Button */}
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 lg:hidden">
-            {isHomePage && (
+            {isFullPage && (
               <button
                 type="button"
                 onClick={() => window.dispatchEvent(new CustomEvent("open-command-palette"))}
@@ -400,7 +395,7 @@ export default function Nav() {
               ) : (
                 <a
                   key={link.href}
-                  href={isHomePage ? link.href : `/${link.href}`}
+                  href={isFullPage ? link.href : `/full${link.href}`}
                   aria-current={isActive ? "location" : undefined}
                   onClick={(e) => handleLinkClick(e, link.href)}
                   className={className}

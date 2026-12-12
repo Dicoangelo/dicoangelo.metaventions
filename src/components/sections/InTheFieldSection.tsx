@@ -5,9 +5,10 @@ import { fieldPhotos, type FieldPhoto } from "@/content/in-the-field";
 
 interface InTheFieldSectionProps {
   isLight: boolean;
+  compactTop?: boolean;
 }
 
-export function InTheFieldSection({ isLight }: InTheFieldSectionProps) {
+export function InTheFieldSection({ isLight, compactTop = false }: InTheFieldSectionProps) {
   if (fieldPhotos.length === 0) return null;
 
   // Split into two rows for opposing-direction marquees
@@ -19,7 +20,7 @@ export function InTheFieldSection({ isLight }: InTheFieldSectionProps) {
     <section
       id="in-the-field"
       aria-label="In the field"
-      className={`pt-28 pb-12 md:pb-16 overflow-hidden ${
+      className={`${compactTop ? "pt-8" : "pt-28"} pb-12 md:pb-16 overflow-hidden ${
         isLight
           ? "bg-gradient-to-b from-white via-gray-50 to-white"
           : "bg-gradient-to-b from-[#050505] via-[#0a0a0a] to-[#050505]"

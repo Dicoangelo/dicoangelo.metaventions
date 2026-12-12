@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
+import { useRouter } from "next/navigation";
 import { useTheme } from "./ThemeProvider";
 
 interface Command {
@@ -19,6 +20,7 @@ interface CommandPaletteProps {
 
 export default function CommandPalette({ className = "" }: CommandPaletteProps) {
   const { theme, toggleTheme } = useTheme();
+  const router = useRouter();
   const isLight = theme === "light";
   const [isOpen, setIsOpen] = useState(false);
   const [search, setSearch] = useState("");
@@ -48,8 +50,19 @@ export default function CommandPalette({ className = "" }: CommandPaletteProps) 
   const commands: Command[] = useMemo(() => [
     // Navigation
     {
+      id: "overview",
+      label: "Switch to 2-Page Overview",
+      icon: <HomeIcon />,
+      action: () => {
+        setIsOpen(false);
+        router.push("/");
+      },
+      category: "navigation",
+      keywords: ["summary", "overview", "landing", "clean", "short"],
+    },
+    {
       id: "home",
-      label: "Go to Home",
+      label: "Go to Top of Full Access",
       icon: <HomeIcon />,
       action: () => scrollToSection(""),
       category: "navigation",
@@ -205,7 +218,7 @@ export default function CommandPalette({ className = "" }: CommandPaletteProps) 
       category: "easter-egg",
       keywords: ["job", "work", "opportunity"],
     },
-  ], [isLight, toggleTheme, scrollToSection]);
+  ], [isLight, toggleTheme, scrollToSection, router]);
 
   // Fuzzy search filter
   const filteredCommands = useMemo(() => {

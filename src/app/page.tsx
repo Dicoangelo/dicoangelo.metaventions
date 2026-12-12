@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import OriginalHome from "@/components/OriginalHome";
+import LandingHome from "@/components/LandingHome";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
-  return <OriginalHome />;
+  return <LandingHome />;
 }

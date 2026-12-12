@@ -35,10 +35,10 @@ export default function NotFound() {
   };
 
   const suggestions = [
-    { emoji: "🏠", label: "Home", href: "/" },
-    { emoji: "📄", label: "Resume", href: "/#resume" },
-    { emoji: "🚀", label: "Projects", href: "/#projects" },
-    { emoji: "💬", label: "Contact", href: "/#contact" },
+    { emoji: "🏠", label: "Overview", href: "/" },
+    { emoji: "⚡", label: "Full Access", href: "/full" },
+    { emoji: "🚀", label: "Projects", href: "/full#projects" },
+    { emoji: "💬", label: "Contact", href: "/full#contact" },
   ];
 
   const funMessages = [

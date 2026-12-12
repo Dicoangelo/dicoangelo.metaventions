@@ -1,0 +1,70 @@
+import { describe, it, expect, vi, beforeEach } from "vitest";
+import { render, screen } from "@testing-library/react";
+import LandingHome from "../LandingHome";
+
+const replaceMock = vi.fn();
+
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({
+    replace: replaceMock,
+    push: vi.fn(),
+  }),
+}));
+
+vi.mock("next/image", () => ({
+  default: ({
+    alt,
+    src,
+    className,
+  }: {
+    alt: string;
+    src: string;
+    className?: string;
+  }) => <img alt={alt} src={src} className={className} />,
+}));
+
+vi.mock("@/components/ThemeProvider", () => ({
+  useTheme: () => ({
+    theme: "dark",
+    toggleTheme: vi.fn(),
+    isTransitioning: false,
+  }),
+  ThemeToggle: () => <button type="button" aria-label="Switch to light mode" />,
+}));
+
+describe("LandingHome", () => {
+  beforeEach(() => {
+    replaceMock.mockReset();
+    window.history.replaceState(null, "", "/");
+  });
+
+  it("renders the concise 1-2 page overview with links into Full Access Mode", () => {
+    const { container } = render(<LandingHome />);
+
+    expect(screen.getByRole("heading", { level: 1, name: /Dico Angelo/i })).toBeInTheDocument();
+    expect(screen.getAllByText(/EZRA \(Adecco Group\)/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/\$800M\+/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText(/NeurIPS 2026 · LP4FM Poster/i)).toBeInTheDocument();
+
+    const fullAccessLinks = screen
+      .getAllByRole("link", { name: /Full Access/i })
+      .map((el) => el.getAttribute("href"));
+    expect(fullAccessLinks.length).toBeGreaterThanOrEqual(2);
+    expect(fullAccessLinks.some((href) => href === "/full")).toBe(true);
+
+    // Ensure no em dashes slip into visible copy
+    expect(container.textContent).not.toContain("—");
+  });
+
+  it("redirects legacy Full Access hash fragments to /full", () => {
+    window.history.replaceState(null, "", "/#ask");
+    render(<LandingHome />);
+    expect(replaceMock).toHaveBeenCalledWith("/full#ask");
+  });
+
+  it("keeps landing page hashes like #contact on the root page", () => {
+    window.history.replaceState(null, "", "/#contact");
+    render(<LandingHome />);
+    expect(replaceMock).not.toHaveBeenCalled();
+  });
+});
