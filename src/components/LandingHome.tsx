@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -224,6 +224,17 @@ export default function LandingHome() {
   const { theme } = useTheme();
   const isLight = theme === "light";
   const router = useRouter();
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText("dicoangelo@metaventionsai.com");
+      setCopiedEmail(true);
+      window.setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      // Clipboard API unavailable; mailto link remains directly clickable.
+    }
+  };
 
   // Preserve legacy deep links (e.g. /#ask, /#analyze, /#projects, /#timeline)
   // by routing them cleanly to Full Access Mode on load or hashchange.
@@ -868,7 +879,7 @@ export default function LandingHome() {
                 </p>
               </div>
 
-              <div className="flex flex-col sm:flex-row flex-wrap gap-3">
+              <div className="flex flex-col sm:flex-row flex-wrap gap-2.5">
                 <a
                   href="mailto:dicoangelo@metaventionsai.com"
                   className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-[13.5px] font-semibold text-white transition-all duration-200 hover:-translate-y-0.5"
@@ -879,6 +890,37 @@ export default function LandingHome() {
                 >
                   <span>dicoangelo@metaventionsai.com</span>
                 </a>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  aria-label="Copy email address dicoangelo@metaventionsai.com"
+                  className={`inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl border text-[13px] font-semibold transition-all duration-200 hover:-translate-y-0.5 cursor-pointer ${
+                    copiedEmail
+                      ? isLight
+                        ? "bg-emerald-50 border-emerald-300 text-emerald-700"
+                        : "bg-emerald-500/15 border-emerald-500/35 text-emerald-300"
+                      : isLight
+                        ? "bg-white border-gray-200 text-gray-700 hover:border-gray-300"
+                        : "bg-white/[0.04] border-white/[0.10] text-[#d1d5db] hover:border-white/[0.22] hover:text-white"
+                  }`}
+                >
+                  {copiedEmail ? (
+                    <>
+                      <svg aria-hidden="true" className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth={2.2} viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="m5 13 4 4L19 7" />
+                      </svg>
+                      <span>Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <svg aria-hidden="true" className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24">
+                        <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                      </svg>
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
                 <a
                   href="mailto:dico.angelo97@gmail.com"
                   className={`inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border text-[13.5px] font-semibold transition-all duration-200 hover:-translate-y-0.5 ${

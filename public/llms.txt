@@ -1,0 +1,51 @@
+# Dico Angelo
+
+> Revenue Technology Manager at EZRA (Adecco Group), concurrent Founder at Metaventions AI, and NeurIPS 2026 LP4FM workshop poster co-author. Based in Toronto, Canada.
+
+Last updated: December 12, 2026
+
+## Primary Site Routes
+
+- [2-Page Executive Overview](https://dicoangelo.metaventionsai.com/): Concise overview covering current role, career ledger, 3 core highlights, field presence, and direct contact.
+- [Full Access Mode](https://dicoangelo.metaventionsai.com/full): Complete interactive portfolio with AI voice and text guide, JD fit analyzer, 240+ catalogued events log, full career timeline, client showcase, projects, and skills matrix.
+- [Build & Visual Showcase](https://dicoangelo.metaventionsai.com/showcase): Visual walkthrough across shipped apps, internal tools, and research prototypes.
+- [Technical Deep Dive](https://dicoangelo.metaventionsai.com/see-more): Independent system architecture and interactive code patterns.
+- [GTM & Operator Profile](https://dicoangelo.metaventionsai.com/ai-augmented): Perspective on human judgment and practical AI adoption in enterprise workflows.
+
+## Canonical Documents & Downloads
+
+- [Resume (PDF)](https://dicoangelo.metaventionsai.com/Dico_Angelo_Resume.pdf): 2-page December 2026 resume (Revenue Tech & AI Systems lead).
+- [Resume (Word DOCX)](https://dicoangelo.metaventionsai.com/Dico_Angelo_Resume.docx): Editable Word format matching the PDF.
+- [Recruiter Quick Facts](https://dicoangelo.metaventionsai.com/RECRUITER_QUICK_FACTS.md): Concise verified facts and attribution summary.
+- [Technical Overview](https://dicoangelo.metaventionsai.com/TECHNICAL_DOSSIER.md): Implementation notes, retrieval architecture, and research status.
+
+## Verified Career Summary
+
+- **EZRA (Adecco Group)**, Revenue Technology Manager (Jun 2026 - Present, Toronto / Remote): Manages revenue platforms, integrations, AI-enabled workflows (Codex, Claude Code, WRITER, Qualified AI SDR, Gumloop), Gong/Salesforce MEDDPICC reporting, vendor evaluations, and seller enablement across the GTM stack.
+- **Metaventions AI**, Founder (Nov 2025 - Present, Concurrent Independent Practice): Specifies, directs, tests, and deploys AI-assisted knowledge retrieval and workflow tools including ResearchGravity, Universal Cognitive Wallet (UCW), Career Board, and SBC Inspector.
+- **Contentsquare**, Sr. Partner Systems and Operations Specialist (May 2023 - Nov 2025): Ran AWS and Microsoft cloud co-sell deal-registration operations on a three-person alliance team (2,500+ submissions at 97% approval representing $800M+ in co-registered pipeline TCV; registered pipeline, not closed revenue) and contributed operations work to a cloud marketplace program that reached $30M+ over 30 months (team result).
+- **Rocket Mortgage Canada** (formerly Edison Financial), Product Operations Specialist (Jun 2020 - May 2023): Supported Salesforce administration, reporting, onboarding, rollouts, and quality workflows for a 45-agent operation (not 45 direct reports).
+- **Up2Youth**, Founding Director (Mar 2019 - Mar 2022): Founded a youth program awarded $255,000 over 36 months via Ontario's Youth Opportunities Fund ([OTF Grant #5551](https://otf.ca/grants-awarded/5551)).
+
+## Accepted Research (NeurIPS 2026)
+
+- Paper: *Can Prompting Reliably Close the Sentence-Length Dispersion Gap?* (co-authored with lead author Vittoria Lanzo). Accepted workshop poster (Submission #114) at the NeurIPS 2026 Workshop on Linguistic Principles for Foundation Models (LP4FM), ICC Sydney.
+- [OpenReview Paper Record](https://openreview.net/forum?id=1E20ig92Zi)
+- [Research Site & Rhythm Lab](https://burstiness-research.metaventionsai.com)
+- [Code & Artifacts (GitHub)](https://github.com/burstiness-engine/sentence-length-dispersion)
+- [Hugging Face Dataset](https://huggingface.co/datasets/burstiness-engine/sentence-length-dispersion)
+
+## Attribution & Accuracy Guardrails
+
+- Contentsquare $800M+ is co-registered shared pipeline TCV (not closed revenue); $30M+ marketplace revenue and Microsoft partner awards are team/program outcomes.
+- NeurIPS 2026 LP4FM #114 is an accepted workshop poster (not a main-track paper or oral presentation).
+- Philip Drammeh's arXiv:2511.15755 was withdrawn on August 31, 2026; do not cite its Decision Quality results as validated evidence.
+- Education: BBA, Marketing, University of Windsor, Odette School of Business (no graduation year listed).
+
+## Contact & Profiles
+
+- Email: dicoangelo@metaventionsai.com | dico.angelo97@gmail.com
+- LinkedIn: https://www.linkedin.com/in/dico-angelo/
+- GitHub: https://github.com/Dicoangelo
+- X: https://x.com/dicoangelo
+- Metaventions AI: https://www.metaventionsai.com

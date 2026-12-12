@@ -14,24 +14,25 @@ interface Message {
 
 const SUGGESTED_QUESTIONS: { tag: string; question: string }[] = [
   { tag: "Current role · EZRA", question: "What does Dico do as Revenue Technology Manager at EZRA?" },
+  { tag: "NeurIPS 2026 · LP4FM", question: "Tell me about his accepted NeurIPS 2026 workshop poster on sentence-length dispersion." },
   { tag: "Partner Ops · Contentsquare", question: "What partner systems did he wire at Contentsquare?" },
   { tag: "Cloud operations · Shared pipeline", question: "How do the $800M shared pipeline and $30M program revenue figures differ?" },
-  { tag: "OneCRM", question: "What was his contribution to the cloud alliance side of OneCRM?" },
   { tag: "AI-assisted development", question: "How does Dico build and validate systems with AI tools?" },
   { tag: "UCW · Sovereign AI", question: "What is the Universal Cognitive Wallet?" },
 ];
 
 const PROFILE_METRICS: { value: string; label: string }[] = [
-  { value: "GTM", label: "Revenue technology" },
-  { value: "CRM", label: "Partner systems" },
-  { value: "AI", label: "Assisted development" },
-  { value: "Tools", label: "Adoption & enablement" },
+  { value: "EZRA", label: "Revenue Tech Mgr" },
+  { value: "$800M+", label: "Shared pipeline TCV" },
+  { value: "NeurIPS '26", label: "LP4FM poster" },
+  { value: "240+", label: "Events · 10+ cities" },
 ];
 
 const PROFILE_LINKS: { label: string; href: string }[] = [
+  { label: "Resume PDF", href: "/Dico_Angelo_Resume.pdf" },
   { label: "GitHub", href: "https://github.com/Dicoangelo" },
   { label: "LinkedIn", href: "https://linkedin.com/in/dico-angelo" },
-  { label: "Email", href: "mailto:dico.angelo97@gmail.com" },
+  { label: "Email", href: "mailto:dicoangelo@metaventionsai.com" },
 ];
 
 const CAREER_STAGES: { label: string; detail: string; state: "done" | "active" }[] = [

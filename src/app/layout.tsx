@@ -52,9 +52,16 @@ const personSchema = {
   nationality: "Canadian",
   sameAs: [
     "https://github.com/Dicoangelo",
-    "https://www.linkedin.com/in/dico-angelo/"
+    "https://www.linkedin.com/in/dico-angelo/",
+    "https://x.com/dicoangelo",
+    "https://www.metaventionsai.com",
+    "https://openreview.net/forum?id=1E20ig92Zi",
+    "https://huggingface.co/datasets/burstiness-engine/sentence-length-dispersion",
   ],
   knowsAbout: [
+    "Revenue Technology",
+    "GTM Operations",
+    "Empirical LLM Evaluation",
     "Multi-Agent Systems",
     "AI Operations",
     "Cloud Marketplace Operations",
@@ -70,7 +77,7 @@ const personSchema = {
     "Agentic Architectures",
     "Salesforce",
     "AWS",
-    "Partner Operations"
+    "Partner Operations",
   ],
   knowsLanguage: ["en-US", "en-CA"],
   alumniOf: {

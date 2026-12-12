@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import LandingHome from "../LandingHome";
 
 const replaceMock = vi.fn();
@@ -66,5 +66,17 @@ describe("LandingHome", () => {
     window.history.replaceState(null, "", "/#contact");
     render(<LandingHome />);
     expect(replaceMock).not.toHaveBeenCalled();
+  });
+
+  it("copies primary contact email to clipboard with confirmation", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText },
+      configurable: true,
+    });
+    render(<LandingHome />);
+    fireEvent.click(screen.getByRole("button", { name: /Copy email address/i }));
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith("dicoangelo@metaventionsai.com"));
+    expect(screen.getByText("Copied")).toBeInTheDocument();
   });
 });

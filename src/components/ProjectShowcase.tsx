@@ -12,6 +12,7 @@ interface Project {
   papers: string[];
   github: string;
   source?: { label: string; url: string };
+  dataset?: { label: string; url: string };
   demo?: string;
   loc: string;
 }
@@ -39,6 +40,7 @@ const projects: Project[] = [
     ],
     github: "https://github.com/burstiness-engine/sentence-length-dispersion",
     source: { label: "OpenReview paper", url: "https://openreview.net/forum?id=1E20ig92Zi" },
+    dataset: { label: "Hugging Face dataset", url: "https://huggingface.co/datasets/burstiness-engine/sentence-length-dispersion" },
     demo: "https://burstiness-research.metaventionsai.com",
     loc: "Accepted workshop poster"
   },
@@ -272,7 +274,7 @@ export default function ProjectShowcase({ isLight }: ProjectShowcaseProps) {
                       {project.tagline}
                     </p>
                   </div>
-                  <div className="flex gap-3 mt-4 md:mt-0">
+                  <div className="flex flex-wrap gap-2.5 mt-4 md:mt-0">
                     <a
                       href={project.source?.url ?? project.github}
                       target="_blank"
@@ -285,6 +287,20 @@ export default function ProjectShowcase({ isLight }: ProjectShowcaseProps) {
                     >
                       {project.source?.label ?? "GitHub profile"} →
                     </a>
+                    {project.dataset && (
+                      <a
+                        href={project.dataset.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`px-4 py-2 rounded-lg border text-sm font-medium transition-colors ${
+                          isLight
+                            ? 'border-gray-300 hover:bg-gray-100'
+                            : 'border-[#262626] hover:bg-[#1a1a1a]'
+                        }`}
+                      >
+                        {project.dataset.label} →
+                      </a>
+                    )}
                     {project.demo && (
                       <a
                         href={project.demo}
