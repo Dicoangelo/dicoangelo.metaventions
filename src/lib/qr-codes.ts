@@ -21,7 +21,7 @@ export const QR_TARGETS: QrTarget[] = [
   },
   {
     id: 'vcard',
-    label: 'Save Contact',
+    label: 'Contact',
     subtitle: '1-Tap vCard (.vcf)',
     url: 'https://dicoangelo.metaventionsai.com/dico-angelo.vcf',
     size: 37,

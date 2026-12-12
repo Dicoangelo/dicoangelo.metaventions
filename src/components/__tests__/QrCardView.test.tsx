@@ -24,9 +24,9 @@ describe("QrCardView", () => {
       screen.getByRole("img", { name: /QR code for Portfolio: https:\/\/dicoangelo\.metaventionsai\.com/i })
     ).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("tab", { name: /Save Contact/i }));
+    fireEvent.click(screen.getByRole("tab", { name: /^Contact$/i }));
     expect(
-      screen.getByRole("img", { name: /QR code for Save Contact: https:\/\/dicoangelo\.metaventionsai\.com\/dico-angelo\.vcf/i })
+      screen.getByRole("img", { name: /QR code for Contact: https:\/\/dicoangelo\.metaventionsai\.com\/dico-angelo\.vcf/i })
     ).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("tab", { name: /NeurIPS '26/i }));
