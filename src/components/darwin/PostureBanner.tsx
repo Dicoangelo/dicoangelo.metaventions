@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import type { DarwinSectionId } from "./types";
 
 interface PostureBannerProps {
@@ -134,6 +134,7 @@ export default function PostureBanner({
   onJumpSection,
 }: PostureBannerProps) {
   const [openTermId, setOpenTermId] = useState<string | null>(null);
+  const pointerFocusingRef = useRef<boolean>(false);
 
   useEffect(() => {
     if (!openTermId) return;
@@ -202,8 +203,20 @@ export default function PostureBanner({
                 type="button"
                 aria-expanded={isOpen}
                 aria-describedby={isOpen ? `glossary-tip-${term.id}` : undefined}
-                onClick={() => setOpenTermId(isOpen ? null : term.id)}
-                onFocus={() => setOpenTermId(term.id)}
+                onPointerDown={() => {
+                  pointerFocusingRef.current = true;
+                }}
+                onFocus={() => {
+                  if (pointerFocusingRef.current) {
+                    pointerFocusingRef.current = false;
+                    return;
+                  }
+                  setOpenTermId(term.id);
+                }}
+                onClick={() => {
+                  pointerFocusingRef.current = false;
+                  setOpenTermId(isOpen ? null : term.id);
+                }}
                 className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-mono text-[10.5px] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 ${
                   isOpen
                     ? "border-purple-400/70 bg-purple-500/25 text-white"
