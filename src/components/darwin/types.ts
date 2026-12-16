@@ -1,0 +1,123 @@
+export const ASSET_BASE = "https://grokbot-command-mcp.vercel.app/assets";
+export const FRONTIER_ALPHA_BASE = "https://frontier-alpha.metaventionsai.com";
+
+export type RegimeStatus =
+  | "CALM_FULL"
+  | "ELEVATED_WATCH"
+  | "DEFENSIVE_HAIRCUT"
+  | "CRASH_PROTECT";
+
+export interface LiveFrontierHolding {
+  ticker: string;
+  tier: string;
+  theme?: string;
+  cadence?: string;
+  resolvable?: number;
+  baseWeight?: number;
+  regimeAdjustedWeight: number;
+  allocatedUsd?: number;
+  lastPrice: number | null;
+  estShares?: number | null;
+  annVolPct?: number | null;
+}
+
+export interface LiveFrontierPaperOrder {
+  symbol: string;
+  side: "buy" | "sell";
+  notionalUsd: number;
+  estShares: number | null;
+  targetWeight: number;
+  dryRun: true;
+}
+
+export interface LiveFrontierRegime {
+  engine?: string;
+  asOfDate: string;
+  dataSource: string;
+  capitalUsd?: number;
+  regime: {
+    q90SpyAbsReturn?: number;
+    q90VixAbsReturn?: number;
+    currentHarVolPct: number;
+    currentBurstinessBn: number;
+    shockDensity21d: number;
+    recentShockCount126d?: number;
+    status: string;
+    grossEquityScale: number;
+    defensiveReserveScale: number;
+    defensiveGoldShare?: number;
+    defensiveTbillShare?: number;
+    observations?: number;
+  };
+  crowding: {
+    threshold?: number;
+    r0: number;
+    crowdedPairs?: Array<{ a: string; b: string; correlation: number }>;
+  };
+  falsificationSummary: {
+    verdict?: string;
+    alpha?: number;
+    decoyPassed: boolean;
+    passedFactors?: string[];
+    quarantinedCrowdedFactors?: CrowdedFactorQuarantine[];
+    crowdingR0Before?: number;
+    crowdingR0After?: number;
+  };
+  holdings: LiveFrontierHolding[];
+  paperOrderPreview?: LiveFrontierPaperOrder[];
+}
+
+export interface CrowdedFactorQuarantine {
+  factor: string;
+  cloneOf: string;
+  correlation: number;
+}
+
+export interface FactorFalsificationResult {
+  factor: string;
+  rawAdjustment: number;
+  centeredAdjustment: number;
+  zScore: number;
+  pValue: number;
+  qValue: number;
+  passed: boolean;
+  quarantinedAsCloneOf?: string;
+}
+
+export interface FalsificationGateReport {
+  alpha: number;
+  permutations: number;
+  seed: number;
+  baselineDriftRemoved: number;
+  passedFactors: string[];
+  rejectedFactors: string[];
+  quarantinedCrowdedFactors: CrowdedFactorQuarantine[];
+  crowdingR0Before: number;
+  crowdingR0After: number;
+  decoyPassed: boolean;
+  verdict: "VERIFIED" | "DEAD_SALMON_BLOCKED";
+  factorResults: FactorFalsificationResult[];
+}
+
+export const TIER_STYLES: Record<string, string> = {
+  MACRO_HEDGE: "bg-amber-500/15 text-amber-300 border border-amber-400/30",
+  CORE_STACK: "bg-purple-500/20 text-purple-200 border border-purple-400/35",
+  TIER_1: "bg-sky-500/15 text-sky-300 border border-sky-400/30",
+  TIER_4: "bg-orange-500/15 text-orange-300 border border-orange-400/30",
+  DEFENSIVE_CASH: "bg-teal-400/15 text-teal-200 border border-teal-400/35",
+};
+
+export type DarwinSectionId =
+  | "regime"
+  | "falsification"
+  | "backtest"
+  | "blotter"
+  | "fleet";
+
+export const SECTION_NAV_ITEMS: Array<{ id: DarwinSectionId; label: string }> = [
+  { id: "regime", label: "Regime" },
+  { id: "falsification", label: "Falsification Lab" },
+  { id: "backtest", label: "Backtest Proofs" },
+  { id: "blotter", label: "Paper Blotter" },
+  { id: "fleet", label: "235-Agent Fleet" },
+];
