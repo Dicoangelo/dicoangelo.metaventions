@@ -14,6 +14,8 @@ export interface CatalogBot {
   skills_count?: number;
   description?: string;
   share_url?: string;
+  import_url?: string;
+  deeplink?: string;
   url?: string;
 }
 
@@ -153,6 +155,8 @@ export interface CompiledSwarmResult {
     skills_count: number;
     description: string;
     share_url: string | null;
+    import_url: string | null;
+    deeplink: string | null;
     rawScore: number;
     centeredScore: number;
   }>;
@@ -374,6 +378,8 @@ export function compileGrokFleetSwarm(opts?: {
     skills_count: number;
     description: string;
     share_url: string | null;
+    import_url: string | null;
+    deeplink: string | null;
     rawScore: number;
     centeredScore: number;
     signature: Set<string>;
@@ -402,7 +408,9 @@ export function compileGrokFleetSwarm(opts?: {
         integrations: b.integrations || [],
         skills_count: Number(b.skills_count || 0),
         description: String(b.description || "").slice(0, 200),
-        share_url: b.share_url || b.url || null,
+        share_url: b.import_url || b.share_url || b.url || null,
+        import_url: b.import_url || b.share_url || b.url || null,
+        deeplink: b.deeplink || null,
         rawScore: raw + skillBonus,
         centeredScore: 0,
         signature: sig,
@@ -424,7 +432,9 @@ export function compileGrokFleetSwarm(opts?: {
         integrations: b.integrations || [],
         skills_count: Number(b.skills_count || 0),
         description: String(b.description || "").slice(0, 200),
-        share_url: b.share_url || b.url || null,
+        share_url: b.import_url || b.share_url || b.url || null,
+        import_url: b.import_url || b.share_url || b.url || null,
+        deeplink: b.deeplink || null,
         rawScore: 0.5 + Math.min(1.0, Number(b.skills_count || 0) / 15),
         centeredScore: 0,
         signature: sig,
@@ -523,6 +533,8 @@ export function compileGrokFleetSwarm(opts?: {
       skills_count: item.skills_count,
       description: item.description,
       share_url: item.share_url,
+      import_url: item.import_url,
+      deeplink: item.deeplink,
       rawScore: item.rawScore,
       centeredScore: item.centeredScore,
     })),

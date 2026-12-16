@@ -571,16 +571,26 @@ export default function DarwinPortfolioDeck({
                       <span className="rounded bg-white/10 px-2 py-0.5 font-mono text-[10px] text-zinc-300">
                         {b.source} | z={b.centeredScore} | {b.skills_count} skills
                       </span>
-                      {b.share_url && (
-                        <a
-                          href={b.share_url}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="rounded-lg border border-purple-400/40 bg-purple-500/20 px-2.5 py-1 text-[11px] font-semibold text-purple-100 hover:bg-purple-500/35"
-                        >
-                          Open Bot
-                        </a>
-                      )}
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {b.deeplink && (
+                          <a
+                            href={b.deeplink}
+                            className="rounded-lg border border-teal-400/40 bg-teal-400/15 px-2.5 py-1 text-[11px] font-semibold text-[#00f5d4] hover:bg-teal-400/25"
+                          >
+                            Launch Bot
+                          </a>
+                        )}
+                        {(b.import_url || b.share_url) && (
+                          <a
+                            href={b.import_url || b.share_url || "#"}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="rounded-lg border border-purple-400/40 bg-purple-500/20 px-2.5 py-1 text-[11px] font-semibold text-purple-100 hover:bg-purple-500/35"
+                          >
+                            x.ai Template
+                          </a>
+                        )}
+                      </div>
                     </div>
                   </div>
                 ))}
