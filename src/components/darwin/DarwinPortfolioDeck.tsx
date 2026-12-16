@@ -1,12 +1,37 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import type {
   CompiledSwarmResult,
   DarwinPortfolioAudit,
 } from "@/lib/darwin-harness";
 
 const ASSET_BASE = "https://grokbot-command-mcp.vercel.app/assets";
+const FRONTIER_ALPHA_BASE = "https://frontier-alpha.metaventionsai.com";
+
+interface LiveFrontierRegime {
+  asOfDate: string;
+  dataSource: string;
+  regime: {
+    currentHarVolPct: number;
+    currentBurstinessBn: number;
+    shockDensity21d: number;
+    status: string;
+    grossEquityScale: number;
+    defensiveReserveScale: number;
+  };
+  crowding: {
+    r0: number;
+  };
+  falsificationSummary: {
+    decoyPassed: boolean;
+  };
+  holdings: Array<{
+    ticker: string;
+    regimeAdjustedWeight: number;
+    lastPrice: number | null;
+  }>;
+}
 
 const PRESETS = [
   {
@@ -44,6 +69,31 @@ export default function DarwinPortfolioDeck({
   const [goal, setGoal] = useState<string>(initialAudit.monitoring_swarm.goal);
   const [swarm, setSwarm] = useState<CompiledSwarmResult>(initialAudit.monitoring_swarm);
   const [compiling, setCompiling] = useState<boolean>(false);
+  const [liveFrontier, setLiveFrontier] = useState<LiveFrontierRegime | null>(null);
+  const [syncingLive, setSyncingLive] = useState<boolean>(false);
+
+  async function syncFromFrontierAlpha(forceRefresh = false) {
+    setSyncingLive(true);
+    try {
+      const resp = await fetch(
+        `${FRONTIER_ALPHA_BASE}/api/v1/darwin/regime?capital=${capital}${forceRefresh ? "&refresh=true" : ""}`
+      );
+      if (!resp.ok) return;
+      const json = (await resp.json()) as { success?: boolean; data?: LiveFrontierRegime };
+      if (json.success && json.data) {
+        setLiveFrontier(json.data);
+      }
+    } catch {
+      // Fall back cleanly to SSR verified snapshot
+    } finally {
+      setSyncingLive(false);
+    }
+  }
+
+  useEffect(() => {
+    void syncFromFrontierAlpha(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const snap = initialAudit.snapshot;
   const oosFull = snap.blind_oos_benchmarks.darwin_full_phase2b;
@@ -51,6 +101,17 @@ export default function DarwinPortfolioDeck({
   const oosNaive = snap.blind_oos_benchmarks.naive_top6_momentum;
   const oosSpy = snap.blind_oos_benchmarks.spy_buy_hold;
   const reg = snap.phase2b_regime;
+  const activeHarVol = liveFrontier?.regime.currentHarVolPct ?? reg.current_har_vol_pct;
+  const activeBn = liveFrontier?.regime.currentBurstinessBn ?? reg.current_bn;
+  const activeShockDensity = liveFrontier?.regime.shockDensity21d ?? reg.current_shock_density_21d;
+  const activeRegimeStatus = liveFrontier?.regime.status ?? reg.status;
+  const activeGrossScale = liveFrontier?.regime.grossEquityScale ?? initialAudit.regime_gross_equity_scale;
+  const activeReserveScale = liveFrontier?.regime.defensiveReserveScale ?? initialAudit.defensive_reserve_scale;
+  const activeR0 = liveFrontier?.crowding.r0 ?? snap.live_portfolio.r0;
+  const activeAsOf = liveFrontier?.asOfDate ?? snap.as_of_date;
+  const liveHoldingMap = new Map(
+    (liveFrontier?.holdings ?? []).map((h) => [h.ticker, h])
+  );
   const ddReductionPct =
     Math.round((1 - oosFull.max_drawdown_pct / oosNaive.max_drawdown_pct) * 1000) / 10;
 
@@ -108,6 +169,14 @@ export default function DarwinPortfolioDeck({
               Dico Profile
             </a>
             <a
+              href={FRONTIER_ALPHA_BASE}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-full border border-teal-400/40 bg-teal-400/10 px-3 py-1.5 text-[#00f5d4] transition hover:bg-teal-400/20"
+            >
+              Frontier Alpha
+            </a>
+            <a
               href="https://grokbot-command-mcp.vercel.app"
               target="_blank"
               rel="noreferrer"
@@ -134,8 +203,26 @@ export default function DarwinPortfolioDeck({
       </nav>
 
       <main className="mx-auto max-w-7xl px-6 py-8 pb-16">
-        <div className="mb-2 font-mono text-[11px] uppercase tracking-[0.14em] text-purple-300">
-          BLACK AMETHYST QUANT + GROKFLEET 243-AGENT SUBSTRATE // AS OF {snap.as_of_date}
+        <div className="mb-2 flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.14em] text-purple-300">
+          <span>
+            BLACK AMETHYST QUANT + GROKFLEET 243-AGENT SUBSTRATE // AS OF {activeAsOf}
+          </span>
+          <button
+            type="button"
+            disabled={syncingLive}
+            onClick={() => void syncFromFrontierAlpha(true)}
+            className={`rounded-full border px-2.5 py-0.5 text-[10px] font-semibold transition ${
+              liveFrontier
+                ? "border-teal-400/45 bg-teal-400/15 text-[#00f5d4]"
+                : "border-white/15 bg-white/5 text-zinc-300 hover:border-purple-400/50"
+            }`}
+          >
+            {syncingLive
+              ? "SYNCING FRONTIER ALPHA..."
+              : liveFrontier
+                ? "LIVE BRIDGE: FRONTIER-ALPHA.METAVENTIONSAI.COM"
+                : "SNAPSHOT MODE (SYNC LIVE)"}
+          </button>
         </div>
         <h1 className="mb-3 bg-gradient-to-r from-white via-purple-200 to-sky-300 bg-clip-text text-3xl font-extrabold tracking-tight text-transparent sm:text-5xl">
           Darwin-Immune Chokepoint Portfolio &amp; 235-Agent Swarm Compiler
@@ -203,7 +290,7 @@ export default function DarwinPortfolioDeck({
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-base font-bold">Live Regime-Adjusted Chokepoint Allocation</h2>
               <span className="rounded-full border border-teal-400/35 bg-teal-400/10 px-3 py-1 font-mono text-[11px] font-semibold text-[#00f5d4]">
-                R0 = {snap.live_portfolio.r0} | Gross Eq {(initialAudit.regime_gross_equity_scale * 100).toFixed(1)}%
+                R0 = {activeR0} | Gross Eq {(activeGrossScale * 100).toFixed(1)}%
               </span>
             </div>
 
@@ -251,8 +338,11 @@ export default function DarwinPortfolioDeck({
                 </thead>
                 <tbody>
                   {initialAudit.allocated_holdings.map((h) => {
-                    const usd = Math.round(capital * h.regime_adjusted_weight);
-                    const shs = h.last_price ? (usd / h.last_price).toFixed(2) : "-";
+                    const liveRow = liveHoldingMap.get(h.ticker);
+                    const effW = liveRow?.regimeAdjustedWeight ?? h.regime_adjusted_weight;
+                    const spot = liveRow?.lastPrice ?? h.last_price;
+                    const usd = Math.round(capital * effW);
+                    const shs = spot ? (usd / spot).toFixed(2) : "-";
                     return (
                       <tr key={h.ticker} className="border-b border-white/5 hover:bg-white/[0.02]">
                         <td className="py-2.5 pr-2 font-bold text-[#c9a227]">{h.ticker}</td>
@@ -266,7 +356,7 @@ export default function DarwinPortfolioDeck({
                           </span>
                         </td>
                         <td className="py-2.5 pr-2 font-semibold">
-                          {(h.regime_adjusted_weight * 100).toFixed(1)}%
+                          {(effW * 100).toFixed(1)}%
                         </td>
                         <td className="py-2.5 pr-2 font-mono">${usd.toLocaleString()}</td>
                         <td className="py-2.5 pr-2 font-mono text-zinc-400">{shs}</td>
@@ -285,34 +375,34 @@ export default function DarwinPortfolioDeck({
               <h2 className="text-base font-bold">Phase 2B Volatility-Burstiness Regime</h2>
               <span
                 className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold ${
-                  reg.status === "DEFENSIVE_HAIRCUT"
+                  activeRegimeStatus === "DEFENSIVE_HAIRCUT"
                     ? "border-amber-400/40 bg-amber-500/15 text-amber-300"
                     : "border-teal-400/35 bg-teal-400/10 text-[#00f5d4]"
                 }`}
               >
-                {reg.status}
+                {activeRegimeStatus}
               </span>
             </div>
 
             <div className="mb-3 grid grid-cols-2 gap-2.5">
               <div className="rounded-xl border border-white/10 bg-[#050508]/70 p-3">
                 <div className="text-[10px] uppercase tracking-wider text-zinc-400">Causal HAR-RV Vol</div>
-                <div className="mt-0.5 text-xl font-bold text-sky-400">{reg.current_har_vol_pct}%</div>
+                <div className="mt-0.5 text-xl font-bold text-sky-400">{activeHarVol}%</div>
               </div>
               <div className="rounded-xl border border-white/10 bg-[#050508]/70 p-3">
                 <div className="text-[10px] uppercase tracking-wider text-zinc-400">Kim-Jo Burstiness B_n</div>
-                <div className="mt-0.5 text-xl font-bold text-purple-300">{reg.current_bn}</div>
+                <div className="mt-0.5 text-xl font-bold text-purple-300">{activeBn}</div>
               </div>
               <div className="rounded-xl border border-white/10 bg-[#050508]/70 p-3">
                 <div className="text-[10px] uppercase tracking-wider text-zinc-400">21d Shock Density</div>
                 <div className="mt-0.5 text-xl font-bold text-[#c9a227]">
-                  {(reg.current_shock_density_21d * 100).toFixed(1)}%
+                  {(activeShockDensity * 100).toFixed(1)}%
                 </div>
               </div>
               <div className="rounded-xl border border-white/10 bg-[#050508]/70 p-3">
                 <div className="text-[10px] uppercase tracking-wider text-zinc-400">Defensive GLD / SHY</div>
                 <div className="mt-0.5 text-xl font-bold text-[#00f5d4]">
-                  {(initialAudit.defensive_reserve_scale * 100).toFixed(1)}%
+                  {(activeReserveScale * 100).toFixed(1)}%
                 </div>
               </div>
             </div>
