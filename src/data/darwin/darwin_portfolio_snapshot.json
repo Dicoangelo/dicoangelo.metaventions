@@ -1,0 +1,374 @@
+{
+  "generated_at": "2026-12-16T07:53:07.262192+00:00",
+  "as_of_date": "2026-12-14",
+  "universe_loaded": [
+    "ACMR",
+    "AVAV",
+    "AZTA",
+    "BE",
+    "CLF",
+    "CLS",
+    "EQT",
+    "FIX",
+    "GLD",
+    "INDI",
+    "IREN",
+    "KTOS",
+    "LEU",
+    "MP",
+    "RGEN",
+    "RXRX",
+    "SHLS",
+    "SMCI",
+    "SMR",
+    "STVN",
+    "UUUU",
+    "VRT",
+    "XLE",
+    "XLU"
+  ],
+  "universe_skipped": [
+    "APLD",
+    "ATKR",
+    "MBLY",
+    "WOLF"
+  ],
+  "train_period": "2022-03-02..2024-12-31 (713 trading days)",
+  "oos_period": "2025-01-02..2026-12-14 (489 trading days)",
+  "hv_gain_pct": 36.0,
+  "beats_random_search": true,
+  "phase2b_regime": {
+    "q90_spy": 0.01706,
+    "q90_vix": 0.09812,
+    "current_har_vol_pct": 18.55,
+    "current_bn": 0.2052,
+    "current_shock_density_21d": 0.476,
+    "status": "DEFENSIVE_HAIRCUT"
+  },
+  "dead_salmon_fdr_audit": {
+    "alpha": 0.05,
+    "decoy_leaks": 0,
+    "total_decoys": 25,
+    "real_survivors": []
+  },
+  "effective_bets": {
+    "core5_vertical_stack": 1.74,
+    "darwin_live_portfolio": 2.82
+  },
+  "champion_genes": {
+    "corr_cap": 0.719,
+    "max_weight": 0.224,
+    "top_k": 9,
+    "inv_vol_blend": 1.0,
+    "vol_target": 0.18,
+    "bn_threshold": 0.159,
+    "defensive_gold_share": 0.716,
+    "center_scores": true
+  },
+  "blind_oos_benchmarks": {
+    "spy_buy_hold": {
+      "ann_return_pct": 10.45,
+      "total_return_pct": 21.28,
+      "ann_vol_pct": 17.7,
+      "sharpe": 0.649,
+      "sortino": 0.952,
+      "calmar": 0.557,
+      "max_drawdown_pct": 18.76,
+      "avg_equity_exposure": 1.0,
+      "turnover_cost_bps_ann": 2.6
+    },
+    "equal_weight_chokepoint": {
+      "ann_return_pct": 26.49,
+      "total_return_pct": 57.78,
+      "ann_vol_pct": 42.36,
+      "sharpe": 0.767,
+      "sortino": 1.08,
+      "calmar": 0.645,
+      "max_drawdown_pct": 41.11,
+      "avg_equity_exposure": 1.0,
+      "turnover_cost_bps_ann": 10.4
+    },
+    "core5_vertical_stack": {
+      "ann_return_pct": 75.82,
+      "total_return_pct": 198.9,
+      "ann_vol_pct": 73.95,
+      "sharpe": 1.141,
+      "sortino": 1.596,
+      "calmar": 1.224,
+      "max_drawdown_pct": 61.93,
+      "avg_equity_exposure": 1.0,
+      "turnover_cost_bps_ann": 9.4,
+      "tickers": [
+        "BE",
+        "IREN",
+        "CLS",
+        "VRT"
+      ]
+    },
+    "naive_top6_momentum": {
+      "ann_return_pct": 32.68,
+      "total_return_pct": 73.1,
+      "ann_vol_pct": 49.67,
+      "sharpe": 0.82,
+      "sortino": 1.138,
+      "calmar": 0.694,
+      "max_drawdown_pct": 47.12,
+      "avg_equity_exposure": 1.0,
+      "turnover_cost_bps_ann": 9.3,
+      "tickers": [
+        "CLS",
+        "FIX",
+        "VRT",
+        "SMCI",
+        "AVAV",
+        "GLD"
+      ]
+    },
+    "darwin_quarantine_only": {
+      "ann_return_pct": 34.34,
+      "total_return_pct": 77.33,
+      "ann_vol_pct": 34.02,
+      "sharpe": 1.04,
+      "sortino": 1.425,
+      "calmar": 1.045,
+      "max_drawdown_pct": 32.86,
+      "avg_equity_exposure": 1.0,
+      "turnover_cost_bps_ann": 8.3,
+      "r0": 0.0
+    },
+    "darwin_full_phase2b": {
+      "ann_return_pct": 26.64,
+      "total_return_pct": 58.15,
+      "ann_vol_pct": 25.17,
+      "sharpe": 1.066,
+      "sortino": 1.437,
+      "calmar": 0.952,
+      "max_drawdown_pct": 27.98,
+      "avg_equity_exposure": 0.63,
+      "turnover_cost_bps_ann": 15.4,
+      "r0": 0.0,
+      "holdings": [
+        {
+          "ticker": "GLD",
+          "weight": 0.2106,
+          "tier": "MACRO_HEDGE",
+          "theme": "Sovereign Monetary & Tail Hedge (Gold)",
+          "train_z": 1.29,
+          "bh_q": 0.398,
+          "ann_vol_pct": 14.7,
+          "resolvable": 0.9,
+          "cadence": "weekly"
+        },
+        {
+          "ticker": "FIX",
+          "weight": 0.1623,
+          "tier": "TIER_1",
+          "theme": "Data Center MEP Construction",
+          "train_z": 2.825,
+          "bh_q": 0.0296,
+          "ann_vol_pct": 39.0,
+          "resolvable": 0.76,
+          "cadence": "weekly"
+        },
+        {
+          "ticker": "CLS",
+          "weight": 0.1426,
+          "tier": "CORE_STACK",
+          "theme": "Hyperscale Optical/Switch EMS",
+          "train_z": 3.016,
+          "bh_q": 0.0296,
+          "ann_vol_pct": 47.2,
+          "resolvable": 0.72,
+          "cadence": "monthly"
+        },
+        {
+          "ticker": "XLU",
+          "weight": 0.1151,
+          "tier": "MACRO_HEDGE",
+          "theme": "Regulated Power Grid Utilities",
+          "train_z": 0.834,
+          "bh_q": 0.4668,
+          "ann_vol_pct": 18.4,
+          "resolvable": 0.85,
+          "cadence": "weekly"
+        },
+        {
+          "ticker": "VRT",
+          "weight": 0.1012,
+          "tier": "CORE_STACK",
+          "theme": "Data Center Thermal & Power",
+          "train_z": 2.688,
+          "bh_q": 0.0297,
+          "ann_vol_pct": 59.7,
+          "resolvable": 0.78,
+          "cadence": "weekly"
+        },
+        {
+          "ticker": "XLE",
+          "weight": 0.0849,
+          "tier": "MACRO_HEDGE",
+          "theme": "Integrated Energy Cash-Flow Anchor",
+          "train_z": 0.887,
+          "bh_q": 0.4299,
+          "ann_vol_pct": 26.3,
+          "resolvable": 0.85,
+          "cadence": "weekly"
+        },
+        {
+          "ticker": "EQT",
+          "weight": 0.0703,
+          "tier": "TIER_4",
+          "theme": "Appalachian Bridge Gas for AI Power",
+          "train_z": 1.29,
+          "bh_q": 0.398,
+          "ann_vol_pct": 43.9,
+          "resolvable": 0.74,
+          "cadence": "monthly"
+        },
+        {
+          "ticker": "AVAV",
+          "weight": 0.0614,
+          "tier": "TIER_1",
+          "theme": "Autonomous Defense Drones",
+          "train_z": 1.307,
+          "bh_q": 0.4299,
+          "ann_vol_pct": 50.8,
+          "resolvable": 0.68,
+          "cadence": "monthly"
+        },
+        {
+          "ticker": "SMCI",
+          "weight": 0.0516,
+          "tier": "TIER_1",
+          "theme": "Liquid-Cooled AI Server Racks",
+          "train_z": 2.072,
+          "bh_q": 0.0299,
+          "ann_vol_pct": 91.9,
+          "resolvable": 0.7,
+          "cadence": "monthly"
+        }
+      ],
+      "quarantined": []
+    }
+  },
+  "live_portfolio": {
+    "r0": 0.0,
+    "equity_holdings": [
+      {
+        "ticker": "GLD",
+        "weight": 0.196,
+        "tier": "MACRO_HEDGE",
+        "theme": "Sovereign Monetary & Tail Hedge (Gold)",
+        "train_z": 1.633,
+        "bh_q": 0.2587,
+        "ann_vol_pct": 19.8,
+        "resolvable": 0.9,
+        "cadence": "weekly",
+        "last_price": 335.36
+      },
+      {
+        "ticker": "XLU",
+        "weight": 0.163,
+        "tier": "MACRO_HEDGE",
+        "theme": "Regulated Power Grid Utilities",
+        "train_z": 1.152,
+        "bh_q": 0.2847,
+        "ann_vol_pct": 17.5,
+        "resolvable": 0.85,
+        "cadence": "weekly",
+        "last_price": 42.15
+      },
+      {
+        "ticker": "XLE",
+        "weight": 0.1374,
+        "tier": "MACRO_HEDGE",
+        "theme": "Integrated Energy Cash-Flow Anchor",
+        "train_z": 1.455,
+        "bh_q": 0.2627,
+        "ann_vol_pct": 25.5,
+        "resolvable": 0.85,
+        "cadence": "weekly",
+        "last_price": 58.28
+      },
+      {
+        "ticker": "FIX",
+        "weight": 0.1347,
+        "tier": "TIER_1",
+        "theme": "Data Center MEP Construction",
+        "train_z": 2.934,
+        "bh_q": 0.0335,
+        "ann_vol_pct": 49.7,
+        "resolvable": 0.76,
+        "cadence": "weekly",
+        "last_price": 1091.75
+      },
+      {
+        "ticker": "CLS",
+        "weight": 0.1011,
+        "tier": "CORE_STACK",
+        "theme": "Hyperscale Optical/Switch EMS",
+        "train_z": 2.779,
+        "bh_q": 0.0335,
+        "ann_vol_pct": 62.9,
+        "resolvable": 0.72,
+        "cadence": "monthly",
+        "last_price": 201.17
+      },
+      {
+        "ticker": "VRT",
+        "weight": 0.0902,
+        "tier": "CORE_STACK",
+        "theme": "Data Center Thermal & Power",
+        "train_z": 2.552,
+        "bh_q": 0.0398,
+        "ann_vol_pct": 65.0,
+        "resolvable": 0.78,
+        "cadence": "weekly",
+        "last_price": 170.58
+      },
+      {
+        "ticker": "EQT",
+        "weight": 0.079,
+        "tier": "TIER_4",
+        "theme": "Appalachian Bridge Gas for AI Power",
+        "train_z": 1.302,
+        "bh_q": 0.2627,
+        "ann_vol_pct": 40.2,
+        "resolvable": 0.74,
+        "cadence": "monthly",
+        "last_price": 48.63
+      },
+      {
+        "ticker": "BE",
+        "weight": 0.0514,
+        "tier": "CORE_STACK",
+        "theme": "Behind-the-Meter Fuel Cells",
+        "train_z": 1.994,
+        "bh_q": 0.0896,
+        "ann_vol_pct": 90.8,
+        "resolvable": 0.65,
+        "cadence": "monthly",
+        "last_price": 176.65
+      },
+      {
+        "ticker": "KTOS",
+        "weight": 0.0471,
+        "tier": "TIER_4",
+        "theme": "Attritable Unmanned Defense Systems",
+        "train_z": 0.997,
+        "bh_q": 0.3241,
+        "ann_vol_pct": 53.5,
+        "resolvable": 0.64,
+        "cadence": "monthly",
+        "last_price": 32.59
+      }
+    ],
+    "quarantined_clones": [],
+    "defensive_sleeve": {
+      "gold_share_of_hedge": 0.716,
+      "tbill_share_of_hedge": 0.284,
+      "vol_target_pct": 18.0,
+      "bn_trigger": 0.159
+    }
+  }
+}

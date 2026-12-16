@@ -24,11 +24,20 @@ export function proxy(request: NextRequest) {
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set("x-nonce", nonce);
 
-  const response = NextResponse.next({
-    request: {
-      headers: requestHeaders,
-    },
-  });
+  const host = (request.headers.get("host") || "").toLowerCase();
+  const isDarwinSubdomain = host.startsWith("darwin.metaventionsai.com");
+  const response =
+    isDarwinSubdomain && request.nextUrl.pathname === "/"
+      ? NextResponse.rewrite(new URL("/darwin", request.url), {
+          request: {
+            headers: requestHeaders,
+          },
+        })
+      : NextResponse.next({
+          request: {
+            headers: requestHeaders,
+          },
+        });
 
   response.headers.set("Content-Security-Policy", cspHeader);
   response.headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
