@@ -172,6 +172,7 @@ export default function CommandBar({
           >
             {SECTION_NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
+              const isFrontier = item.id === "frontier-v2";
               return (
                 <a
                   key={item.id}
@@ -181,12 +182,20 @@ export default function CommandBar({
                     e.preventDefault();
                     onJumpSection(item.id);
                   }}
-                  className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 ${
+                  className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 ${
                     isActive
                       ? "border-purple-400/70 bg-purple-500/25 text-white shadow-[0_0_12px_rgba(168,85,247,0.32)]"
-                      : "border-white/10 bg-white/[0.04] text-zinc-300 hover:border-purple-400/40 hover:bg-purple-500/15 hover:text-white"
+                      : isFrontier
+                        ? "border-teal-400/35 bg-teal-400/10 text-teal-200 hover:border-teal-300/60 hover:bg-teal-400/20 hover:text-white"
+                        : "border-white/10 bg-white/[0.04] text-zinc-300 hover:border-purple-400/40 hover:bg-purple-500/15 hover:text-white"
                   }`}
                 >
+                  {isFrontier && (
+                    <span
+                      aria-hidden="true"
+                      className="h-1.5 w-1.5 rounded-full bg-[#00f5d4] shadow-[0_0_8px_#00f5d4]"
+                    />
+                  )}
                   {item.label}
                 </a>
               );

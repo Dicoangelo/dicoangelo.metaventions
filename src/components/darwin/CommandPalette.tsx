@@ -6,6 +6,7 @@ import {
   type CatalogBotEntry,
   type DarwinSectionId,
   type FalsificationScenarioId,
+  type FrontierLabTabId,
   type InspectableBot,
 } from "./types";
 
@@ -14,6 +15,7 @@ interface CommandPaletteProps {
   onClose: () => void;
   catalogBots: CatalogBotEntry[];
   onJumpSection: (id: DarwinSectionId) => void;
+  onSelectFrontierTab?: (tab: FrontierLabTabId) => void;
   onSelectCapital: (usd: number) => void;
   onRunFalsificationPreset: (preset: FalsificationScenarioId) => void;
   onInspectBot: (bot: InspectableBot) => void;
@@ -24,7 +26,13 @@ interface CommandPaletteProps {
 
 interface PaletteEntry {
   id: string;
-  group: "Sections" | "Capital Sizing" | "Falsification Lab" | "Quick Actions" | "235-Bot Catalog";
+  group:
+    | "Sections"
+    | "Frontier v2 Lab"
+    | "Capital Sizing"
+    | "Falsification Lab"
+    | "Quick Actions"
+    | "235-Bot Catalog";
   title: string;
   subtitle: string;
   badge?: string;
@@ -43,6 +51,7 @@ function CommandPaletteDialog({
   onClose,
   catalogBots,
   onJumpSection,
+  onSelectFrontierTab,
   onSelectCapital,
   onRunFalsificationPreset,
   onInspectBot,
@@ -171,13 +180,83 @@ function CommandPaletteDialog({
       },
     ];
 
-    return [...sections, ...actions, ...falsifyPresets, ...capitals];
+    const frontierLabs: PaletteEntry[] = [
+      {
+        id: "fv2-plasticity",
+        group: "Frontier v2 Lab",
+        title: "Open Plasticity-Stability Shard Firewall",
+        subtitle:
+          "Compare Global Prompt Rewrite forgetting vs Sharded Immune Firewall (Freehand 2612.02442 + Mila/DeepMind 2610.25858)",
+        badge: "TAB 1",
+        keywords:
+          "frontier v2 plasticity stability firewall freehand 2612.02442 2610.25858 forgetting shard bicameral",
+        run: () => {
+          onSelectFrontierTab?.("plasticity");
+          onJumpSection("frontier-v2");
+          onClose();
+        },
+      },
+      {
+        id: "fv2-rsi-audit",
+        group: "Frontier v2 Lab",
+        title: "Open RSI-Audit Meta-Verifier & Drift Oracle",
+        subtitle:
+          "Inspect fair vs unfair tests and silent precision drift detection (RSI-Audit 2612.22670 + Armil 2612.11567)",
+        badge: "TAB 2",
+        keywords:
+          "frontier v2 rsi audit meta verifier unfair test drift oracle 2612.22670 2612.11567 armil aritheia",
+        run: () => {
+          onSelectFrontierTab?.("rsi-audit");
+          onJumpSection("frontier-v2");
+          onClose();
+        },
+      },
+      {
+        id: "fv2-premortem-cgdis",
+        group: "Frontier v2 Lab",
+        title: "Open PreMortem Antibody & CG-DIS Router",
+        subtitle:
+          "Tune confidence escalation tau and antibody repulsion cutoff (CG-DIS 2612.19911 + PreMortem 2612.21234 + FLEx 2612.21487)",
+        badge: "TAB 3",
+        keywords:
+          "frontier v2 premortem antibody repulsion cg-dis cgdis confidence router tau nemotron cascade 2612.19911 2612.21234 2612.21487",
+        run: () => {
+          onSelectFrontierTab?.("premortem-cgdis");
+          onJumpSection("frontier-v2");
+          onClose();
+        },
+      },
+      {
+        id: "fv2-swingstate",
+        group: "Frontier v2 Lab",
+        title: "Open SwingState Cross-Event Arbitrage Scanner",
+        subtitle:
+          "Test Frechet / implication violations P(A) > P(B) and R0=0 dryRun:true hedge sizing (SwingState 2612.17741)",
+        badge: "TAB 4",
+        keywords:
+          "frontier v2 swingstate arbitrage frechet coherence implication hedge dryrun 2612.17741 raven agent",
+        run: () => {
+          onSelectFrontierTab?.("swingstate");
+          onJumpSection("frontier-v2");
+          onClose();
+        },
+      },
+    ];
+
+    return [
+      ...sections,
+      ...frontierLabs,
+      ...actions,
+      ...falsifyPresets,
+      ...capitals,
+    ];
   }, [
     onClose,
     onCopyDryRunJson,
     onJumpSection,
     onRunFalsificationPreset,
     onSelectCapital,
+    onSelectFrontierTab,
     onShareView,
     onSyncLive,
   ]);
@@ -285,7 +364,7 @@ function CommandPaletteDialog({
               setQuery(e.target.value);
               setActiveIndex(0);
             }}
-            placeholder="Jump to section, size capital, run falsification, or search all 235 Grok Bots..."
+            placeholder="Jump to Frontier v2, size capital, run falsification, or search all 235 Grok Bots..."
             aria-label="Search commands and 235 Grok Bots"
             className="min-w-0 flex-1 bg-transparent text-sm text-white placeholder-zinc-500 outline-none"
           />

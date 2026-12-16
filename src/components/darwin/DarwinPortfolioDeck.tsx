@@ -8,6 +8,7 @@ import type {
 import CommandBar from "./CommandBar";
 import PostureBanner from "./PostureBanner";
 import RegimeGaugeSvg from "./RegimeGaugeSvg";
+import FrontierBicameralLab from "./FrontierBicameralLab";
 import BacktestChartSvg, { type BacktestStrategyItem } from "./BacktestChartSvg";
 import FalsificationLab from "./FalsificationLab";
 import PaperBlotter from "./PaperBlotter";
@@ -24,6 +25,7 @@ import {
   type DarwinSectionId,
   type FalsificationGateReport,
   type FalsificationScenarioId,
+  type FrontierLabTabId,
   type InspectableBot,
   type LiveFrontierHolding,
   type LiveFrontierRegime,
@@ -89,6 +91,8 @@ export default function DarwinPortfolioDeck({
     scenario: FalsificationScenarioId;
     nonce: number;
   } | null>(null);
+  const [frontierTab, setFrontierTab] =
+    useState<FrontierLabTabId>("plasticity");
 
   const [falsificationReady, setFalsificationReady] = useState<boolean>(false);
   const [falsificationVerdict, setFalsificationVerdict] = useState<
@@ -804,7 +808,19 @@ export default function DarwinPortfolioDeck({
           />
         </section>
 
-        {/* Section 2: Live Dead-Salmon BH-FDR + Crowding R0 Falsification Lab */}
+        {/* Section 2: Dec 16, 2026 Frontier Lab & Bicameral v2 Simulator */}
+        <section id="frontier-v2" className="mb-6 scroll-mt-32">
+          <FrontierBicameralLab
+            capital={capital}
+            crowdingR0={activeR0}
+            activeTab={frontierTab}
+            onTabChange={setFrontierTab}
+            prefersReducedMotion={prefersReducedMotion}
+            onNotifyToast={pushToast}
+          />
+        </section>
+
+        {/* Section 3: Live Dead-Salmon BH-FDR + Crowding R0 Falsification Lab */}
         <section id="falsification" className="mb-6 scroll-mt-32">
           <FalsificationLab
             externalTrigger={falsifyTrigger}
@@ -921,6 +937,7 @@ export default function DarwinPortfolioDeck({
         onClose={() => setPaletteOpen(false)}
         catalogBots={catalogBots}
         onJumpSection={handleJumpSection}
+        onSelectFrontierTab={(tab) => setFrontierTab(tab)}
         onSelectCapital={(usd) => {
           handleCapitalChange(usd);
           pushToast(

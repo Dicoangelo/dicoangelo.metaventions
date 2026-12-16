@@ -18,6 +18,12 @@ export type FalsificationScenarioId =
   | "clone-quarantine"
   | "orthogonal-alpha";
 
+export type FrontierLabTabId =
+  | "plasticity"
+  | "rsi-audit"
+  | "premortem-cgdis"
+  | "swingstate";
+
 export interface CatalogBotEntry {
   id: string;
   slug: string;
@@ -151,6 +157,7 @@ export const TIER_STYLES: Record<string, string> = {
 
 export type DarwinSectionId =
   | "regime"
+  | "frontier-v2"
   | "falsification"
   | "backtest"
   | "blotter"
@@ -158,6 +165,7 @@ export type DarwinSectionId =
 
 export const SECTION_NAV_ITEMS: Array<{ id: DarwinSectionId; label: string }> = [
   { id: "regime", label: "Regime" },
+  { id: "frontier-v2", label: "Frontier v2" },
   { id: "falsification", label: "Falsification Lab" },
   { id: "backtest", label: "Backtest Proofs" },
   { id: "blotter", label: "Paper Blotter" },
