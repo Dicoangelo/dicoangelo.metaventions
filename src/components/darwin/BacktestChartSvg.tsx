@@ -134,7 +134,7 @@ export default function BacktestChartSvg({
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveMetric(m.key)}
-                className={`rounded-full border px-3 py-1.5 font-mono text-[11px] font-semibold transition ${
+                className={`rounded-full border px-3 py-1.5 font-mono text-[11px] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 ${
                   isActive
                     ? "border-purple-400/70 bg-purple-500/25 text-white shadow-[0_0_14px_rgba(168,85,247,0.3)]"
                     : "border-white/10 bg-[#050508]/70 text-zinc-300 hover:border-purple-400/40 hover:text-white"

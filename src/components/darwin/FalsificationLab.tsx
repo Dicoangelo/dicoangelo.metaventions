@@ -4,12 +4,19 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   FRONTIER_ALPHA_BASE,
   type FalsificationGateReport,
+  type FalsificationScenarioId,
 } from "./types";
 
-type ScenarioId = "dead-salmon-76" | "clone-quarantine" | "orthogonal-alpha";
+interface FalsificationLabProps {
+  externalTrigger?: { scenario: FalsificationScenarioId; nonce: number } | null;
+  onReportUpdate?: (
+    report: FalsificationGateReport,
+    userInitiated: boolean
+  ) => void;
+}
 
 interface ScenarioSpec {
-  id: ScenarioId;
+  id: FalsificationScenarioId;
   label: string;
   shortTag: string;
   description: string;
@@ -156,8 +163,12 @@ const SCENARIOS: ScenarioSpec[] = [
   },
 ];
 
-export default function FalsificationLab() {
-  const [scenarioId, setScenarioId] = useState<ScenarioId>("clone-quarantine");
+export default function FalsificationLab({
+  externalTrigger,
+  onReportUpdate,
+}: FalsificationLabProps) {
+  const [scenarioId, setScenarioId] =
+    useState<FalsificationScenarioId>("clone-quarantine");
   const [corrCap, setCorrCap] = useState<number>(0.75);
   const [alpha, setAlpha] = useState<number>(0.05);
   const [running, setRunning] = useState<boolean>(false);
@@ -168,12 +179,15 @@ export default function FalsificationLab() {
 
   const unmountControllerRef = useRef<AbortController | null>(null);
   const requestSeqRef = useRef<number>(0);
+  const onReportUpdateRef = useRef(onReportUpdate);
+  onReportUpdateRef.current = onReportUpdate;
 
   const runScenario = useCallback(
     async (
-      nextScenarioId: ScenarioId,
+      nextScenarioId: FalsificationScenarioId,
       nextCorrCap: number,
       nextAlpha: number,
+      userInitiated: boolean,
       signal?: AbortSignal
     ) => {
       const spec =
@@ -196,22 +210,26 @@ export default function FalsificationLab() {
         const json = (await resp.json()) as {
           success?: boolean;
           data?: FalsificationGateReport;
-          meta?: { latencyMs?: number };
         };
         if (reqId !== requestSeqRef.current) return;
         if (json.success && json.data) {
           setReport(json.data);
           const roundTrip = Math.max(1, Math.round(performance.now() - startedAt));
           setLatencyMs(roundTrip);
+          onReportUpdateRef.current?.(json.data, userInitiated);
         } else {
-          setErrorMsg("Live falsification endpoint returned an unexpected payload.");
+          setErrorMsg(
+            "Live falsification endpoint returned an unexpected payload."
+          );
         }
       } catch (err) {
         if (err instanceof Error && err.name === "AbortError") {
           return;
         }
         if (reqId === requestSeqRef.current) {
-          setErrorMsg("Could not reach Frontier Alpha falsification endpoint. Click Re-Run.");
+          setErrorMsg(
+            "Could not reach Frontier Alpha falsification endpoint. Click Run Live Gate."
+          );
         }
       } finally {
         if (reqId === requestSeqRef.current) {
@@ -227,7 +245,7 @@ export default function FalsificationLab() {
     const controller = new AbortController();
     unmountControllerRef.current = controller;
     const timer = window.setTimeout(() => {
-      void runScenario("clone-quarantine", 0.75, 0.05, controller.signal);
+      void runScenario("clone-quarantine", 0.75, 0.05, false, controller.signal);
     }, 0);
 
     return () => {
@@ -236,30 +254,61 @@ export default function FalsificationLab() {
     };
   }, [runScenario]);
 
+  // Respond to external Command Palette preset triggers
+  useEffect(() => {
+    if (!externalTrigger) return;
+    setScenarioId(externalTrigger.scenario);
+    setShowAllRows(false);
+    void runScenario(
+      externalTrigger.scenario,
+      corrCap,
+      alpha,
+      true,
+      unmountControllerRef.current?.signal
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [externalTrigger?.nonce]);
+
   const activeScenario =
     SCENARIOS.find((s) => s.id === scenarioId) ?? SCENARIOS[1];
 
-  const handleSelectScenario = (id: ScenarioId) => {
+  const handleSelectScenario = (id: FalsificationScenarioId) => {
     setScenarioId(id);
     setShowAllRows(false);
-    void runScenario(id, corrCap, alpha, unmountControllerRef.current?.signal);
+    void runScenario(
+      id,
+      corrCap,
+      alpha,
+      true,
+      unmountControllerRef.current?.signal
+    );
   };
 
   const handleManualRun = () => {
-    void runScenario(scenarioId, corrCap, alpha, unmountControllerRef.current?.signal);
+    void runScenario(
+      scenarioId,
+      corrCap,
+      alpha,
+      true,
+      unmountControllerRef.current?.signal
+    );
   };
 
   const sortedResults = report
     ? [...report.factorResults].sort((a, b) => {
         if (a.passed !== b.passed) return a.passed ? -1 : 1;
-        if (Boolean(a.quarantinedAsCloneOf) !== Boolean(b.quarantinedAsCloneOf)) {
+        if (
+          Boolean(a.quarantinedAsCloneOf) !== Boolean(b.quarantinedAsCloneOf)
+        ) {
           return a.quarantinedAsCloneOf ? -1 : 1;
         }
         return a.qValue - b.qValue;
       })
     : [];
 
-  const visibleResults = showAllRows ? sortedResults : sortedResults.slice(0, 12);
+  const visibleResults = showAllRows
+    ? sortedResults
+    : sortedResults.slice(0, 12);
   const pureNoiseRejectedCount = report
     ? Math.max(
         0,
@@ -288,7 +337,7 @@ export default function FalsificationLab() {
           {report && (
             <>
               <span
-                className={`rounded-full border px-3 py-1 font-mono text-[11px] font-bold ${
+                className={`rounded-full border px-3 py-1 font-mono text-[11px] font-bold tabular-nums ${
                   report.crowdingR0Before > 0 && report.crowdingR0After === 0
                     ? "border-amber-400/50 bg-amber-500/15 text-amber-200"
                     : "border-teal-400/40 bg-teal-400/10 text-[#00f5d4]"
@@ -309,7 +358,7 @@ export default function FalsificationLab() {
             </>
           )}
           {latencyMs !== null && (
-            <span className="rounded-full border border-white/10 bg-[#050508]/80 px-2.5 py-1 font-mono text-[10.5px] text-sky-300">
+            <span className="rounded-full border border-white/10 bg-[#050508]/80 px-2.5 py-1 font-mono text-[10.5px] tabular-nums text-sky-300">
               {latencyMs}ms live
             </span>
           )}
@@ -325,7 +374,7 @@ export default function FalsificationLab() {
               key={sc.id}
               type="button"
               onClick={() => handleSelectScenario(sc.id)}
-              className={`rounded-xl border p-3 text-left transition ${
+              className={`rounded-xl border p-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 ${
                 isSelected
                   ? "border-purple-400/70 bg-purple-500/20 shadow-[0_0_20px_rgba(168,85,247,0.22)]"
                   : "border-white/10 bg-[#050508]/75 hover:border-purple-400/40 hover:bg-white/[0.04]"
@@ -341,7 +390,9 @@ export default function FalsificationLab() {
                   </span>
                 )}
               </div>
-              <div className="mt-1.5 text-xs font-bold text-white">{sc.label}</div>
+              <div className="mt-1.5 text-xs font-bold text-white">
+                {sc.label}
+              </div>
             </button>
           );
         })}
@@ -352,7 +403,7 @@ export default function FalsificationLab() {
         <div className="flex min-w-0 w-full flex-wrap items-center gap-3 sm:min-w-[220px] sm:flex-1">
           <label
             htmlFor="falsify-corr-cap"
-            className="font-mono text-xs font-semibold text-zinc-200"
+            className="font-mono text-xs font-semibold tabular-nums text-zinc-200"
           >
             Crowding |r| Cap:{" "}
             <span className="text-purple-300">{corrCap.toFixed(2)}</span>
@@ -370,7 +421,9 @@ export default function FalsificationLab() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <span className="font-mono text-[11px] text-zinc-400">BH-FDR alpha:</span>
+          <span className="font-mono text-[11px] text-zinc-400">
+            BH-FDR alpha:
+          </span>
           {[0.01, 0.05, 0.1].map((a) => (
             <button
               key={a}
@@ -381,10 +434,11 @@ export default function FalsificationLab() {
                   scenarioId,
                   corrCap,
                   a,
+                  true,
                   unmountControllerRef.current?.signal
                 );
               }}
-              className={`rounded-lg border px-2 py-1 font-mono text-[11px] transition ${
+              className={`rounded-lg border px-2 py-1 font-mono text-[11px] tabular-nums transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
                 alpha === a
                   ? "border-sky-400/60 bg-sky-500/20 text-sky-200"
                   : "border-white/10 bg-white/5 text-zinc-400 hover:text-white"
@@ -398,7 +452,7 @@ export default function FalsificationLab() {
             type="button"
             disabled={running}
             onClick={handleManualRun}
-            className="ml-1 rounded-xl border border-purple-400/55 bg-gradient-to-r from-purple-600 to-violet-700 px-3.5 py-1.5 font-mono text-[11px] font-bold text-white transition hover:brightness-110 disabled:opacity-50"
+            className="ml-1 rounded-xl border border-purple-400/55 bg-gradient-to-r from-purple-600 to-violet-700 px-3.5 py-1.5 font-mono text-[11px] font-bold text-white transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 disabled:opacity-50"
           >
             {running ? "Running Gate..." : "Run Live Gate"}
           </button>
@@ -420,7 +474,7 @@ export default function FalsificationLab() {
               <div className="text-[10px] uppercase tracking-wider text-zinc-400">
                 BH-FDR Survivors
               </div>
-              <div className="mt-1 font-mono text-xl font-bold text-[#00f5d4]">
+              <div className="mt-1 font-mono text-xl font-bold tabular-nums text-[#00f5d4]">
                 {report.passedFactors.length}
               </div>
             </div>
@@ -428,7 +482,7 @@ export default function FalsificationLab() {
               <div className="text-[10px] uppercase tracking-wider text-zinc-400">
                 Rejected Decoys
               </div>
-              <div className="mt-1 font-mono text-xl font-bold text-rose-300">
+              <div className="mt-1 font-mono text-xl font-bold tabular-nums text-rose-300">
                 {pureNoiseRejectedCount}
               </div>
             </div>
@@ -436,7 +490,7 @@ export default function FalsificationLab() {
               <div className="text-[10px] uppercase tracking-wider text-zinc-400">
                 Clones Quarantined
               </div>
-              <div className="mt-1 font-mono text-xl font-bold text-amber-300">
+              <div className="mt-1 font-mono text-xl font-bold tabular-nums text-amber-300">
                 {report.quarantinedCrowdedFactors.length}
               </div>
             </div>
@@ -444,7 +498,7 @@ export default function FalsificationLab() {
               <div className="text-[10px] uppercase tracking-wider text-zinc-400">
                 Crowding R0
               </div>
-              <div className="mt-1 font-mono text-lg font-bold text-purple-300">
+              <div className="mt-1 font-mono text-lg font-bold tabular-nums text-purple-300">
                 {report.crowdingR0Before.toFixed(2)} -&gt;{" "}
                 <span className="text-[#00f5d4]">
                   {report.crowdingR0After.toFixed(2)}
@@ -465,7 +519,8 @@ export default function FalsificationLab() {
           {report.quarantinedCrowdedFactors.length > 0 && (
             <div className="mb-4 rounded-xl border border-amber-400/40 bg-amber-500/10 px-3.5 py-2.5 text-xs text-amber-100">
               <strong className="font-mono text-amber-300">
-                CROWDING QUARANTINE TRIGGERED (R0 {report.crowdingR0Before.toFixed(2)} -&gt;{" "}
+                CROWDING QUARANTINE TRIGGERED (R0{" "}
+                {report.crowdingR0Before.toFixed(2)} -&gt;{" "}
                 {report.crowdingR0After.toFixed(2)}):
               </strong>{" "}
               {report.quarantinedCrowdedFactors
@@ -482,12 +537,12 @@ export default function FalsificationLab() {
             <table className="w-full border-collapse text-left text-xs">
               <thead>
                 <tr className="border-b border-white/10 font-mono text-[10px] uppercase tracking-wider text-zinc-400">
-                  <th className="px-3 py-2.5">Factor</th>
-                  <th className="px-3 py-2.5">Centered Adj</th>
-                  <th className="px-3 py-2.5">z-Score</th>
-                  <th className="px-3 py-2.5">Perm p-Val</th>
-                  <th className="px-3 py-2.5">BH-FDR q-Val</th>
-                  <th className="px-3 py-2.5">Gate Outcome</th>
+                  <th className="whitespace-nowrap px-3 py-2.5">Factor</th>
+                  <th className="whitespace-nowrap px-3 py-2.5">Centered Adj</th>
+                  <th className="whitespace-nowrap px-3 py-2.5">z-Score</th>
+                  <th className="whitespace-nowrap px-3 py-2.5">Perm p-Val</th>
+                  <th className="whitespace-nowrap px-3 py-2.5">BH-FDR q-Val</th>
+                  <th className="whitespace-nowrap px-3 py-2.5">Gate Outcome</th>
                 </tr>
               </thead>
               <tbody>
@@ -498,30 +553,32 @@ export default function FalsificationLab() {
                       key={row.factor}
                       className="border-b border-white/[0.05] transition hover:bg-white/[0.02]"
                     >
-                      <td className="px-3 py-2 font-mono font-semibold text-white">
+                      <td className="whitespace-nowrap px-3 py-2 font-mono font-semibold text-white">
                         {row.factor}
                       </td>
-                      <td className="px-3 py-2 font-mono text-zinc-300">
+                      <td className="whitespace-nowrap px-3 py-2 font-mono tabular-nums text-zinc-300">
                         {row.centeredAdjustment >= 0 ? "+" : ""}
                         {row.centeredAdjustment.toFixed(4)}
                       </td>
-                      <td className="px-3 py-2 font-mono text-sky-300">
+                      <td className="whitespace-nowrap px-3 py-2 font-mono tabular-nums text-sky-300">
                         {row.zScore >= 0 ? "+" : ""}
                         {row.zScore.toFixed(2)}
                       </td>
-                      <td className="px-3 py-2 font-mono text-zinc-400">
+                      <td className="whitespace-nowrap px-3 py-2 font-mono tabular-nums text-zinc-400">
                         {row.pValue < 0.0001 ? "<0.0001" : row.pValue.toFixed(4)}
                       </td>
-                      <td className="px-3 py-2">
+                      <td className="whitespace-nowrap px-3 py-2">
                         <div className="flex items-center gap-2">
                           <span
-                            className={`font-mono font-bold ${
+                            className={`whitespace-nowrap font-mono font-bold tabular-nums ${
                               row.qValue <= report.alpha
                                 ? "text-[#00f5d4]"
                                 : "text-zinc-400"
                             }`}
                           >
-                            {row.qValue < 0.0001 ? "<0.0001" : row.qValue.toFixed(4)}
+                            {row.qValue < 0.0001
+                              ? "<0.0001"
+                              : row.qValue.toFixed(4)}
                           </span>
                           <div className="hidden h-1.5 w-16 overflow-hidden rounded-full bg-white/10 sm:block">
                             <div
@@ -529,13 +586,15 @@ export default function FalsificationLab() {
                               style={{
                                 width: `${Math.max(4, Math.min(100, row.qValue * 100))}%`,
                                 backgroundColor:
-                                  row.qValue <= report.alpha ? "#00f5d4" : "#f43f5e",
+                                  row.qValue <= report.alpha
+                                    ? "#00f5d4"
+                                    : "#f43f5e",
                               }}
                             />
                           </div>
                         </div>
                       </td>
-                      <td className="px-3 py-2">
+                      <td className="whitespace-nowrap px-3 py-2">
                         {row.passed ? (
                           <span className="rounded-full border border-teal-400/40 bg-teal-400/15 px-2 py-0.5 font-mono text-[10px] font-bold text-[#00f5d4]">
                             SURVIVOR
@@ -558,16 +617,17 @@ export default function FalsificationLab() {
           </div>
 
           {sortedResults.length > 12 && (
-            <div className="mt-2.5 flex items-center justify-between text-xs text-zinc-400">
-              <span className="font-mono text-[11px]">
-                Showing {visibleResults.length} of {sortedResults.length} tested factors
-                (permutations: {report.permutations}, seed: {report.seed}, drift removed:{" "}
+            <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-400">
+              <span className="font-mono text-[11px] tabular-nums">
+                Showing {visibleResults.length} of {sortedResults.length} tested
+                factors (permutations: {report.permutations}, seed:{" "}
+                {report.seed}, drift removed:{" "}
                 {report.baselineDriftRemoved.toFixed(5)})
               </span>
               <button
                 type="button"
                 onClick={() => setShowAllRows((prev) => !prev)}
-                className="rounded-lg border border-white/15 bg-white/5 px-2.5 py-1 font-mono text-[11px] font-semibold text-purple-200 transition hover:border-purple-400/50"
+                className="rounded-lg border border-white/15 bg-white/5 px-2.5 py-1 font-mono text-[11px] font-semibold text-purple-200 transition hover:border-purple-400/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400"
               >
                 {showAllRows
                   ? "Show Top 12"

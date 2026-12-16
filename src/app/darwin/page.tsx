@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import { getDarwinPortfolioAudit } from "@/lib/darwin-harness";
+import botsIndexRaw from "@/data/darwin/bots_index.json";
 import DarwinPortfolioDeck from "@/components/darwin/DarwinPortfolioDeck";
+import {
+  sanitizeDisplayText,
+  type CatalogBotEntry,
+} from "@/components/darwin/types";
 
 export const metadata: Metadata = {
   title: "Darwin-Immune Chokepoint Portfolio & 235-Agent Swarm | Metaventions AI",
@@ -15,7 +20,54 @@ export const metadata: Metadata = {
   },
 };
 
+interface RawCatalogBot {
+  id?: string;
+  slug?: string;
+  name?: string;
+  source?: string;
+  creator?: string;
+  categories?: string[];
+  integrations?: string[];
+  skills_count?: number;
+  routines_count?: number;
+  description?: string;
+  template_id?: string;
+  import_url?: string;
+  share_url?: string;
+  url?: string;
+  deeplink?: string;
+}
+
+function buildSanitizedCatalog(): CatalogBotEntry[] {
+  const raw = botsIndexRaw as unknown as RawCatalogBot[];
+  return raw.map((b, idx) => {
+    const cleanName = sanitizeDisplayText(b.name || `Bot ${idx + 1}`);
+    const slug = b.slug || b.id || `bot-${idx + 1}`;
+    return {
+      id: b.id || slug,
+      slug,
+      name: cleanName,
+      source: b.source || "catalog",
+      creator: sanitizeDisplayText(b.creator || "GrokFleet Community"),
+      categories: (b.categories || []).map((c) => sanitizeDisplayText(c)),
+      integrations: (b.integrations || []).map((i) => sanitizeDisplayText(i)),
+      skills_count: Number(b.skills_count || 0),
+      routines_count: Number(b.routines_count || 0),
+      description: sanitizeDisplayText(b.description || "GrokFleet specialist template"),
+      template_id: b.template_id || null,
+      import_url: b.import_url || b.share_url || b.url || null,
+      deeplink: b.deeplink || null,
+    };
+  });
+}
+
 export default function DarwinPortfolioPage() {
   const initialAudit = getDarwinPortfolioAudit({ capitalUsd: 50000 });
-  return <DarwinPortfolioDeck initialAudit={initialAudit} />;
+  const catalogBots = buildSanitizedCatalog();
+  return (
+    <DarwinPortfolioDeck
+      initialAudit={initialAudit}
+      catalogBots={catalogBots}
+    />
+  );
 }

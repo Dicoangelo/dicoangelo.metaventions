@@ -506,7 +506,7 @@ export default function RegimeGaugeSvg({
                 onClick={() =>
                   setInspectedRegime(spec.id === normalizedLiveStatus ? null : spec.id)
                 }
-                className={`rounded-xl border px-2.5 py-2 text-left transition ${
+                className={`rounded-xl border px-2.5 py-2 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 ${
                   isSelected
                     ? "border-purple-400/60 bg-purple-500/15 shadow-[0_0_16px_rgba(168,85,247,0.2)]"
                     : "border-white/10 bg-[#050508]/65 hover:border-white/25"

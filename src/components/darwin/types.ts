@@ -7,6 +7,39 @@ export type RegimeStatus =
   | "DEFENSIVE_HAIRCUT"
   | "CRASH_PROTECT";
 
+export type BotSourceFilter =
+  | "all"
+  | "official"
+  | "official-nov30"
+  | "unlisted-community";
+
+export type FalsificationScenarioId =
+  | "dead-salmon-76"
+  | "clone-quarantine"
+  | "orthogonal-alpha";
+
+export interface CatalogBotEntry {
+  id: string;
+  slug: string;
+  name: string;
+  source: string;
+  creator: string;
+  categories: string[];
+  integrations: string[];
+  skills_count: number;
+  routines_count: number;
+  description: string;
+  template_id: string | null;
+  import_url: string | null;
+  deeplink: string | null;
+}
+
+export interface InspectableBot extends CatalogBotEntry {
+  centeredScore?: number;
+  rawScore?: number;
+  corrCapUsed?: number;
+}
+
 export interface LiveFrontierHolding {
   ticker: string;
   tier: string;
@@ -99,6 +132,15 @@ export interface FalsificationGateReport {
   factorResults: FactorFalsificationResult[];
 }
 
+export type ToastTone = "success" | "info" | "warning";
+
+export interface ToastItem {
+  id: number;
+  title: string;
+  detail?: string;
+  tone: ToastTone;
+}
+
 export const TIER_STYLES: Record<string, string> = {
   MACRO_HEDGE: "bg-amber-500/15 text-amber-300 border border-amber-400/30",
   CORE_STACK: "bg-purple-500/20 text-purple-200 border border-purple-400/35",
@@ -121,3 +163,11 @@ export const SECTION_NAV_ITEMS: Array<{ id: DarwinSectionId; label: string }> = 
   { id: "blotter", label: "Paper Blotter" },
   { id: "fleet", label: "235-Agent Fleet" },
 ];
+
+export function sanitizeDisplayText(input: string | null | undefined): string {
+  if (!input) return "";
+  return input
+    .replace(/\s*\u2014\s*/g, " - ")
+    .replace(/\u2013/g, "-")
+    .trim();
+}
