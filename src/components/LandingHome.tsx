@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { ThemeToggle, useTheme } from "@/components/ThemeProvider";
 import SkipToContent from "@/components/SkipToContent";
 import QrCardView from "@/components/QrCardView";
+import FounderAuraPortrait from "@/components/FounderAuraPortrait";
 import { CURRENT_ROLE } from "@/lib/current-role";
 
 const FULL_ACCESS_HASHES = new Set([
@@ -122,6 +123,8 @@ const HIGHLIGHTS = [
     accent: "#38bdf8",
     links: [
       { label: "Metaventions AI", href: "https://www.metaventionsai.com", external: true },
+      { label: "HQ", href: "https://hq.metaventionsai.com/", external: true },
+      { label: "Horizon", href: "https://horizon.metaventionsai.com/", external: true },
       { label: "GitHub", href: "https://github.com/Dicoangelo", external: true },
     ],
   },
@@ -497,44 +500,9 @@ export default function LandingHome() {
                 </div>
               </div>
 
-              {/* Right Portrait Card */}
+              {/* Right Portrait Card (Living Obsidian Loop + Royal-Amethyst Aura) */}
               <div className="lg:col-span-5 flex justify-center lg:justify-end">
-                <div
-                  className={`relative w-full max-w-[330px] rounded-3xl border p-2.5 backdrop-blur-md ${cardSurface}`}
-                >
-                  {/* Subtle top amethyst hairline */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-8 -top-px h-px"
-                    style={{
-                      background: "linear-gradient(90deg, transparent, rgba(168,85,247,0.75), transparent)",
-                    }}
-                  />
-                  <div className="relative aspect-[4/4.6] w-full overflow-hidden rounded-2xl">
-                    <Image
-                      src="/headshot.jpg"
-                      alt="Dico Angelo, Revenue Technology Manager at EZRA"
-                      fill
-                      priority
-                      sizes="(max-width: 1024px) 330px, 330px"
-                      quality={95}
-                      className="object-cover object-top"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#050508]/90 via-[#050508]/35 to-transparent"
-                    />
-                    <div className="absolute inset-x-3.5 bottom-3.5 flex items-end justify-between gap-2 text-white">
-                      <div>
-                        <p className="text-[13px] font-semibold leading-tight">Dico Angelo</p>
-                        <p className="text-[11px] text-white/75 mt-0.5">Toronto, Canada · BBA</p>
-                      </div>
-                      <span className="px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider bg-black/55 border border-white/15 backdrop-blur-md text-[#e9d5ff]">
-                        RevTech · AI
-                      </span>
-                    </div>
-                  </div>
-                </div>
+                <FounderAuraPortrait variant="card" isLight={isLight} />
               </div>
             </div>
 
@@ -1069,9 +1037,19 @@ export default function LandingHome() {
               href="https://www.metaventionsai.com"
               target="_blank"
               rel="noopener noreferrer"
-              className={isLight ? "hover:text-gray-900" : "hover:text-white"}
+              className={`inline-flex items-center gap-1.5 ${isLight ? "hover:text-gray-900" : "hover:text-white"}`}
             >
-              Metaventions AI
+              <img
+                src="/media/black-amethyst-crest.webp"
+                alt=""
+                aria-hidden="true"
+                width={16}
+                height={16}
+                loading="lazy"
+                decoding="async"
+                className="h-4 w-4 rounded-full object-cover ring-1 ring-[#a855f7]/35"
+              />
+              <span>Metaventions AI</span>
             </a>
           </div>
         </div>

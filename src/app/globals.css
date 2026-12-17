@@ -2332,6 +2332,36 @@ select:focus-visible {
   color: var(--muted);
 }
 
+/* ===== FOUNDER OBSIDIAN AURA HALO ===== */
+
+@keyframes founder-aura-breathe {
+  0%, 100% {
+    opacity: 0.78;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+.founder-aura-halo {
+  animation: founder-aura-breathe 7s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .founder-aura-halo {
+    animation: none !important;
+    opacity: 0.7;
+  }
+}
+
+.reduced-motion .founder-aura-halo {
+  animation: none !important;
+  opacity: 0.7;
+}
+
 /* ===== REDUCED MOTION FOR METACOGNITIVE ===== */
 
 .reduced-motion .confidence-gauge__progress {

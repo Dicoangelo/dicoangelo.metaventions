@@ -97,4 +97,25 @@ describe("LandingHome", () => {
     fireEvent.click(screen.getByRole("button", { name: /Close QR card/i }));
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
+
+  it("renders the obsidian aura portrait video over the still poster with a motion toggle and live HQ/Horizon links", () => {
+    const { container } = render(<LandingHome />);
+
+    const portraitImg = screen.getByAltText(/Dico Angelo, Revenue Technology Manager at EZRA/i);
+    expect(portraitImg).toHaveAttribute("src", "/media/dico-obsidian-poster.webp");
+
+    const video = container.querySelector("video");
+    expect(video).not.toBeNull();
+    expect(video).toHaveAttribute("src", "/media/dico-obsidian-loop.mp4");
+    expect(video).toHaveAttribute("poster", "/media/dico-obsidian-poster.webp");
+    expect(container.innerHTML).not.toContain("dico-neon");
+
+    const toggle = screen.getByRole("button", { name: /Pause portrait aura loop/i });
+    expect(toggle).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(toggle);
+    expect(screen.getByRole("button", { name: /Play portrait aura loop/i })).toHaveAttribute("aria-pressed", "false");
+
+    expect(screen.getByRole("link", { name: /^HQ$/i })).toHaveAttribute("href", "https://hq.metaventionsai.com/");
+    expect(screen.getByRole("link", { name: /^Horizon$/i })).toHaveAttribute("href", "https://horizon.metaventionsai.com/");
+  });
 });

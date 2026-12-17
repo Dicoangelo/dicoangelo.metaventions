@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { CURRENT_ROLE } from "@/lib/current-role";
 import dynamic from "next/dynamic";
+import FounderAuraPortrait from "@/components/FounderAuraPortrait";
 import { useTypingAnimation } from "@/hooks/useTypingAnimation";
 import { useParallax } from "@/hooks/useParallax";
 import { useTheme } from "@/components/ThemeProvider";
@@ -72,19 +72,13 @@ export default function Hero() {
       </div>
 
       <div className="max-w-4xl mx-auto text-center relative">
-        {/* Headshot with enhanced styling */}
+        {/* Headshot with living obsidian aura loop */}
         <div className="mb-8 animate-fade-in">
-          <div className="relative w-32 h-32 mx-auto rounded-full overflow-hidden border-4 border-[#6366f1] glow shadow-2xl">
-            <Image
-              src="/headshot.jpg"
-              alt="Dico Angelo - Revenue Technology Manager at EZRA"
-              fill
-              className="object-cover"
-              priority
-              sizes="128px"
-              quality={95}
-            />
-          </div>
+          <FounderAuraPortrait
+            variant="avatar"
+            isLight={isLight}
+            alt="Dico Angelo - Revenue Technology Manager at EZRA"
+          />
         </div>
 
         {/* Personalized Greeting */}
