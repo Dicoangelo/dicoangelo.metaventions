@@ -1,7 +1,13 @@
 "use client";
 
-import React, { useCallback, useMemo, useRef, useState } from "react";
-import type { FrontierLabTabId, ToastTone } from "./types";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  FRONTIER_ALPHA_BASE,
+  type FrontierLabTabId,
+  type LivePolytopeData,
+  type LivePreMortemData,
+  type ToastTone,
+} from "./types";
 
 interface FrontierBicameralLabProps {
   capital: number;
@@ -119,9 +125,11 @@ interface CoherenceConstraintSpec {
  */
 const VERIFIED_V2_BENCHMARKS = {
   v2CoreCommit: "13f65e5",
-  v2CoreTests: "17/17 PASS",
+  v2CoreCliCommit: "181c2bc",
+  v2CoreTests: "22/22 PASS",
   cgdisCommit: "7fffcab",
   cgdisTests: "14/14 PASS",
+  frontierApiCommit: "4b82457",
   freehandPromptWords: 118,
   freehandPromptCapWords: 200,
   dklUnseenTasks: 0.0,
@@ -658,6 +666,13 @@ function logit(p: number): number {
   return Math.log(clamped / (1 - clamped));
 }
 
+function formatProbPct(p: number): string {
+  const pct = p * 100;
+  if (pct < 1) return `${pct.toFixed(2)}%`;
+  if (Math.abs(pct - Math.round(pct)) < 0.05) return `${Math.round(pct)}%`;
+  return `${pct.toFixed(1)}%`;
+}
+
 function interpolateCgdis(tau: number): CgdisCurvePoint {
   if (tau <= CGDIS_CURVE[0].tau) return CGDIS_CURVE[0];
   const last = CGDIS_CURVE[CGDIS_CURVE.length - 1];
@@ -759,8 +774,13 @@ export default function FrontierBicameralLab({
   const [repulsionCutoff, setRepulsionCutoff] = useState<number>(
     VERIFIED_V2_BENCHMARKS.premortemAntibody.defaultRepulsionCutoff
   );
+  const [cepPerturbedPass, setCepPerturbedPass] = useState<boolean>(true);
+  const [premortemLoading, setPremortemLoading] = useState<boolean>(false);
+  const [livePreMortem, setLivePreMortem] = useState<LivePreMortemData | null>(null);
+  const [livePreMortemLatencyMs, setLivePreMortemLatencyMs] = useState<number | null>(null);
+  const [livePreMortemError, setLivePreMortemError] = useState<string | null>(null);
 
-  // Tab 4: SwingState Cross-Event Arbitrage Scanner state
+  // Tab 4: SwingState Cross-Event Arbitrage Scanner + Live POLYTOPE-ORACLE state
   const [eventProbs, setEventProbs] = useState<Record<string, number>>(() => {
     const initial: Record<string, number> = {};
     for (const n of EVENT_NODES) {
@@ -768,6 +788,22 @@ export default function FrontierBicameralLab({
     }
     return initial;
   });
+  const [polytopeLoading, setPolytopeLoading] = useState<boolean>(false);
+  const [livePolytope, setLivePolytope] = useState<LivePolytopeData | null>(null);
+  const [livePolytopeLatencyMs, setLivePolytopeLatencyMs] = useState<number | null>(null);
+  const [livePolytopeError, setLivePolytopeError] = useState<string | null>(null);
+
+  const premortemAbortRef = useRef<AbortController | null>(null);
+  const premortemSeqRef = useRef<number>(0);
+  const polytopeAbortRef = useRef<AbortController | null>(null);
+  const polytopeSeqRef = useRef<number>(0);
+
+  useEffect(() => {
+    return () => {
+      premortemAbortRef.current?.abort();
+      polytopeAbortRef.current?.abort();
+    };
+  }, []);
 
   const motionTransitionClass = prefersReducedMotion
     ? "transition-none"
@@ -940,6 +976,174 @@ export default function FrontierBicameralLab({
     );
   };
 
+  const handleRunLivePreMortem = useCallback(async () => {
+    premortemAbortRef.current?.abort();
+    const controller = new AbortController();
+    premortemAbortRef.current = controller;
+    const reqId = ++premortemSeqRef.current;
+
+    setPremortemLoading(true);
+    setLivePreMortemError(null);
+    const startedAt = performance.now();
+
+    const vetoThreshold = Number(((0.5 - tau) * 1.2).toFixed(3));
+    const payload = {
+      actionId: `darwin-v2-tau-${tau.toFixed(2)}-cut-${repulsionCutoff.toFixed(2)}`,
+      epitopeKey: "D1_grid_power_routing:policy_tuning:param_surface",
+      pClean: 0.78,
+      pAnti: 0.66,
+      antibodyQ: 0.04,
+      lambda: premortemMetrics.lambda,
+      vetoThreshold,
+      cepWitnessPass: true,
+      cepPerturbedPass,
+    };
+
+    try {
+      const resp = await fetch(`${FRONTIER_ALPHA_BASE}/api/v1/darwin/premortem`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+        signal: controller.signal,
+      });
+      if (!resp.ok) {
+        throw new Error(`HTTP ${resp.status}`);
+      }
+      const json = (await resp.json()) as {
+        success?: boolean;
+        data?: LivePreMortemData;
+      };
+      if (reqId !== premortemSeqRef.current) return;
+      if (json.success && json.data) {
+        const latency = Math.max(1, Math.round(performance.now() - startedAt));
+        setLivePreMortem(json.data);
+        setLivePreMortemLatencyMs(latency);
+        onNotifyToast?.(
+          `Live PreMortem Sealed: ${json.data.verdict}`,
+          `S_immune ${json.data.sImmune >= 0 ? "+" : ""}${json.data.sImmune.toFixed(4)} | CEP ${json.data.cepAudit.status} | Ed25519 ${json.data.seal.receiptId.slice(0, 8)} (${latency}ms)`,
+          json.data.verdict === "COMMIT_ALLOWED" ? "success" : "warning"
+        );
+      } else {
+        setLivePreMortemError("Unexpected response from live PreMortem endpoint.");
+      }
+    } catch (err) {
+      if (err instanceof Error && err.name === "AbortError") return;
+      if (reqId === premortemSeqRef.current) {
+        setLivePreMortemError(
+          "Could not reach live Frontier Alpha PreMortem endpoint. Retry shortly."
+        );
+        onNotifyToast?.(
+          "Live PreMortem Unreachable",
+          "Client deterministic simulator remains active.",
+          "warning"
+        );
+      }
+    } finally {
+      if (reqId === premortemSeqRef.current) {
+        setPremortemLoading(false);
+      }
+    }
+  }, [cepPerturbedPass, onNotifyToast, premortemMetrics.lambda, repulsionCutoff, tau]);
+
+  const handleCopyPreMortemSealJson = useCallback(async () => {
+    if (!livePreMortem) return;
+    const ok = await copyText(JSON.stringify(livePreMortem, null, 2));
+    if (ok) {
+      onNotifyToast?.(
+        "Copied Ed25519 PreMortem Seal JSON",
+        `Receipt ${livePreMortem.seal.receiptId} | ${livePreMortem.verdict} | dryRun:true`,
+        "info"
+      );
+    }
+  }, [livePreMortem, onNotifyToast]);
+
+  const handleSyncLivePolytope = useCallback(async () => {
+    polytopeAbortRef.current?.abort();
+    const controller = new AbortController();
+    polytopeAbortRef.current = controller;
+    const reqId = ++polytopeSeqRef.current;
+
+    setPolytopeLoading(true);
+    setLivePolytopeError(null);
+    const startedAt = performance.now();
+
+    try {
+      const resp = await fetch(
+        `${FRONTIER_ALPHA_BASE}/api/v1/darwin/polytope?capital=${capital}`,
+        { signal: controller.signal }
+      );
+      if (!resp.ok) {
+        throw new Error(`HTTP ${resp.status}`);
+      }
+      const json = (await resp.json()) as {
+        success?: boolean;
+        data?: LivePolytopeData;
+      };
+      if (reqId !== polytopeSeqRef.current) return;
+      if (json.success && json.data) {
+        const data = json.data;
+        const latency = Math.max(1, Math.round(performance.now() - startedAt));
+        setLivePolytope(data);
+        setLivePolytopeLatencyMs(latency);
+        if (data.probabilities) {
+          setEventProbs((prev) => {
+            const next = { ...prev };
+            for (const n of EVENT_NODES) {
+              const liveVal = data.probabilities[n.id];
+              if (typeof liveVal === "number" && Number.isFinite(liveVal)) {
+                next[n.id] = Math.max(0.001, Math.min(0.99, Number(liveVal.toFixed(4))));
+              }
+            }
+            return next;
+          });
+        }
+        onNotifyToast?.(
+          "Live Polymarket / Kalshi Polytope Sealed",
+          `Poly ${data.venues.polymarket.count} mkts | Kalshi ${data.venues.kalshi.count} mkts | ${data.violationsBefore} -> ${data.violationsAfter} breaches | Ed25519 ${data.seal.receiptId.slice(0, 8)} (${latency}ms)`,
+          "success"
+        );
+      } else {
+        setLivePolytopeError("Unexpected response from live Polytope Oracle endpoint.");
+      }
+    } catch (err) {
+      if (err instanceof Error && err.name === "AbortError") return;
+      if (reqId === polytopeSeqRef.current) {
+        setLivePolytopeError(
+          "Could not reach live Frontier Alpha Polytope Oracle endpoint. Retry shortly."
+        );
+        onNotifyToast?.(
+          "Live Polytope Sync Unreachable",
+          "Verified local 6-node polytope remains active.",
+          "warning"
+        );
+      }
+    } finally {
+      if (reqId === polytopeSeqRef.current) {
+        setPolytopeLoading(false);
+      }
+    }
+  }, [capital, onNotifyToast]);
+
+  const handleCopySealedPolytopeJson = useCallback(async () => {
+    if (!livePolytope) return;
+    const ok = await copyText(JSON.stringify(livePolytope, null, 2));
+    if (ok) {
+      onNotifyToast?.(
+        "Copied Sealed Polytope Receipt JSON",
+        `Receipt ${livePolytope.seal.receiptId} | ${livePolytope.coherenceEdgeBps} bps | R0=0 | dryRun:true`,
+        "info"
+      );
+    }
+  }, [livePolytope, onNotifyToast]);
+
+  const livePolytopeNodeMap = useMemo(() => {
+    const map = new Map<string, LivePolytopeData["nodes"][number]>();
+    for (const n of livePolytope?.nodes ?? []) {
+      map.set(n.id, n);
+    }
+    return map;
+  }, [livePolytope]);
+
   // Tab 4 derived cross-event coherence violations (IMPLIES, MUTEX, CONJUNCTION) & dryRun:true hedges
   const arbitrageAnalysis = useMemo(() => {
     const evaluated = COHERENCE_CONSTRAINTS.map((c) => {
@@ -954,15 +1158,15 @@ export default function FrontierBicameralLab({
         spread = Number((c.coupling * pFrom - pTo).toFixed(4));
         observedExpr =
           c.coupling < 1
-            ? `${(c.coupling * pFrom * 100).toFixed(1)}% vs ${(pTo * 100).toFixed(1)}%`
-            : `${(pFrom * 100).toFixed(0)}% vs ${(pTo * 100).toFixed(0)}%`;
+            ? `${formatProbPct(c.coupling * pFrom)} vs ${formatProbPct(pTo)}`
+            : `${formatProbPct(pFrom)} vs ${formatProbPct(pTo)}`;
       } else if (c.relation === "MUTEX") {
         spread = Number((pFrom + pTo - 1.0).toFixed(4));
-        observedExpr = `${((pFrom + pTo) * 100).toFixed(0)}% > 100%`;
+        observedExpr = `${formatProbPct(pFrom + pTo)} > 100%`;
       } else {
         const frechetUpper = Math.min(pFrom, pAux);
         spread = Number((pTo - frechetUpper).toFixed(4));
-        observedExpr = `${(pTo * 100).toFixed(0)}% > min(${(pFrom * 100).toFixed(0)}%, ${(pAux * 100).toFixed(0)}%)`;
+        observedExpr = `${formatProbPct(pTo)} > min(${formatProbPct(pFrom)}, ${formatProbPct(pAux)})`;
       }
 
       const violated = spread > 0.0005;
@@ -1005,8 +1209,8 @@ export default function FrontierBicameralLab({
       violations,
       totalEdgeBps,
       totalHedgeNotionalUsd,
-      frechetJointLower: Number(frechetJointLower.toFixed(2)),
-      frechetJointUpper: Number(frechetJointUpper.toFixed(2)),
+      frechetJointLower: Number(frechetJointLower.toFixed(4)),
+      frechetJointUpper: Number(frechetJointUpper.toFixed(4)),
     };
   }, [capital, eventProbs]);
 
@@ -1033,14 +1237,19 @@ export default function FrontierBicameralLab({
 
   const handleCopyArbitrageJson = async () => {
     const payload = {
-      engine: `DARWIN-THYMUS-v2 / BeliefToTradeGraphGate (darwin-immune-compiler@${VERIFIED_V2_BENCHMARKS.v2CoreCommit})`,
+      engine: livePolytope
+        ? livePolytope.engine
+        : `DARWIN-THYMUS-v2 / BeliefToTradeGraphGate (darwin-immune-compiler@${VERIFIED_V2_BENCHMARKS.v2CoreCommit})`,
       dryRun: true,
-      crowdingR0Before: VERIFIED_V2_BENCHMARKS.swingstate.r0Before,
-      crowdingR0After: VERIFIED_V2_BENCHMARKS.swingstate.r0After,
+      crowdingR0Before:
+        livePolytope?.crowdingR0Before ?? VERIFIED_V2_BENCHMARKS.swingstate.r0Before,
+      crowdingR0After:
+        livePolytope?.crowdingR0After ?? VERIFIED_V2_BENCHMARKS.swingstate.r0After,
       quarantinedClusterNote: VERIFIED_V2_BENCHMARKS.swingstate.quarantinedClusterNote,
       capitalUsd: capital,
       probabilities: eventProbs,
       totalCoherenceEdgeBps: arbitrageAnalysis.totalEdgeBps,
+      ed25519Seal: livePolytope?.seal ?? null,
       detectedViolations: arbitrageAnalysis.violations.map((v) => ({
         constraint: v.label,
         relation: v.relation,
@@ -1837,11 +2046,34 @@ export default function FrontierBicameralLab({
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
+                aria-pressed={!cepPerturbedPass}
+                onClick={() => setCepPerturbedPass((prev) => !prev)}
+                className={`whitespace-nowrap rounded-full border px-3 py-1.5 font-mono text-[11px] font-semibold ${motionTransitionClass} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 ${
+                  cepPerturbedPass
+                    ? "border-white/15 bg-white/[0.05] text-zinc-200 hover:border-purple-400/50 hover:text-white"
+                    : "border-rose-400/60 bg-rose-500/20 text-rose-200 hover:bg-rose-500/30"
+                }`}
+              >
+                {cepPerturbedPass ? "CEP T(w+): PASS" : "CEP T(w+): UNFAIR"}
+              </button>
+              <button
+                type="button"
+                disabled={premortemLoading}
+                onClick={() => void handleRunLivePreMortem()}
+                className={`whitespace-nowrap rounded-full border border-purple-400/70 bg-gradient-to-r from-purple-600/80 to-violet-700/80 px-3.5 py-1.5 font-mono text-[11px] font-bold text-white hover:brightness-110 disabled:cursor-wait disabled:opacity-60 ${motionTransitionClass} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400`}
+              >
+                {premortemLoading
+                  ? "Sealing PreMortem..."
+                  : "Run Live Server PreMortem (Ed25519 Sealed)"}
+              </button>
+              <button
+                type="button"
                 onClick={() => {
                   setTau(VERIFIED_V2_BENCHMARKS.cgdisRouter.optimalTau);
                   setRepulsionCutoff(
                     VERIFIED_V2_BENCHMARKS.premortemAntibody.defaultRepulsionCutoff
                   );
+                  setCepPerturbedPass(true);
                   onNotifyToast?.(
                     "Conformal Optimal Presets Restored",
                     `tau = ${VERIFIED_V2_BENCHMARKS.cgdisRouter.optimalTau.toFixed(2)} | cutoff = ${VERIFIED_V2_BENCHMARKS.premortemAntibody.defaultRepulsionCutoff.toFixed(2)}`,
@@ -1861,6 +2093,111 @@ export default function FrontierBicameralLab({
               </button>
             </div>
           </div>
+
+          {/* Live Server PreMortem Ed25519 Sealed Receipt Card */}
+          {(livePreMortem || livePreMortemError) && (
+            <div className="rounded-xl border border-purple-400/40 bg-[#070812]/90 p-3.5">
+              {livePreMortemError ? (
+                <div className="font-mono text-xs text-amber-300">
+                  {livePreMortemError}
+                </div>
+              ) : (
+                livePreMortem && (
+                  <div className="space-y-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-purple-300">
+                          LIVE SERVER PREMORTEM
+                        </span>
+                        <span
+                          className={`whitespace-nowrap rounded-full border px-2.5 py-0.5 font-bold ${
+                            livePreMortem.verdict === "COMMIT_ALLOWED"
+                              ? "border-teal-400/55 bg-teal-400/15 text-[#00f5d4]"
+                              : livePreMortem.verdict === "VETOED_PRE_EXECUTION"
+                                ? "border-amber-400/55 bg-amber-500/15 text-amber-200"
+                                : "border-rose-400/55 bg-rose-500/20 text-rose-200"
+                          }`}
+                        >
+                          {livePreMortem.verdict}
+                        </span>
+                        <span className="whitespace-nowrap rounded bg-white/10 px-2 py-0.5 font-bold tabular-nums text-white">
+                          S_immune: {livePreMortem.sImmune >= 0 ? "+" : ""}
+                          {livePreMortem.sImmune.toFixed(4)}
+                        </span>
+                        <span className="whitespace-nowrap rounded bg-sky-500/15 px-2 py-0.5 tabular-nums text-sky-200">
+                          CEP: {livePreMortem.cepAudit.status}
+                        </span>
+                        <span className="whitespace-nowrap rounded bg-white/5 px-2 py-0.5 tabular-nums text-zinc-300">
+                          D_KL: {livePreMortem.dKlUnseen.toFixed(4)}
+                        </span>
+                        {livePreMortemLatencyMs !== null && (
+                          <span className="whitespace-nowrap rounded bg-teal-400/10 px-2 py-0.5 tabular-nums text-[#00f5d4]">
+                            {livePreMortemLatencyMs}ms live
+                          </span>
+                        )}
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => void handleCopyPreMortemSealJson()}
+                        className="whitespace-nowrap rounded-full border border-sky-400/45 bg-sky-500/15 px-3 py-1 font-mono text-[10.5px] font-semibold text-sky-200 transition hover:bg-sky-500/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                      >
+                        Copy Seal JSON
+                      </button>
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-2 rounded-lg border border-teal-400/25 bg-[#050508]/90 p-2.5 font-mono text-[10.5px] sm:grid-cols-2 lg:grid-cols-4">
+                      <div className="min-w-0">
+                        <div className="text-[9.5px] uppercase text-zinc-400">
+                          Ed25519 Pre-Commit Seal ({livePreMortem.seal.keyMode})
+                        </div>
+                        <div
+                          title={livePreMortem.seal.receiptId}
+                          className="mt-0.5 truncate font-bold text-[#00f5d4]"
+                        >
+                          {livePreMortem.seal.receiptId}
+                        </div>
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-[9.5px] uppercase text-zinc-400">
+                          Payload SHA-256 Hash
+                        </div>
+                        <div
+                          title={livePreMortem.seal.payloadHash}
+                          className="mt-0.5 truncate tabular-nums text-purple-200"
+                        >
+                          {livePreMortem.seal.payloadHash.slice(0, 22)}...
+                        </div>
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-[9.5px] uppercase text-zinc-400">
+                          Ed25519 Signature
+                        </div>
+                        <div
+                          title={livePreMortem.seal.signature}
+                          className="mt-0.5 truncate tabular-nums text-sky-300"
+                        >
+                          {livePreMortem.seal.signature.slice(0, 22)}...
+                        </div>
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-[9.5px] uppercase text-zinc-400">
+                          Sealed At (dryRun:true)
+                        </div>
+                        <div className="mt-0.5 truncate tabular-nums text-zinc-200">
+                          {livePreMortem.seal.sealedAt}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="text-[11px] text-zinc-300">
+                      {livePreMortem.reason}
+                    </div>
+                  </div>
+                )
+              )}
+            </div>
+          )}
 
           {/* Interactive Sliders */}
           <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
@@ -2248,6 +2585,16 @@ export default function FrontierBicameralLab({
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
+                disabled={polytopeLoading}
+                onClick={() => void handleSyncLivePolytope()}
+                className={`whitespace-nowrap rounded-full border border-purple-400/70 bg-gradient-to-r from-purple-600/80 to-violet-700/80 px-3.5 py-1.5 font-mono text-[11px] font-bold text-white hover:brightness-110 disabled:cursor-wait disabled:opacity-60 ${motionTransitionClass} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400`}
+              >
+                {polytopeLoading
+                  ? "Syncing Venues..."
+                  : "Sync Live Polymarket / Kalshi Polytope"}
+              </button>
+              <button
+                type="button"
                 onClick={() => handleApplyArbitragePreset("violation")}
                 className="whitespace-nowrap rounded-full border border-rose-400/50 bg-rose-500/15 px-3 py-1.5 font-mono text-[11px] font-semibold text-rose-200 transition hover:bg-rose-500/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400"
               >
@@ -2270,24 +2617,131 @@ export default function FrontierBicameralLab({
             </div>
           </div>
 
+          {/* Live Polymarket / Kalshi Venue Health + Ed25519 Pre-Commit Seal Panel */}
+          {(livePolytope || livePolytopeError) && (
+            <div className="rounded-xl border border-teal-400/35 bg-[#070812]/90 p-3.5">
+              {livePolytopeError ? (
+                <div className="font-mono text-xs text-amber-300">
+                  {livePolytopeError}
+                </div>
+              ) : (
+                livePolytope && (
+                  <div className="space-y-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center gap-2 font-mono text-[10.5px]">
+                        <span className="font-bold uppercase tracking-wider text-purple-300">
+                          POLYTOPE-ORACLE LIVE
+                        </span>
+                        <span
+                          className={`whitespace-nowrap rounded-full border px-2.5 py-0.5 font-bold tabular-nums ${
+                            livePolytope.venues.polymarket.live
+                              ? "border-teal-400/50 bg-teal-400/15 text-[#00f5d4]"
+                              : "border-amber-400/45 bg-amber-500/15 text-amber-200"
+                          }`}
+                        >
+                          Polymarket {livePolytope.venues.polymarket.live ? "live" : "fallback"}{" "}
+                          {livePolytope.venues.polymarket.count} mkts ({livePolytope.venues.polymarket.latencyMs}ms)
+                        </span>
+                        <span
+                          className={`whitespace-nowrap rounded-full border px-2.5 py-0.5 font-bold tabular-nums ${
+                            livePolytope.venues.kalshi.live
+                              ? "border-sky-400/50 bg-sky-500/15 text-sky-200"
+                              : "border-amber-400/45 bg-amber-500/15 text-amber-200"
+                          }`}
+                        >
+                          Kalshi {livePolytope.venues.kalshi.live ? "live" : "fallback"}{" "}
+                          {livePolytope.venues.kalshi.count} mkts ({livePolytope.venues.kalshi.latencyMs}ms)
+                        </span>
+                        <span className="whitespace-nowrap rounded bg-white/10 px-2 py-0.5 tabular-nums text-white">
+                          {livePolytope.matchedLiveNodeCount}/6 live-linked
+                        </span>
+                        <span className="whitespace-nowrap rounded bg-purple-500/20 px-2 py-0.5 tabular-nums text-purple-200">
+                          Server: {livePolytope.violationsBefore} -&gt; {livePolytope.violationsAfter} | {livePolytope.coherenceEdgeBps} bps
+                        </span>
+                        {livePolytopeLatencyMs !== null && (
+                          <span className="whitespace-nowrap rounded bg-teal-400/10 px-2 py-0.5 tabular-nums text-[#00f5d4]">
+                            {livePolytopeLatencyMs}ms live
+                          </span>
+                        )}
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => void handleCopySealedPolytopeJson()}
+                        className="whitespace-nowrap rounded-full border border-teal-400/50 bg-teal-400/15 px-3 py-1 font-mono text-[10.5px] font-bold text-[#00f5d4] transition hover:bg-teal-400/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
+                      >
+                        Copy Sealed Polytope Receipt JSON
+                      </button>
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-2 rounded-lg border border-teal-400/25 bg-[#050508]/90 p-2.5 font-mono text-[10.5px] sm:grid-cols-2 lg:grid-cols-4">
+                      <div className="min-w-0">
+                        <div className="text-[9.5px] uppercase text-zinc-400">
+                          Ed25519 Pre-Commit Seal ({livePolytope.seal.keyMode})
+                        </div>
+                        <div
+                          title={livePolytope.seal.receiptId}
+                          className="mt-0.5 truncate font-bold text-[#00f5d4]"
+                        >
+                          {livePolytope.seal.receiptId}
+                        </div>
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-[9.5px] uppercase text-zinc-400">
+                          Payload SHA-256 Hash
+                        </div>
+                        <div
+                          title={livePolytope.seal.payloadHash}
+                          className="mt-0.5 truncate tabular-nums text-purple-200"
+                        >
+                          {livePolytope.seal.payloadHash.slice(0, 22)}...
+                        </div>
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-[9.5px] uppercase text-zinc-400">
+                          Ed25519 Signature
+                        </div>
+                        <div
+                          title={livePolytope.seal.signature}
+                          className="mt-0.5 truncate tabular-nums text-sky-300"
+                        >
+                          {livePolytope.seal.signature.slice(0, 22)}...
+                        </div>
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-[9.5px] uppercase text-zinc-400">
+                          Sealed At (R0 {livePolytope.crowdingR0Before.toFixed(2)} -&gt; {livePolytope.crowdingR0After.toFixed(2)})
+                        </div>
+                        <div className="mt-0.5 truncate tabular-nums text-zinc-200">
+                          {livePolytope.seal.sealedAt}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )
+              )}
+            </div>
+          )}
+
           {/* 6 Editable Event Probability Sliders */}
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
             {EVENT_NODES.map((node) => {
               const prob = eventProbs[node.id] ?? node.defaultProb;
+              const liveNode = livePolytopeNodeMap.get(node.id);
               return (
                 <div
                   key={node.id}
-                  className="rounded-xl border border-white/10 bg-[#050508]/80 p-3"
+                  className="min-w-0 rounded-xl border border-white/10 bg-[#050508]/80 p-3"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <label
                       htmlFor={`event-prob-${node.id}`}
-                      className="font-mono text-[10.5px] font-bold text-purple-200"
+                      className="truncate font-mono text-[10.5px] font-bold text-purple-200"
                     >
                       {node.shortCode} ({node.cluster})
                     </label>
                     <span className="whitespace-nowrap rounded bg-white/10 px-1.5 py-0.5 font-mono text-xs font-bold tabular-nums text-white">
-                      {(prob * 100).toFixed(0)}%
+                      {formatProbPct(prob)}
                     </span>
                   </div>
                   <div className="mt-0.5 truncate text-xs font-semibold text-zinc-200">
@@ -2296,9 +2750,9 @@ export default function FrontierBicameralLab({
                   <input
                     id={`event-prob-${node.id}`}
                     type="range"
-                    min={0.1}
-                    max={0.95}
-                    step={0.01}
+                    min={0.001}
+                    max={0.99}
+                    step={0.005}
                     value={prob}
                     onChange={(e) =>
                       setEventProbs((prev) => ({
@@ -2309,6 +2763,15 @@ export default function FrontierBicameralLab({
                     aria-label={`${node.label} probability`}
                     className="mt-2 w-full accent-purple-400"
                   />
+                  {liveNode?.matchedMarket && (
+                    <div
+                      title={liveNode.matchedMarket.question}
+                      className="mt-1 truncate font-mono text-[9.5px] text-[#00f5d4]"
+                    >
+                      LIVE {liveNode.matchedMarket.venue.toUpperCase()}:{" "}
+                      {liveNode.matchedMarket.question}
+                    </div>
+                  )}
                 </div>
               );
             })}
@@ -2507,11 +2970,11 @@ export default function FrontierBicameralLab({
                       y="19"
                       textAnchor="end"
                       fill="#ffffff"
-                      fontSize="12.5"
+                      fontSize="12"
                       fontWeight="800"
                       fontFamily="monospace"
                     >
-                      {(prob * 100).toFixed(0)}%
+                      {formatProbPct(prob)}
                     </text>
                     <text
                       x="10"
@@ -2544,8 +3007,8 @@ export default function FrontierBicameralLab({
                   Frechet Bound P(VRT &amp; GLD)
                 </div>
                 <div className="mt-0.5 whitespace-nowrap font-mono text-sm font-bold tabular-nums text-sky-300">
-                  [{Math.round(arbitrageAnalysis.frechetJointLower * 100)}%,{" "}
-                  {Math.round(arbitrageAnalysis.frechetJointUpper * 100)}%]
+                  [{formatProbPct(arbitrageAnalysis.frechetJointLower)},{" "}
+                  {formatProbPct(arbitrageAnalysis.frechetJointUpper)}]
                 </div>
               </div>
               <div className="rounded-lg border border-white/10 bg-[#10111b]/80 p-2.5">
@@ -2635,16 +3098,24 @@ export default function FrontierBicameralLab({
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-purple-300">VERIFIED PROOFS:</span>
           <a
-            href={`https://github.com/Dicoangelo/darwin-immune-compiler/commit/${VERIFIED_V2_BENCHMARKS.v2CoreCommit}`}
+            href={`https://github.com/Dicoangelo/darwin-immune-compiler/commit/${VERIFIED_V2_BENCHMARKS.v2CoreCliCommit}`}
             target="_blank"
             rel="noreferrer"
             className="whitespace-nowrap rounded border border-white/10 bg-[#050508]/80 px-2 py-0.5 text-zinc-200 transition hover:border-purple-400/50 hover:text-white"
           >
-            darwin-immune-compiler@{VERIFIED_V2_BENCHMARKS.v2CoreCommit} ({VERIFIED_V2_BENCHMARKS.v2CoreTests})
+            darwin-immune-compiler@{VERIFIED_V2_BENCHMARKS.v2CoreCommit}/{VERIFIED_V2_BENCHMARKS.v2CoreCliCommit} ({VERIFIED_V2_BENCHMARKS.v2CoreTests})
           </a>
           <span className="whitespace-nowrap rounded border border-white/10 bg-[#050508]/80 px-2 py-0.5 text-zinc-200">
             meta-vengine@{VERIFIED_V2_BENCHMARKS.cgdisCommit} ({VERIFIED_V2_BENCHMARKS.cgdisTests})
           </span>
+          <a
+            href={`https://github.com/Dicoangelo/frontier-alpha/commit/${VERIFIED_V2_BENCHMARKS.frontierApiCommit}`}
+            target="_blank"
+            rel="noreferrer"
+            className="whitespace-nowrap rounded border border-teal-400/30 bg-teal-400/10 px-2 py-0.5 text-[#00f5d4] transition hover:border-teal-300/60 hover:text-white"
+          >
+            frontier-alpha@{VERIFIED_V2_BENCHMARKS.frontierApiCommit} (Ed25519 Live API)
+          </a>
         </div>
         <span className="whitespace-nowrap text-zinc-400">
           Zero external deps | $0 reproducible stdlib benchmarks

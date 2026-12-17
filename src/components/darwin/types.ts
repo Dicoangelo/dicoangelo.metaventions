@@ -138,6 +138,151 @@ export interface FalsificationGateReport {
   factorResults: FactorFalsificationResult[];
 }
 
+export interface Ed25519SealReceipt {
+  receiptId: string;
+  payloadHash: string;
+  signature: string;
+  publicKey: string;
+  sealedAt: string;
+  algorithm: "Ed25519";
+  keyMode: "persistent" | "ephemeral";
+  sealId?: string;
+  subjectType?: string;
+  issuedAt?: string;
+  subjectHash?: string;
+}
+
+export interface LivePreMortemMatchedAntibody {
+  antibodyId: string;
+  epitopeKey: string;
+  failureType: string;
+  qValue: number;
+  fdrConfidence: number;
+  pAnti: number;
+  logitPAnti: number;
+  penalty: number;
+  rationale: string;
+}
+
+export interface LivePreMortemData {
+  engine: string;
+  dryRun: true;
+  actionId: string;
+  epitopeKey: string;
+  canonicalEpitope: string[];
+  verdict: "COMMIT_ALLOWED" | "VETOED_PRE_EXECUTION" | "QUARANTINE_VERIFIER";
+  formula: string;
+  inputs: {
+    pClean: number;
+    pAnti: number;
+    antibodyQ: number;
+    lambda: number;
+    vetoThreshold: number;
+  };
+  scores: {
+    baseLogit: number;
+    maxAntibodyPenalty: number;
+    sImmune: number;
+    pPostImmune: number;
+  };
+  sImmune: number;
+  maxAntibodyPenalty: number;
+  dKlUnseen: number;
+  dKlFromFreehand: number;
+  epitopeMatched: boolean;
+  matchedAntibodies: LivePreMortemMatchedAntibody[];
+  cepAudit: {
+    status: "CERTIFIED" | "UNFAIR_TEST" | "REWARD_HACKABLE";
+    witnessPass: boolean;
+    perturbedPass: boolean;
+    nullMutantPass: boolean;
+    cepViolation: boolean;
+    reason: string;
+  };
+  reason: string;
+  evaluatedAt: string;
+  seal: Ed25519SealReceipt;
+}
+
+export interface LivePolytopeVenueHealth {
+  live: boolean;
+  count: number;
+  pricedCount: number;
+  macroCount: number;
+  latencyMs: number;
+  error?: string;
+}
+
+export interface LivePolytopeNode {
+  id: string;
+  ticker: string;
+  label: string;
+  cluster: string;
+  marketProb: number;
+  calibratedProb: number;
+  coherentProb: number;
+  edgeProb: number;
+  direction: number;
+  factorTags: string[];
+  quoteSource: string;
+  matchedMarket: {
+    venue: string;
+    marketId: string;
+    question: string;
+    yesProb: number;
+    volume24hUsd: number;
+  } | null;
+}
+
+export interface LivePolytopeHedgeLeg {
+  eventId: string;
+  ticker: string;
+  cluster: string;
+  action: string;
+  marketProb: number;
+  calibratedProb: number;
+  coherentProb: number;
+  edgeProb: number;
+  kellyRaw: number;
+  deltaWeight: number;
+  deltaUsd: number;
+  quarantined: boolean;
+  dryRun: true;
+  reason: string;
+}
+
+export interface LivePolytopeData {
+  engine: string;
+  dryRun: true;
+  source: "live_prediction_markets" | "verified_fallback_snapshot";
+  asOfUtc: string;
+  capitalUsd: number;
+  venues: {
+    polymarket: LivePolytopeVenueHealth;
+    kalshi: LivePolytopeVenueHealth;
+  };
+  matchedLiveNodeCount: number;
+  nodeCount: number;
+  constraintCount: number;
+  violationsBefore: number;
+  violationsAfter: number;
+  coherenceEdgeBps: number;
+  expectedPortfolioEdgeBps: number;
+  kellyFraction: number;
+  maxSingleWeight: number;
+  maxGrossExposure: number;
+  crowdingR0Before: number;
+  crowdingR0After: number;
+  grossAllocatedWeight: number;
+  totalHedgeNotionalUsd: number;
+  verdict: "ARBITRAGE_OPPORTUNITY_DRY_RUN" | "COHERENT_DRY_RUN";
+  probabilities: Record<string, number>;
+  coherentProbabilities: Record<string, number>;
+  nodes: LivePolytopeNode[];
+  hedgeLegs: LivePolytopeHedgeLeg[];
+  seal: Ed25519SealReceipt;
+}
+
 export type ToastTone = "success" | "info" | "warning";
 
 export interface ToastItem {
