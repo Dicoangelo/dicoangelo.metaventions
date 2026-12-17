@@ -133,12 +133,12 @@ export default function RootLayout({
         {/* DNS prefetch for third-party services */}
         <link rel="dns-prefetch" href="https://vitals.vercel-insights.com" />
 
-        {/* Preload critical above-fold image */}
+        {/* Preload critical above-fold obsidian portrait poster */}
         <link
           rel="preload"
-          href="/headshot.jpg"
+          href="/media/dico-obsidian-poster.webp"
           as="image"
-          type="image/jpeg"
+          type="image/webp"
           fetchPriority="high"
         />
 

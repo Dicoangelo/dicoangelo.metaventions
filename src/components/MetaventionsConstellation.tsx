@@ -10,6 +10,7 @@ interface Node {
   title: string;
   body: string;
   accent: string;
+  icon?: string;
   current?: boolean;
 }
 
@@ -18,22 +19,25 @@ const NODES: Node[] = [
     href: "https://www.metaventionsai.com",
     kicker: "Studio",
     title: "Metaventions AI",
-    body: "Independent AI research studio and experimental systems.",
+    body: "Independent AI research studio and sovereign systems.",
     accent: "#7B2CFF",
+    icon: "/media/black-amethyst-crest.webp",
   },
   {
-    href: "https://metaventions-convergence.vercel.app",
-    kicker: "Lab",
-    title: "Convergence Lab",
-    body: "Convergence research and orchestration workspace.",
+    href: "https://hq.metaventionsai.com/",
+    kicker: "Control Plane",
+    title: "Convergence HQ",
+    body: "Live control plane, 8-node swappable orchestrator, and verification telemetry.",
     accent: "#18E6FF",
+    icon: "/media/icon-control-plane.webp",
   },
   {
-    href: "https://grokbot-command-mcp.vercel.app",
-    kicker: "Console",
-    title: "Black Amethyst Command MCP",
-    body: "Live studio telemetry for the 12-node agent fleet and MCP UI cards.",
-    accent: "#FF3DF2",
+    href: "https://horizon.metaventionsai.com/",
+    kicker: "Dispatches",
+    title: "The Convergence Horizon",
+    body: "Frontier constraint-architecture dispatches and 13-feed signal radar.",
+    accent: "#A855F7",
+    icon: "/media/icon-horizon.webp",
   },
   {
     href: "https://dicoangelo.metaventionsai.com",
@@ -71,15 +75,29 @@ export function MetaventionsConstellation({ isLight }: MetaventionsConstellation
                   className="pointer-events-none absolute inset-x-5 -top-px h-px"
                   style={{ background: `linear-gradient(90deg, transparent, ${n.accent}${n.current ? "ff" : "80"}, transparent)` }}
                 />
-                <span className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] mb-2" style={{ color: n.accent }}>
-                  {n.current && (
-                    <span aria-hidden="true" className="relative flex w-2 h-2">
-                      <span className="absolute inline-flex h-full w-full rounded-full opacity-60 animate-ping motion-reduce:animate-none" style={{ background: n.accent }} />
-                      <span className="relative inline-flex w-2 h-2 rounded-full" style={{ background: n.accent }} />
-                    </span>
+                <div className="flex items-center justify-between gap-2 mb-2">
+                  <span className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em]" style={{ color: n.accent }}>
+                    {n.current && (
+                      <span aria-hidden="true" className="relative flex w-2 h-2">
+                        <span className="absolute inline-flex h-full w-full rounded-full opacity-60 animate-ping motion-reduce:animate-none" style={{ background: n.accent }} />
+                        <span className="relative inline-flex w-2 h-2 rounded-full" style={{ background: n.accent }} />
+                      </span>
+                    )}
+                    {n.kicker}
+                  </span>
+                  {n.icon && (
+                    <img
+                      src={n.icon}
+                      alt=""
+                      aria-hidden="true"
+                      width={22}
+                      height={22}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-[22px] w-[22px] rounded-md object-cover bg-[#050508] ring-1 ring-white/15 shrink-0"
+                    />
                   )}
-                  {n.kicker}
-                </span>
+                </div>
                 <span className={`text-[15px] font-bold tracking-tight leading-tight mb-1.5 ${isLight ? "text-gray-900" : "text-white"}`}>
                   {n.title}
                 </span>
