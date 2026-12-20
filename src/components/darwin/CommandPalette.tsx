@@ -344,7 +344,7 @@ function CommandPaletteDialog({
       className="fixed inset-0 z-50 flex items-start justify-center bg-black/75 px-4 pt-[10vh] backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
-      aria-label="Darwin Command Palette"
+      aria-label="BoundaryCore Command Palette"
       onClick={onClose}
     >
       <div

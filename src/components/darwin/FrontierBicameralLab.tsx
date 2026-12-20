@@ -506,7 +506,7 @@ const CGDIS_POLICIES: CgdisPolicyRow[] = [
     energyFactor: 3.55,
     escalationPct: 19.8,
     liftVsRandomPts: 5.0,
-    note: "Live draft telemetry + Darwin-Thymus antibodies (lambda=0.85, D_KL=0)",
+    note: "Live draft telemetry + BoundaryCore Thymus antibodies (lambda=0.85, D_KL=0)",
     spotlight: true,
   },
 ];
@@ -901,7 +901,7 @@ export default function FrontierBicameralLab({
         ? "Sharded Immune Firewall Active (Arm D)"
         : "Global Prompt Rewrite Simulated (Arm A)",
       mode === "sharded"
-        ? `DARWIN-THYMUS: 99.08% 5-domain acc, 0.00% forgetting, 100.00% backward stability, D_KL=0.0 across 25 unseen epitopes`
+        ? `BOUNDARYCORE-THYMUS: 99.08% 5-domain acc, 0.00% forgetting, 100.00% backward stability, D_KL=0.0 across 25 unseen epitopes`
         : `Monolithic overwrite: 24.04% final acc, 92.42% forgetting, prior retention collapses to 5.77% (r = -0.9999)`,
       mode === "sharded" ? "success" : "warning"
     );
@@ -1239,7 +1239,7 @@ export default function FrontierBicameralLab({
     const payload = {
       engine: livePolytope
         ? livePolytope.engine
-        : `DARWIN-THYMUS-v2 / BeliefToTradeGraphGate (darwin-immune-compiler@${VERIFIED_V2_BENCHMARKS.v2CoreCommit})`,
+        : `BOUNDARYCORE-THYMUS-v2 / BeliefToTradeGraphGate (darwin-immune-compiler@${VERIFIED_V2_BENCHMARKS.v2CoreCommit})`,
       dryRun: true,
       crowdingR0Before:
         livePolytope?.crowdingR0Before ?? VERIFIED_V2_BENCHMARKS.swingstate.r0Before,
@@ -1326,7 +1326,7 @@ export default function FrontierBicameralLab({
           <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-purple-300">
             <span>DEC 16, 2026 RESEARCHGRAVITY FRONTIER LAB</span>
             <span className="rounded-full border border-teal-400/40 bg-teal-400/10 px-2 py-0.5 text-[9.5px] font-bold text-[#00f5d4]">
-              DARWIN-THYMUS // BICAMERAL V2
+              BOUNDARYCORE // BICAMERAL V2
             </span>
           </div>
           <h2 className="mt-1 text-base font-bold text-white sm:text-xl">

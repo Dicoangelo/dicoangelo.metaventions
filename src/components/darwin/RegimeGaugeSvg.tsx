@@ -555,7 +555,7 @@ export default function RegimeGaugeSvg({
           <div className="space-y-2.5">
             <div>
               <div className="mb-1 flex justify-between text-xs">
-                <span className="font-semibold text-white">Darwin R0=0 Live Portfolio</span>
+                <span className="font-semibold text-white">BoundaryCore R0=0 Live Portfolio</span>
                 <span className="font-mono font-bold text-[#00f5d4]">
                   {effectiveBetsDarwin.toFixed(2)} bets
                 </span>

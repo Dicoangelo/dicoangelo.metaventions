@@ -8,13 +8,13 @@ import {
 } from "@/components/darwin/types";
 
 export const metadata: Metadata = {
-  title: "Darwin-Immune Chokepoint Portfolio & 235-Agent Swarm | Metaventions AI",
+  title: "Metaventions BoundaryCore | Chokepoint Portfolio & 235-Agent Swarm",
   description:
-    "Black Amethyst interactive quant deck: live Phase 2B HAR-RV volatility-burstiness gauge, Dead-Salmon BH-FDR + Crowding R0 falsification lab, blind OOS proofs, dry-run paper blotter, and 235-bot GrokFleet Swarm Compiler.",
+    "Metaventions BoundaryCore (v0.4.0 + mlock-lease) Black Amethyst interactive quant deck: live Phase 2B HAR-RV volatility-burstiness gauge, Dead-Salmon BH-FDR + Crowding R0 falsification lab, blind OOS proofs, dry-run paper blotter, and 235-bot GrokFleet Swarm Compiler.",
   openGraph: {
-    title: "Darwin-Immune Chokepoint Portfolio & 235-Agent Swarm | Metaventions AI",
+    title: "Metaventions BoundaryCore | Chokepoint Portfolio & 235-Agent Swarm",
     description:
-      "Live Phase 2B Volatility-Burstiness regime engine, Dead-Salmon BH-FDR + Crowding Quarantine (R0 = 0), and 235-Bot GrokFleet Swarm Compiler.",
+      "Metaventions BoundaryCore (v0.4.0 + mlock-lease): live Phase 2B Volatility-Burstiness regime engine, Dead-Salmon BH-FDR + Crowding Quarantine (R0 = 0), and 235-Bot GrokFleet Swarm Compiler.",
     type: "website",
     url: "https://darwin.metaventionsai.com",
   },

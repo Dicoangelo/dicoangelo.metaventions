@@ -617,15 +617,15 @@ export default function DarwinPortfolioDeck({
       },
       {
         id: "darwin_quarantine_only",
-        label: "Darwin R0=0 Barbell",
-        shortLabel: "Darwin R0=0",
+        label: "BoundaryCore R0=0 Barbell",
+        shortLabel: "BC R0=0",
         data: oosBarbell,
         color: "#c084fc",
       },
       {
         id: "darwin_full_phase2b",
-        label: "Darwin R0=0 + Phase 2B Bn",
-        shortLabel: "Darwin Phase 2B",
+        label: "BoundaryCore R0=0 + Phase 2B Bn",
+        shortLabel: "BC Phase 2B",
         data: oosFull,
         color: "#00f5d4",
         spotlight: true,
@@ -672,9 +672,12 @@ export default function DarwinPortfolioDeck({
           </span>
         </div>
 
-        <h1 className="mb-3 bg-gradient-to-r from-white via-purple-200 to-sky-300 bg-clip-text text-3xl font-extrabold tracking-tight text-transparent sm:text-5xl">
-          Darwin-Immune Chokepoint Portfolio &amp; 235-Agent Swarm Compiler
+        <h1 className="mb-2 bg-gradient-to-r from-white via-purple-200 to-sky-300 bg-clip-text text-3xl font-extrabold tracking-tight text-transparent sm:text-5xl">
+          Metaventions BoundaryCore &amp; 235-Agent Swarm Compiler
         </h1>
+        <div className="mb-3 font-mono text-xs tracking-wide text-purple-200/90">
+          Metaventions BoundaryCore (v0.4.0 + mlock-lease) | Route: darwin.metaventionsai.com
+        </div>
         <p className="mb-6 max-w-4xl text-sm leading-relaxed text-zinc-400 sm:text-base">
           Real 5-year Yahoo Finance daily walk-forward ({snap.train_period} fit,
           untouched blind OOS {snap.oos_period}, net of 10 bps turnover costs).
@@ -901,7 +904,7 @@ export default function DarwinPortfolioDeck({
               rel="noreferrer"
               className="text-purple-300 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400"
             >
-              darwin-immune-compiler
+              BoundaryCore (darwin-immune-compiler)
             </a>
             <a
               href={FRONTIER_ALPHA_BASE}

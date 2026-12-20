@@ -472,7 +472,7 @@ export default function SwarmCompiler({
 
   const handleCopySwarmBrief = async () => {
     const lines = [
-      `# Darwin-Immune GrokFleet Swarm Brief`,
+      `# Metaventions BoundaryCore GrokFleet Swarm Brief`,
       `- Mission: ${sanitizeDisplayText(swarm.goal)}`,
       `- Verdict: ${swarm.immune_gate.immune_verdict} | Crowding R0: ${swarm.immune_gate.crowding_r0_before} -> ${swarm.immune_gate.crowding_r0_after} | Jaccard Cap: ${swarm.immune_gate.corr_cap}`,
       `- Sovereign Anchors: ${swarm.sovereign_command_anchors.map((a) => `${a.name} (${a.section})`).join(", ")}`,
@@ -518,7 +518,7 @@ export default function SwarmCompiler({
             GROKFLEET 235-BOT SUBSTRATE + 8 SOVEREIGN ANCHORS
           </div>
           <h2 className="mt-0.5 text-base font-bold text-white sm:text-lg">
-            235-Agent GrokFleet + Darwin-Immune Swarm Compiler
+            235-Agent GrokFleet + BoundaryCore Swarm Compiler
           </h2>
         </div>
 

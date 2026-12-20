@@ -67,10 +67,10 @@ export default function CommandBar({
             )}
             <div className="flex flex-col">
               <span className="text-xs font-bold tracking-wider text-white sm:text-sm">
-                METAVENTIONS AI // DARWIN-IMMUNE
+                METAVENTIONS AI // BOUNDARYCORE
               </span>
               <span className="hidden font-mono text-[10px] tracking-wider text-zinc-400 sm:inline">
-                BLACK AMETHYST QUANT COMMAND
+                v0.4.0 + MLOCK-LEASE // QUANT COMMAND
               </span>
             </div>
           </div>
@@ -166,7 +166,7 @@ export default function CommandBar({
         {/* Bottom Row: Section Scroll-Spy Pills + External Links */}
         <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.06] pt-2">
           <nav
-            aria-label="Darwin sections"
+            aria-label="BoundaryCore sections"
             style={{ minHeight: 0 }}
             className="flex flex-wrap items-center gap-1.5"
           >
