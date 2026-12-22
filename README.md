@@ -228,10 +228,15 @@ This portfolio is one node in a larger sovereign AI infrastructure:
 
 | Project | What It Is | Link |
 |:--------|:-----------|:-----|
-| **Antigravity OS** | Sovereign AI OS, 33K LOC, multi-agent orchestration | [app.metaventionsai.com](https://app.metaventionsai.com) |
-| **meta-vengine** | Self-improving routing engine, DQ scoring, co-evolution | [GitHub](https://github.com/Dicoangelo/meta-vengine) |
-| **ResearchGravity** | 21 MCP tools, knowledge graph, hybrid search | [GitHub](https://github.com/Dicoangelo/ResearchGravity) |
-| **antigravity-coordinator** | Multi-agent orchestration, 212 tests, 93.1% routing | [GitHub](https://github.com/Dicoangelo/antigravity-coordinator) |
+| **PinForge** | Cross-silo R&D compiler (qLDPC Cavity-OSD & Triton/MLX KV-cache, `v1.4.1`, Zenodo DOI) | [GitHub](https://github.com/Dicoangelo/pinforge) |
+| **Metaventions BoundaryCore** | Zero-dep adversarial-immune evolutionary compiler (`v0.8.1`, Zenodo DOI) | [GitHub](https://github.com/Dicoangelo/darwin-immune-compiler) |
+| **Harness Index** | Ed25519-signed agent harness index (78 specs, 414 edges, 14 MCP tools, `v0.3.1`) | [index.metaventionsai.com](https://index.metaventionsai.com) |
+| **PinDrop** | Cryptographic `<8 KB` LLM context capsules & repo firewall (`v1.0.0`, Zenodo DOI) | [GitHub](https://github.com/Dicoangelo/pindrop) |
+| **Frontier Alpha** | 76-factor quant intelligence, CVRF & BoundaryCore radar (`v2.1.0`, 1,505 tests) | [frontier-alpha.metaventionsai.com](https://frontier-alpha.metaventionsai.com) |
+| **Antigravity OS** | Sovereign AI OS, multi-agent orchestration | [app.metaventionsai.com](https://app.metaventionsai.com) |
+| **meta-vengine** | Multi-provider routing engine & `mlock-lease v0.3.1` reverse proxy | [GitHub](https://github.com/Dicoangelo/meta-vengine) |
+| **ResearchGravity** | 50 MCP tools, temporal knowledge graph, Meta-Harness Compiler (`v7.0`) | [GitHub](https://github.com/Dicoangelo/ResearchGravity) |
+| **antigravity-coordinator** | Multi-agent orchestration, ACE consensus, 212 tests | [GitHub](https://github.com/Dicoangelo/antigravity-coordinator) |
 | **UCW** | Universal Cognitive Wallet, 174K events across 6 platforms | [GitHub](https://github.com/Dicoangelo/ucw) |
 | **Command Center** | 17-tab real-time dashboard, SSE streaming, 131K events | [GitHub](https://github.com/Dicoangelo/claude-command-center) |
 | **Metaventions AI** | Company landing page | [metaventionsai.com](https://metaventionsai.com) |
