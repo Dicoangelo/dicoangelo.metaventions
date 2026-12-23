@@ -628,12 +628,6 @@ export const liveSites: LiveSite[] = [
   },
   // ─── Vercel-Only Sites ───
   {
-    name: "DQ Study: Withdrawal Notice",
-    tech: "SOURCE STATUS / WITHDRAWN STUDY",
-    description: "Philip Drammeh’s arXiv:2511.15755 was withdrawn August 31, 2026. Its DQ and actionability results cannot validate these projects.",
-    url: "https://arxiv.org/abs/2511.15755",
-  },
-  {
     name: "Career Workflow Notes",
     tech: "PROJECT REFERENCE",
     description: "Public career-application context in the current project overview.",
