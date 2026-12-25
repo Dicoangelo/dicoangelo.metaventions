@@ -36,6 +36,8 @@ describe("LandingHome", () => {
   beforeEach(() => {
     replaceMock.mockReset();
     window.history.replaceState(null, "", "/");
+    vi.restoreAllMocks();
+    vi.spyOn(globalThis, "fetch").mockRejectedValue(new Error("offline"));
   });
 
   it("renders the concise 1-2 page overview with links into Full Access Mode", () => {
@@ -77,7 +79,7 @@ describe("LandingHome", () => {
     render(<LandingHome />);
     fireEvent.click(screen.getByRole("button", { name: /Copy email address/i }));
     await waitFor(() => expect(writeText).toHaveBeenCalledWith("dicoangelo@metaventionsai.com"));
-    expect(screen.getByText("Copied")).toBeInTheDocument();
+    expect(await screen.findByText("Copied")).toBeInTheDocument();
   });
 
   it("opens and closes the field photo lightbox and exposes the vCard contact download", () => {
@@ -117,5 +119,79 @@ describe("LandingHome", () => {
 
     expect(screen.getByRole("link", { name: /^HQ$/i })).toHaveAttribute("href", "https://hq.metaventionsai.com/");
     expect(screen.getByRole("link", { name: /^Horizon$/i })).toHaveAttribute("href", "https://horizon.metaventionsai.com/");
+  });
+
+  it("renders ecosystem navbar links, mobile drawer, and flagship open-source research showcase with static fallback", () => {
+    const { container } = render(<LandingHome />);
+
+    // Ecosystem navbar links + ORCID identity
+    const hrefs = Array.from(container.querySelectorAll("header a")).map((a) => a.getAttribute("href"));
+    expect(hrefs).toContain("https://www.metaventionsai.com");
+    expect(hrefs).toContain("https://horizon.metaventionsai.com/");
+    expect(hrefs).toContain("https://hq.metaventionsai.com/");
+    expect(hrefs).toContain("https://index.metaventionsai.com/");
+    expect(hrefs).toContain("https://github.com/Dicoangelo");
+    expect(hrefs).toContain("https://orcid.org/0009-0001-6291-7311");
+
+    // Mobile drawer opens and closes
+    const menuBtn = screen.getByRole("button", { name: /Open navigation menu/i });
+    fireEvent.click(menuBtn);
+    expect(screen.getByRole("button", { name: /Close navigation menu/i })).toHaveAttribute("aria-expanded", "true");
+    fireEvent.click(screen.getByRole("button", { name: /Close navigation menu/i }));
+
+    // SeamForge v0.4.0 flagship metrics + 5 CLI auditors
+    expect(screen.getByText("SeamForge v0.4.0")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Release v0\.4\.0/i })).toHaveAttribute(
+      "href",
+      "https://github.com/Dicoangelo/seamforge/releases/tag/v0.4.0"
+    );
+    expect(screen.getByText("73+25")).toBeInTheDocument();
+    expect(screen.getByText("1.35M")).toBeInTheDocument();
+    expect(screen.getByText("46")).toBeInTheDocument();
+    for (const cmd of ["audit-lean", "audit-stim", "wrap-ccx", "wrap-openfoam", "audit-abaqus"]) {
+      expect(screen.getByText(cmd)).toBeInTheDocument();
+    }
+
+    // PinForge v1.6.0 flagship release + specs
+    expect(screen.getByText("PinForge v1.6.0")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Release v1\.6\.0/i })).toHaveAttribute(
+      "href",
+      "https://github.com/Dicoangelo/pinforge/releases/tag/v1.6.0"
+    );
+    expect(screen.getAllByText(/SEAMFORGE_V03_OPT/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/d_Z=d_X=6\/10\/11/).length).toBeGreaterThanOrEqual(1);
+
+    // Convergence Horizon (13 dispatches + static fallback) & Harness Index
+    expect(screen.getByText("The Convergence Horizon")).toBeInTheDocument();
+    expect(screen.getByText(/Cached readership/i)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Open Harness Index/i })).toHaveAttribute(
+      "href",
+      "https://index.metaventionsai.com/"
+    );
+
+    // Zero em dashes or en dashes in rendered copy
+    expect(container.textContent).not.toContain("\u2014");
+    expect(container.textContent).not.toContain("\u2013");
+  });
+
+  it("hydrates live Horizon readership counts when the views API succeeds", async () => {
+    vi.spyOn(globalThis, "fetch").mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({
+        ok: true,
+        total_views: 128,
+        article_views: 94,
+        counts: {
+          "2026-12-25-seamforge-v03-closing-formal-physical-seam": 42,
+        },
+      }),
+    } as Response);
+
+    render(<LandingHome />);
+
+    expect(await screen.findByText(/Live readership/i)).toBeInTheDocument();
+    expect(screen.getByText("128")).toBeInTheDocument();
+    expect(screen.getByText("94")).toBeInTheDocument();
+    expect(screen.getByText("42 reads")).toBeInTheDocument();
   });
 });

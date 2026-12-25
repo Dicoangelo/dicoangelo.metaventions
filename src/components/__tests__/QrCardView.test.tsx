@@ -49,6 +49,6 @@ describe("QrCardView", () => {
 
     fireEvent.click(screen.getByRole("button", { name: /Copy Email/i }));
     await waitFor(() => expect(writeText).toHaveBeenCalledWith("dicoangelo@metaventionsai.com"));
-    expect(screen.getByText("Email Copied")).toBeInTheDocument();
+    expect(await screen.findByText("Email Copied")).toBeInTheDocument();
   });
 });

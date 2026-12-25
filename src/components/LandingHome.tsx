@@ -8,6 +8,7 @@ import { ThemeToggle, useTheme } from "@/components/ThemeProvider";
 import SkipToContent from "@/components/SkipToContent";
 import QrCardView from "@/components/QrCardView";
 import FounderAuraPortrait from "@/components/FounderAuraPortrait";
+import ResearchDispatchesShowcase from "@/components/ResearchDispatchesShowcase";
 import { CURRENT_ROLE } from "@/lib/current-role";
 
 const FULL_ACCESS_HASHES = new Set([
@@ -190,9 +191,29 @@ const FULL_ACCESS_MODULES = [
 const SOCIAL_LINKS = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/dico-angelo/" },
   { label: "GitHub", href: "https://github.com/Dicoangelo" },
+  { label: "ORCID", href: "https://orcid.org/0009-0001-6291-7311" },
   { label: "X", href: "https://x.com/dicoangelo" },
   { label: "Metaventions AI", href: "https://www.metaventionsai.com" },
 ];
+
+const NAV_SECTIONS = [
+  { id: "research", label: "Research" },
+  { id: "career", label: "Experience" },
+  { id: "highlights", label: "Highlights" },
+  { id: "contact", label: "Contact" },
+] as const;
+
+const ECOSYSTEM_LINKS = [
+  { label: "Metaventions AI", mobileLabel: "Metaventions AI", href: "https://www.metaventionsai.com", dot: "#a855f7" },
+  { label: "Convergence Horizon", mobileLabel: "Horizon (13)", href: "https://horizon.metaventionsai.com/", dot: "#c084fc" },
+  { label: "Convergence HQ", mobileLabel: "Convergence HQ", href: "https://hq.metaventionsai.com/", dot: "#38bdf8" },
+  { label: "Harness Index", mobileLabel: "Harness Index", href: "https://index.metaventionsai.com/", dot: "#22d3ee" },
+] as const;
+
+const IDENTITY_LINKS = [
+  { label: "GitHub", meta: "@Dicoangelo", href: "https://github.com/Dicoangelo" },
+  { label: "ORCID", meta: "0009-0001-6291-7311", href: "https://orcid.org/0009-0001-6291-7311" },
+] as const;
 
 function ArrowRight({ className = "w-4 h-4" }: { className?: string }) {
   return (
@@ -230,6 +251,7 @@ export default function LandingHome() {
   const router = useRouter();
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activePhotoIndex, setActivePhotoIndex] = useState<number | null>(null);
   const [showQrModal, setShowQrModal] = useState(false);
 
@@ -257,10 +279,10 @@ export default function LandingHome() {
     return () => window.removeEventListener("hashchange", syncLegacyHash);
   }, [router]);
 
-  // Subtle active scroll-spy for sticky navigation links
+  // Smooth active scroll-spy for sticky navigation links
   useEffect(() => {
     if (typeof IntersectionObserver === "undefined") return;
-    const ids = ["career", "highlights", "contact"];
+    const ids = NAV_SECTIONS.map((section) => section.id);
     const nodes = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
     if (nodes.length === 0) return;
 
@@ -272,12 +294,46 @@ export default function LandingHome() {
           }
         });
       },
-      { rootMargin: "-25% 0px -55% 0px", threshold: 0.1 }
+      { rootMargin: "-14% 0px -64% 0px", threshold: 0.05 }
     );
 
     nodes.forEach((node) => observer.observe(node));
     return () => observer.disconnect();
   }, []);
+
+  // Subtle prefers-reduced-motion-safe section settle animation on scroll
+  useEffect(() => {
+    if (typeof window === "undefined" || typeof IntersectionObserver === "undefined") return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const sections = Array.from(document.querySelectorAll<HTMLElement>(".ba-v5-section"));
+    if (sections.length === 0) return;
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("ba-v5-settled");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.05 }
+    );
+
+    sections.forEach((section) => revealObserver.observe(section));
+    return () => revealObserver.disconnect();
+  }, []);
+
+  // Escape closes mobile navigation drawer
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileMenuOpen]);
 
   // Keyboard controls for photo lightbox
   useEffect(() => {
@@ -306,9 +362,6 @@ export default function LandingHome() {
   }, [showQrModal]);
 
   const surfaceBg = isLight ? "bg-[#fafafa] text-gray-900" : "bg-[#050508] text-[#f3f4f6]";
-  const cardSurface = isLight
-    ? "bg-white border-gray-200/90 shadow-[0_12px_36px_-24px_rgba(15,23,42,0.18)]"
-    : "bg-[#10111B]/75 border-white/[0.08] shadow-[0_20px_50px_-28px_rgba(0,0,0,0.85)]";
   const mutedText = isLight ? "text-gray-600" : "text-[#9ca3af]";
   const subtleText = isLight ? "text-gray-500" : "text-[#6b7280]";
 
@@ -316,85 +369,253 @@ export default function LandingHome() {
     <div className={`min-h-screen relative overflow-x-clip transition-colors duration-200 ${surfaceBg}`}>
       <SkipToContent />
 
-      {/* Subtle Black Amethyst ambient top light (zero WebGL / particle clutter) */}
+      {/* Subtle Black Amethyst v5 ambient top light (zero WebGL / particle clutter) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[560px]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[620px]"
         style={{
           background: isLight
-            ? "radial-gradient(ellipse 75% 55% at 50% -10%, rgba(99,102,241,0.10), transparent 70%), radial-gradient(ellipse 45% 40% at 85% 15%, rgba(168,85,247,0.07), transparent 65%)"
-            : "radial-gradient(ellipse 70% 55% at 50% -10%, rgba(124,58,237,0.18), transparent 70%), radial-gradient(ellipse 45% 40% at 85% 15%, rgba(56,189,248,0.08), transparent 65%)",
+            ? "radial-gradient(ellipse 75% 55% at 50% -10%, rgba(109,40,217,0.10), transparent 70%), radial-gradient(ellipse 45% 40% at 85% 15%, rgba(2,132,199,0.08), transparent 65%)"
+            : "radial-gradient(ellipse 72% 56% at 50% -10%, rgba(168,85,247,0.22), transparent 70%), radial-gradient(ellipse 48% 42% at 86% 14%, rgba(56,189,248,0.12), transparent 65%), radial-gradient(ellipse 36% 32% at 14% 22%, rgba(124,58,237,0.10), transparent 65%)",
         }}
       />
 
-      {/* Minimal sticky navigation */}
+      {/* Sticky Black Amethyst v5 Scroll-Spy & Ecosystem Navbar */}
       <header
-        className={`sticky top-0 z-40 border-b backdrop-blur-xl transition-colors ${
+        className={`sticky top-0 z-40 border-b backdrop-blur-2xl transition-colors ${
           isLight
-            ? "bg-white/85 border-gray-200/80"
-            : "bg-[#050508]/80 border-white/[0.07]"
+            ? "bg-white/88 border-gray-200/85"
+            : "bg-[#050508]/86 border-white/[0.08]"
         }`}
       >
-        <div className="max-w-5xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <Link
             href="/"
-            className="inline-flex items-center gap-2.5 font-bold tracking-tight text-[15px] sm:text-[16px]"
+            className="inline-flex min-h-10 items-center gap-2.5 font-bold tracking-tight text-[15px] sm:text-[16px] shrink-0"
           >
             <span
               aria-hidden="true"
-              className="w-2 h-2 rounded-full"
+              className="w-2.5 h-2.5 rounded-full"
               style={{
-                background: "linear-gradient(135deg, #6366f1 0%, #a855f7 100%)",
-                boxShadow: "0 0 12px rgba(168,85,247,0.65)",
+                background: "linear-gradient(135deg, #a855f7 0%, #38bdf8 100%)",
+                boxShadow: "0 0 14px rgba(168,85,247,0.75)",
               }}
             />
             <span>Dico Angelo</span>
           </Link>
 
-          <nav aria-label="Primary navigation" className="flex items-center gap-1 sm:gap-2">
-            {[
-              { id: "career", label: "Experience", visibility: "hidden md:inline-flex" },
-              { id: "highlights", label: "Highlights", visibility: "hidden md:inline-flex" },
-              { id: "contact", label: "Contact", visibility: "hidden sm:inline-flex" },
-            ].map((item) => {
+          <nav aria-label="Primary navigation" className="flex items-center gap-1 sm:gap-1.5">
+            {NAV_SECTIONS.map((item) => {
               const isActive = activeSection === item.id;
               return (
                 <a
                   key={item.id}
                   href={`#${item.id}`}
                   aria-current={isActive ? "location" : undefined}
-                  className={`${item.visibility} px-3 py-1.5 rounded-lg text-[13.5px] font-medium transition-colors ${
+                  className={`hidden md:inline-flex relative px-3 py-1.5 rounded-lg text-[13.5px] font-medium transition-all duration-200 ${
                     isActive
                       ? isLight
-                        ? "text-[#4f46e5] bg-indigo-50"
+                        ? "text-[#5b21b6] bg-purple-50"
                         : "text-white bg-white/[0.09]"
                       : isLight
                         ? "text-gray-600 hover:text-gray-950 hover:bg-gray-100"
                         : "text-[#9ca3af] hover:text-white hover:bg-white/[0.06]"
                   }`}
                 >
-                  {item.label}
+                  <span>{item.label}</span>
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-2.5 -bottom-[1px] h-[2px] rounded-full"
+                      style={{
+                        background: "linear-gradient(90deg, #a855f7, #38bdf8)",
+                      }}
+                    />
+                  )}
                 </a>
               );
             })}
 
-            <div className="mx-1 h-4 w-px bg-current opacity-15 hidden sm:block" aria-hidden="true" />
+            <div className="mx-1 h-4 w-px bg-current opacity-15 hidden md:block" aria-hidden="true" />
 
             <ThemeToggle />
 
             <Link
               href="/full"
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[13px] font-semibold border transition-all duration-200 hover:-translate-y-0.5 ${
+              className={`inline-flex min-h-10 items-center gap-1.5 px-3.5 py-2 rounded-xl text-[13px] font-semibold border transition-all duration-200 hover:-translate-y-0.5 shrink-0 ${
                 isLight
                   ? "bg-gray-900 border-gray-900 text-white hover:bg-gray-800 shadow-sm"
-                  : "bg-white/[0.06] border-white/[0.14] text-white hover:border-[#a855f7]/60 hover:bg-[#a855f7]/15"
+                  : "bg-white/[0.06] border-[#a855f7]/35 text-white hover:border-[#38bdf8]/60 hover:bg-[#a855f7]/15"
               }`}
             >
               <span>Full Access</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-ecosystem-drawer"
+              aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+              className={`md:hidden inline-flex h-10 w-10 items-center justify-center rounded-xl border transition-colors cursor-pointer shrink-0 ${
+                isLight
+                  ? "bg-white border-gray-200 text-gray-800 hover:bg-gray-100"
+                  : "bg-white/[0.05] border-white/[0.12] text-[#e5e7eb] hover:bg-white/[0.10]"
+              }`}
+            >
+              {mobileMenuOpen ? (
+                <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
+                </svg>
+              ) : (
+                <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+                </svg>
+              )}
+            </button>
           </nav>
         </div>
+
+        {/* Integrated Desktop Ecosystem Utility Rail */}
+        <div
+          className={`hidden md:block border-t ${
+            isLight ? "border-gray-200/75 bg-slate-50/75" : "border-white/[0.06] bg-[#090a12]/70"
+          }`}
+        >
+          <div className="max-w-5xl mx-auto px-6 h-9 flex items-center justify-between gap-4 text-[11.5px]">
+            <div className="flex items-center gap-4 min-w-0">
+              <span className={`font-mono text-[10px] uppercase tracking-[0.18em] shrink-0 ${subtleText}`}>
+                Ecosystem
+              </span>
+              <div className="flex items-center gap-3.5 min-w-0">
+                {ECOSYSTEM_LINKS.map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center gap-1.5 font-medium transition-colors whitespace-nowrap ${
+                      isLight
+                        ? "text-gray-700 hover:text-[#5b21b6]"
+                        : "text-[#cbd5e1] hover:text-white"
+                    }`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="h-1.5 w-1.5 rounded-full shrink-0"
+                      style={{ backgroundColor: item.dot }}
+                    />
+                    <span>{item.label}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3.5 shrink-0 font-mono tabular-nums">
+              {IDENTITY_LINKS.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex items-center gap-1 transition-colors whitespace-nowrap ${
+                    isLight
+                      ? "text-gray-600 hover:text-[#5b21b6]"
+                      : "text-[#9ca3af] hover:text-[#bae6fd]"
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  <span className="opacity-70">{item.meta}</span>
+                  <ArrowUpRight className="w-2.5 h-2.5 opacity-60" />
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Mobile Navigation & Ecosystem Drawer */}
+        {mobileMenuOpen && (
+          <div
+            id="mobile-ecosystem-drawer"
+            className={`md:hidden border-t px-4 py-4 space-y-4 ${
+              isLight
+                ? "bg-white/95 border-gray-200/85"
+                : "bg-[#090a12]/95 border-white/[0.08]"
+            }`}
+          >
+            <div className="grid grid-cols-2 gap-2">
+              {NAV_SECTIONS.map((item) => {
+                const isActive = activeSection === item.id;
+                return (
+                  <a
+                    key={item.id}
+                    href={`#${item.id}`}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`flex min-h-11 items-center justify-between rounded-xl border px-3.5 text-[13.5px] font-semibold transition-colors ${
+                      isActive
+                        ? isLight
+                          ? "bg-purple-50 border-purple-300 text-[#5b21b6]"
+                          : "bg-[#a855f7]/15 border-[#a855f7]/45 text-white"
+                        : isLight
+                          ? "bg-slate-50 border-gray-200 text-gray-800"
+                          : "bg-white/[0.03] border-white/[0.08] text-[#e5e7eb]"
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    <ArrowRight className="w-3.5 h-3.5 opacity-65" />
+                  </a>
+                );
+              })}
+            </div>
+
+            <div>
+              <p className={`text-[10.5px] font-mono uppercase tracking-[0.18em] mb-2 ${subtleText}`}>
+                Metaventions Ecosystem &amp; Profiles
+              </p>
+              <div className="grid grid-cols-2 gap-2">
+                {ECOSYSTEM_LINKS.map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`flex min-h-11 items-center gap-2 rounded-xl border px-3 text-[12.5px] font-medium transition-colors ${
+                      isLight
+                        ? "bg-white border-gray-200 text-gray-800"
+                        : "bg-white/[0.03] border-white/[0.08] text-[#d1d5db]"
+                    }`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="h-1.5 w-1.5 rounded-full shrink-0"
+                      style={{ backgroundColor: item.dot }}
+                    />
+                    <span className="truncate">{item.mobileLabel}</span>
+                  </a>
+                ))}
+                {IDENTITY_LINKS.map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`flex min-h-11 items-center justify-between gap-1 rounded-xl border px-3 text-[12.5px] font-mono transition-colors ${
+                      isLight
+                        ? "bg-white border-gray-200 text-gray-800"
+                        : "bg-white/[0.03] border-white/[0.08] text-[#bae6fd]"
+                    }`}
+                  >
+                    <span className="truncate">{item.label}</span>
+                    <ArrowUpRight className="w-3 h-3 shrink-0 opacity-70" />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
       </header>
 
       <main id="main-content" tabIndex={-1} className="relative">
@@ -506,10 +727,8 @@ export default function LandingHome() {
               </div>
             </div>
 
-            {/* 4-Tile Proof Bar */}
-            <div
-              className={`mt-12 sm:mt-14 grid grid-cols-2 lg:grid-cols-4 rounded-2xl border overflow-hidden backdrop-blur-md ${cardSurface}`}
-            >
+            {/* 4-Tile Proof Bar (Obsidian Glass + 1px Amethyst-Cyan Specular Bezel) */}
+            <div className="ba-v5-surface mt-12 sm:mt-14 grid grid-cols-2 lg:grid-cols-4 overflow-hidden">
               {PROOF_TILES.map((tile, idx) => (
                 <div
                   key={tile.label}
@@ -548,11 +767,14 @@ export default function LandingHome() {
           </div>
         </section>
 
-        {/* SECTION 2: Concise Career Ledger */}
+        {/* SECTION 2: Flagship Open-Source Research & Dispatches */}
+        <ResearchDispatchesShowcase isLight={isLight} />
+
+        {/* SECTION 3: Concise Career Ledger */}
         <section
           id="career"
           aria-labelledby="career-heading"
-          className={`py-11 sm:py-14 px-5 sm:px-6 border-t ${
+          className={`ba-v5-section py-11 sm:py-14 px-4 sm:px-6 border-t ${
             isLight ? "border-gray-200/80" : "border-white/[0.06]"
           }`}
         >
@@ -582,10 +804,10 @@ export default function LandingHome() {
             </div>
 
             <div
-              className={`divide-y rounded-2xl border backdrop-blur-md ${
+              className={`ba-v5-surface divide-y overflow-hidden ${
                 isLight
-                  ? "divide-gray-200/80 bg-white border-gray-200/90"
-                  : "divide-white/[0.07] bg-[#10111B]/55 border-white/[0.08]"
+                  ? "divide-gray-200/80"
+                  : "divide-white/[0.07]"
               }`}
             >
               {CAREER_ROLES.map((item) => (
@@ -638,11 +860,11 @@ export default function LandingHome() {
           </div>
         </section>
 
-        {/* SECTION 3: 3 Curated Highlights + Compact 5-Photo Strip */}
+        {/* SECTION 4: 3 Curated Highlights + Compact 5-Photo Strip */}
         <section
           id="highlights"
           aria-labelledby="highlights-heading"
-          className={`py-11 sm:py-14 px-5 sm:px-6 border-t ${
+          className={`ba-v5-section py-11 sm:py-14 px-4 sm:px-6 border-t ${
             isLight ? "border-gray-200/80" : "border-white/[0.06]"
           }`}
         >
@@ -665,7 +887,7 @@ export default function LandingHome() {
               {HIGHLIGHTS.map((card) => (
                 <article
                   key={card.title}
-                  className={`relative flex flex-col rounded-2xl border p-6 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 ${cardSurface}`}
+                  className="ba-v5-card flex flex-col p-6 min-w-0"
                 >
                   <div
                     aria-hidden="true"
@@ -781,11 +1003,11 @@ export default function LandingHome() {
           </div>
         </section>
 
-        {/* SECTION 4: Signature "Enter Full Access Mode" Portal */}
+        {/* SECTION 5: Signature "Enter Full Access Mode" Portal */}
         <section
           id="full-access"
           aria-labelledby="full-access-heading"
-          className="py-10 sm:py-14 px-5 sm:px-6"
+          className="ba-v5-section py-10 sm:py-14 px-4 sm:px-6"
         >
           <div className="max-w-5xl mx-auto">
             <div
@@ -871,11 +1093,11 @@ export default function LandingHome() {
           </div>
         </section>
 
-        {/* SECTION 5: Compact Direct Contact */}
+        {/* SECTION 6: Compact Direct Contact */}
         <section
           id="contact"
           aria-labelledby="contact-heading"
-          className={`py-11 sm:py-14 px-5 sm:px-6 border-t ${
+          className={`ba-v5-section py-11 sm:py-14 px-4 sm:px-6 border-t ${
             isLight ? "border-gray-200/80" : "border-white/[0.06]"
           }`}
         >
@@ -1027,6 +1249,14 @@ export default function LandingHome() {
             <Link href="/showcase" className={isLight ? "hover:text-gray-900" : "hover:text-white"}>
               Showcase
             </Link>
+            <a
+              href="https://index.metaventionsai.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={isLight ? "hover:text-gray-900" : "hover:text-white"}
+            >
+              Harness Index
+            </a>
             <a
               href="/llms.txt"
               className={isLight ? "hover:text-gray-900" : "hover:text-white"}

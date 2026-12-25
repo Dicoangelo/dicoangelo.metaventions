@@ -13,8 +13,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
+    { media: "(prefers-color-scheme: dark)", color: "#050508" },
   ],
 };
 
@@ -55,17 +55,30 @@ const personSchema = {
   url: SITE_URL,
   email: ["dicoangelo@metaventionsai.com", "dico.angelo97@gmail.com"],
   nationality: "Canadian",
+  identifier: {
+    "@type": "PropertyValue",
+    propertyID: "ORCID",
+    value: "0009-0001-6291-7311",
+    url: "https://orcid.org/0009-0001-6291-7311",
+  },
   sameAs: [
+    "https://orcid.org/0009-0001-6291-7311",
     "https://github.com/Dicoangelo",
     "https://www.linkedin.com/in/dico-angelo/",
     "https://x.com/dicoangelo",
     "https://www.metaventionsai.com",
+    "https://horizon.metaventionsai.com/",
+    "https://hq.metaventionsai.com/",
+    "https://index.metaventionsai.com/",
     "https://openreview.net/forum?id=1E20ig92Zi",
     "https://huggingface.co/datasets/burstiness-engine/sentence-length-dispersion",
   ],
   knowsAbout: [
     "Revenue Technology",
     "GTM Operations",
+    "Formal Verification",
+    "Counterexample Compilation",
+    "qLDPC Decoding",
     "Empirical LLM Evaluation",
     "Multi-Agent Systems",
     "AI Operations",
@@ -148,14 +161,14 @@ export default function RootLayout({
             __html: `
               /* Critical CSS for above-fold content */
               :root {
-                --background: #0a0a0a;
-                --foreground: #ededed;
-                --accent: #6366f1;
+                --background: #050508;
+                --foreground: #f3f4f6;
+                --accent: #a855f7;
               }
               [data-theme="light"] {
-                --background: #ffffff;
+                --background: #fafafa;
                 --foreground: #171717;
-                --accent: #4f46e5;
+                --accent: #5b21b6;
               }
               body {
                 background: var(--background);

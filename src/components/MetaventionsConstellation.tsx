@@ -35,9 +35,16 @@ const NODES: Node[] = [
     href: "https://horizon.metaventionsai.com/",
     kicker: "Dispatches",
     title: "The Convergence Horizon",
-    body: "Frontier constraint-architecture dispatches and 13-feed signal radar.",
+    body: "13 verified frontier dispatches on formal-to-physical seams and deterministic control planes.",
     accent: "#A855F7",
     icon: "/media/icon-horizon.webp",
+  },
+  {
+    href: "https://index.metaventionsai.com/",
+    kicker: "Workbench",
+    title: "Harness Index",
+    body: "Zero-dependency agent harness, formal verification, spectral evaluation, and Ed25519 provenance index.",
+    accent: "#38BDF8",
   },
   {
     href: "https://dicoangelo.metaventionsai.com",
@@ -61,13 +68,9 @@ export function MetaventionsConstellation({ isLight }: MetaventionsConstellation
         >
           The Metaventions constellation
         </p>
-        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
+        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 md:gap-4">
           {NODES.map((n) => {
-            const base = `group relative flex h-full flex-col overflow-hidden rounded-2xl border p-5 backdrop-blur-sm transition-all duration-300 ${
-              isLight
-                ? "bg-white/75 border-gray-200/80"
-                : "bg-[#07060c]/60 border-white/[0.08]"
-            }`;
+            const base = `ba-v5-card group relative flex h-full flex-col overflow-hidden p-5`;
             const inner = (
               <>
                 <div

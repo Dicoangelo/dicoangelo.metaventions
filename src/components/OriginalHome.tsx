@@ -27,6 +27,7 @@ import { ClientShowcase } from "@/components/sections/ClientShowcase";
 import { InTheFieldSection } from "@/components/sections/InTheFieldSection";
 import { DeepDivePivot } from "@/components/sections/DeepDivePivot";
 import { MetaventionsConstellation } from "@/components/MetaventionsConstellation";
+import ResearchDispatchesShowcase from "@/components/ResearchDispatchesShowcase";
 
 // Loading skeletons
 import { JDAnalyzerSkeleton } from "@/components/LoadingSkeletons";
@@ -215,6 +216,9 @@ export default function OriginalHome() {
 
       {/* Client Projects */}
       <ClientShowcase isLight={isLight} />
+
+      {/* Open-Source Research & Dispatches */}
+      <ResearchDispatchesShowcase isLight={isLight} />
 
       {/* Project Showcase Section */}
       <ProjectShowcase isLight={isLight} />
