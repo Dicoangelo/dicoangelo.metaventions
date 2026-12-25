@@ -43,7 +43,7 @@ const NODES: Node[] = [
     href: "https://index.metaventionsai.com/",
     kicker: "Workbench",
     title: "Harness Index",
-    body: "Zero-dependency agent harness, formal verification, spectral evaluation, and Ed25519 provenance index.",
+    body: "Zero-dependency Ed25519 + Merkle-signed agent harness index (81 specs, 436 edges, 17 remote MCP tools).",
     accent: "#38BDF8",
   },
   {

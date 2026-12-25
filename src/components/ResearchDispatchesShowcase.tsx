@@ -576,17 +576,18 @@ export default function ResearchDispatchesShowcase({
                   Verification Workbench
                 </span>
                 <span
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-mono ${cyanChipSurface}`}
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-mono font-semibold tabular-nums ${cyanChipSurface}`}
                 >
-                  <span>Zero-dep Index</span>
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#38bdf8]" aria-hidden="true" />
+                  <span>v0.4.0 · 0 deps</span>
                 </span>
               </div>
 
               <h3 className={`text-xl sm:text-[22px] font-bold tracking-tight ${headingText}`}>
-                Harness Index
+                Harness Index v0.4.0
               </h3>
               <p className={`mt-2 text-[14px] leading-relaxed ${mutedText}`}>
-                Zero-dependency agent harness, compaction, oversight, formal verification, spectral evaluation, and Ed25519 provenance index for reproducible AI operations.
+                Zero-dependency Ed25519 + per-entry RFC 6962 Merkle-signed Model-7 agent harness graph with conflict-free stack recommendation, DAG validation, and 17 remote MCP tools + 3 prompts.
               </p>
 
               <div className="mt-4 grid grid-cols-2 gap-2.5">
@@ -596,10 +597,10 @@ export default function ResearchDispatchesShowcase({
                       isLight ? "text-[#0369a1]" : "text-[#38bdf8]"
                     }`}
                   >
-                    0 deps
+                    81 / 436
                   </p>
                   <p className={`mt-1 text-[11px] leading-snug ${subtleText}`}>
-                    Static harness index
+                    Specs &amp; typed edges
                   </p>
                 </div>
                 <div className={`rounded-xl border px-3 py-2.5 min-w-0 ${metricCellSurface}`}>
@@ -608,10 +609,10 @@ export default function ResearchDispatchesShowcase({
                       isLight ? "text-[#5b21b6]" : "text-[#c084fc]"
                     }`}
                   >
-                    Ed25519
+                    17 MCP
                   </p>
                   <p className={`mt-1 text-[11px] leading-snug ${subtleText}`}>
-                    Provenance receipts
+                    Tools + 3 prompts · 97/97 live
                   </p>
                 </div>
               </div>

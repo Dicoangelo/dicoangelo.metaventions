@@ -161,9 +161,12 @@ describe("LandingHome", () => {
     expect(screen.getAllByText(/SEAMFORGE_V03_OPT/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/d_Z=d_X=6\/10\/11/).length).toBeGreaterThanOrEqual(1);
 
-    // Convergence Horizon (13 dispatches + static fallback) & Harness Index
+    // Convergence Horizon (13 dispatches + static fallback) & Harness Index v0.4.0
     expect(screen.getByText("The Convergence Horizon")).toBeInTheDocument();
     expect(screen.getByText(/Cached readership/i)).toBeInTheDocument();
+    expect(screen.getByText("Harness Index v0.4.0")).toBeInTheDocument();
+    expect(screen.getByText("81 / 436")).toBeInTheDocument();
+    expect(screen.getByText("17 MCP")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Open Harness Index/i })).toHaveAttribute(
       "href",
       "https://index.metaventionsai.com/"
