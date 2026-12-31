@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { pageMetadata } from "@/lib/page-metadata";
 
-const base = pageMetadata("/showcase", "Selected AI Systems", "Architecture, workflow snapshots, and demos from Dico Angelo's independent AI-assisted projects.");
+const base = pageMetadata("/showcase", "Selected AI Systems", "AI systems and research projects by Dico Angelo, founder of Metaventions AI, including PinForge-QuasiQuant and agent tooling.");
 
 const SHOWCASE_TITLE = "Dico Angelo | AI Systems & Research Projects";
 

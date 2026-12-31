@@ -4,6 +4,19 @@ import { ThemeToggle } from "@/components/ThemeProvider";
 
 export const metadata: Metadata = {
   title: "Site administration | Dico Angelo",
+  description: "Private administration area for Dico Angelo's job description analyzer analytics and history.",
+  openGraph: {
+    title: "Site administration | Dico Angelo",
+    description: "Private administration area for Dico Angelo's job description analyzer analytics and history.",
+    type: "website",
+    siteName: "Dico Angelo",
+    locale: "en_CA",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Site administration | Dico Angelo",
+    description: "Private administration area for Dico Angelo's job description analyzer analytics and history.",
+  },
   robots: { index: false, follow: false },
 };
 

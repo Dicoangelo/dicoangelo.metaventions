@@ -21,6 +21,12 @@ export const metadata: Metadata = {
     type: "website",
     url: "https://darwin.metaventionsai.com",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Metaventions BoundaryCore | Chokepoint Portfolio & 235-Agent Swarm",
+    description:
+      "Metaventions BoundaryCore: interactive portfolio with volatility research, a falsification lab, a dry-run paper blotter, and a multi-agent swarm compiler.",
+  },
 };
 
 interface RawCatalogBot {

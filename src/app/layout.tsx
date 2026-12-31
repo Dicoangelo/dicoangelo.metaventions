@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { ReadingDepthProvider } from "@/components/ReadingDepthProvider";
-import { PROFILE_TITLE, PROFILE_DESCRIPTION } from "@/lib/professional-profile";
+import { PROFILE_TITLE } from "@/lib/professional-profile";
 import { HOME_DESCRIPTION, jsonLd } from "@/lib/structured-data";
 import { SITE_URL } from "@/lib/site-url";
 
@@ -20,13 +20,13 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: PROFILE_TITLE,
-  description: PROFILE_DESCRIPTION,
+  description: HOME_DESCRIPTION,
   keywords: ["Revenue Technology", "GTM Operations", "RevOps", "Platform Adoption", "Workflow Automation", "AI Enablement", "Cloud Marketplace Operations"],
   authors: [{ name: "Dico Angelo", url: SITE_URL }],
   creator: "Dico Angelo",
   openGraph: {
     title: PROFILE_TITLE,
-    description: PROFILE_DESCRIPTION,
+    description: HOME_DESCRIPTION,
     type: "website",
     url: SITE_URL,
     siteName: "Dico Angelo",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: PROFILE_TITLE,
-    description: PROFILE_DESCRIPTION,
+    description: HOME_DESCRIPTION,
   },
   appleWebApp: {
     capable: true,
