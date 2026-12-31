@@ -9,6 +9,9 @@ import {
 
 export const metadata: Metadata = {
   title: "Metaventions BoundaryCore | Chokepoint Portfolio & 235-Agent Swarm",
+  // Self-canonical. darwin.metaventionsai.com is the same Vercel deployment (host rewrite
+  // of / to /darwin), not a separate deployment, so this URL stays canonical for itself.
+  alternates: { canonical: "/darwin" },
   description:
     "Metaventions BoundaryCore (v0.4.0 + mlock-lease) Black Amethyst interactive quant deck: live Phase 2B HAR-RV volatility-burstiness gauge, Dead-Salmon BH-FDR + Crowding R0 falsification lab, blind OOS proofs, dry-run paper blotter, and 235-bot GrokFleet Swarm Compiler.",
   openGraph: {

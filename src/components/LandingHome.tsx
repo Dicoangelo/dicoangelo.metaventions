@@ -1249,6 +1249,15 @@ export default function LandingHome() {
             <Link href="/showcase" className={isLight ? "hover:text-gray-900" : "hover:text-white"}>
               Showcase
             </Link>
+            <Link href="/ai-augmented" className={isLight ? "hover:text-gray-900" : "hover:text-white"}>
+              Working with AI
+            </Link>
+            <Link href="/see-more" className={isLight ? "hover:text-gray-900" : "hover:text-white"}>
+              Technical Infrastructure
+            </Link>
+            <Link href="/frontier-ops" className={isLight ? "hover:text-gray-900" : "hover:text-white"}>
+              Frontier Ops Self-Assessment
+            </Link>
             <a
               href="https://index.metaventionsai.com/"
               target="_blank"
