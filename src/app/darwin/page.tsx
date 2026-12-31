@@ -19,7 +19,8 @@ export const metadata: Metadata = {
     description:
       "Metaventions BoundaryCore (v0.4.0 + mlock-lease): live Phase 2B Volatility-Burstiness regime engine, Dead-Salmon BH-FDR + Crowding Quarantine (R0 = 0), and 235-Bot GrokFleet Swarm Compiler.",
     type: "website",
-    url: "https://darwin.metaventionsai.com",
+    // Match the self-canonical above so og:url and canonical agree.
+    url: "/darwin",
   },
   twitter: {
     card: "summary_large_image",
