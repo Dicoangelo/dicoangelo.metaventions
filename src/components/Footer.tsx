@@ -19,6 +19,10 @@ export default function Footer({ isLight }: FooterProps) {
     { label: "Skills", href: "/full#skills" },
     { label: "Resume", href: "/full#resume" },
     { label: "Contact", href: "/full#contact" },
+    { label: "QR Card", href: "/card" },
+    { label: "Working with AI", href: "/ai-augmented" },
+    { label: "Technical Infrastructure", href: "/see-more" },
+    { label: "Frontier Ops Self-Assessment", href: "/frontier-ops" },
   ];
 
   const socialLinks = [

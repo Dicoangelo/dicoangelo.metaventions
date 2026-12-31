@@ -113,7 +113,7 @@ export default function Hero() {
         {/* Main Heading with Typing Animation */}
         <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight animate-fade-in animate-delay-200">
           <span className="block mb-2">Dico Angelo</span>
-          <span className="gradient-text block min-h-[1.2em]">
+          <span className="gradient-text block min-h-[1.2em]" aria-hidden="true">
             {typedRole}
             <span className="animate-pulse">|</span>
           </span>

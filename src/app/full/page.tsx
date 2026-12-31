@@ -1,13 +1,31 @@
 import type { Metadata } from "next";
 import OriginalHome from "@/components/OriginalHome";
 import { pageMetadata } from "@/lib/page-metadata";
+import { jsonLd, lp4fmArticleJsonLd } from "@/lib/structured-data";
 
-export const metadata: Metadata = pageMetadata(
+const base = pageMetadata(
   "/full",
   "Full Access Mode",
-  "Complete interactive portfolio for Dico Angelo: AI voice and chat guide, JD fit analyzer, 240+ catalogued events, full career timeline, projects, and technical deep dives."
+  "Dico Angelo's full portfolio: AI research including the NeurIPS 2026 LP4FM workshop paper, Metaventions AI projects, and revenue technology and GTM systems work."
 );
 
+const FULL_TITLE = "Dico Angelo | Full Portfolio, Research & Projects";
+
+export const metadata: Metadata = {
+  ...base,
+  title: { absolute: FULL_TITLE },
+  openGraph: { ...base.openGraph, title: FULL_TITLE },
+  twitter: { ...base.twitter, title: FULL_TITLE },
+};
+
 export default function FullAccessPage() {
-  return <OriginalHome />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd(lp4fmArticleJsonLd) }}
+      />
+      <OriginalHome />
+    </>
+  );
 }

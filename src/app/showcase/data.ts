@@ -786,13 +786,6 @@ export const githubRepos: GithubRepo[] = [
     visibility: "public",
   },
   {
-    name: "DicoroseAngelo.github.io",
-    description: "Original personal site, Black Amethyst Gem, futurist portfolio",
-    match: "PORTFOLIO",
-    matchLevel: "partial",
-    visibility: "public",
-  },
-  {
     name: "Dicoangelo",
     description: "GitHub profile README, Architecting Sovereign AI Infrastructure",
     match: "PROFILE",

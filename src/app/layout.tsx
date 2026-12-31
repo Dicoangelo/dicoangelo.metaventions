@@ -1,10 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import Script from "next/script";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { ReadingDepthProvider } from "@/components/ReadingDepthProvider";
-import { CURRENT_ROLE } from "@/lib/current-role";
-import { PROFILE_TITLE, PROFILE_DESCRIPTION } from "@/lib/professional-profile";
+import { PROFILE_TITLE } from "@/lib/professional-profile";
+import { HOME_DESCRIPTION, jsonLd } from "@/lib/structured-data";
 import { SITE_URL } from "@/lib/site-url";
 
 // Viewport configuration for optimal mobile experience
@@ -21,13 +20,13 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: PROFILE_TITLE,
-  description: PROFILE_DESCRIPTION,
+  description: HOME_DESCRIPTION,
   keywords: ["Revenue Technology", "GTM Operations", "RevOps", "Platform Adoption", "Workflow Automation", "AI Enablement", "Cloud Marketplace Operations"],
   authors: [{ name: "Dico Angelo", url: SITE_URL }],
   creator: "Dico Angelo",
   openGraph: {
     title: PROFILE_TITLE,
-    description: PROFILE_DESCRIPTION,
+    description: HOME_DESCRIPTION,
     type: "website",
     url: SITE_URL,
     siteName: "Dico Angelo",
@@ -36,7 +35,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: PROFILE_TITLE,
-    description: PROFILE_DESCRIPTION,
+    description: HOME_DESCRIPTION,
   },
   appleWebApp: {
     capable: true,
@@ -46,87 +45,15 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-const personSchema = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Dico Angelo",
-  jobTitle: CURRENT_ROLE.title,
-  description: PROFILE_DESCRIPTION,
-  url: SITE_URL,
-  email: ["dicoangelo@metaventionsai.com", "dico.angelo97@gmail.com"],
-  nationality: "Canadian",
-  identifier: {
-    "@type": "PropertyValue",
-    propertyID: "ORCID",
-    value: "0009-0001-6291-7311",
-    url: "https://orcid.org/0009-0001-6291-7311",
-  },
-  sameAs: [
-    "https://orcid.org/0009-0001-6291-7311",
-    "https://github.com/Dicoangelo",
-    "https://www.linkedin.com/in/dico-angelo/",
-    "https://x.com/dicoangelo",
-    "https://www.metaventionsai.com",
-    "https://horizon.metaventionsai.com/",
-    "https://hq.metaventionsai.com/",
-    "https://index.metaventionsai.com/",
-    "https://openreview.net/forum?id=1E20ig92Zi",
-    "https://huggingface.co/datasets/burstiness-engine/sentence-length-dispersion",
-  ],
-  knowsAbout: [
-    "Revenue Technology",
-    "GTM Operations",
-    "Formal Verification",
-    "Counterexample Compilation",
-    "qLDPC Decoding",
-    "Empirical LLM Evaluation",
-    "Multi-Agent Systems",
-    "AI Operations",
-    "Cloud Marketplace Operations",
-    "GTM Infrastructure",
-    "Prompt Engineering",
-    "AI-Assisted Development",
-    "Claude Code",
-    "Codex",
-    "Gemini CLI",
-    "MCP Model Context Protocol",
-    "RAG",
-    "LLM Evaluation",
-    "Agentic Architectures",
-    "Salesforce",
-    "AWS",
-    "Partner Operations",
-  ],
-  knowsLanguage: ["en-US", "en-CA"],
-  alumniOf: {
-    "@type": "EducationalOrganization",
-    name: "University of Windsor - Odette School of Business",
-    sameAs: "https://www.uwindsor.ca"
-  },
-  worksFor: {
-    "@type": "Organization",
-    name: CURRENT_ROLE.company,
-  },
-  hasCredential: [
-    {
-      "@type": "EducationalOccupationalCredential",
-      credentialCategory: "accreditation",
-      name: "AWS Partner: Business Accreditation",
-    }
-  ]
-};
-
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  name: "Dico Angelo - Portfolio",
-  url: SITE_URL,
-  description: PROFILE_DESCRIPTION,
-  author: {
-    "@type": "Person",
-    name: "Dico Angelo"
-  },
-  inLanguage: "en-US"
+  "@id": `${SITE_URL}/#website`,
+  name: "Dico Angelo",
+  url: `${SITE_URL}/`,
+  description: HOME_DESCRIPTION,
+  publisher: { "@id": `${SITE_URL}/#person` },
+  inLanguage: "en-CA",
 };
 
 export default function RootLayout({
@@ -184,16 +111,10 @@ export default function RootLayout({
           }}
         />
 
-        {/* Structured Data */}
-        <Script
-          id="structured-data-person"
+        {/* Structured Data: plain server-rendered tag so non-JS crawlers see it */}
+        <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
-        />
-        <Script
-          id="structured-data-website"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+          dangerouslySetInnerHTML={{ __html: jsonLd(websiteSchema) }}
         />
       </head>
       <body className="antialiased">

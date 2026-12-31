@@ -659,6 +659,12 @@ export default function FrontierOpsAssessment() {
           </Link>
           .
         </p>
+        <nav aria-label="More pages" className="mt-3 flex flex-wrap justify-center gap-4 text-sm text-gray-500">
+          <Link href="/ai-augmented" className={isLight ? "hover:text-indigo-600" : "hover:text-indigo-300"}>Working with AI</Link>
+          <Link href="/see-more" className={isLight ? "hover:text-indigo-600" : "hover:text-indigo-300"}>Technical Infrastructure</Link>
+          <Link href="/card" className={isLight ? "hover:text-indigo-600" : "hover:text-indigo-300"}>QR Card</Link>
+          <Link href="/showcase" className={isLight ? "hover:text-indigo-600" : "hover:text-indigo-300"}>Showcase</Link>
+        </nav>
       </div>
     </main>
   );
