@@ -3,7 +3,7 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { ReadingDepthProvider } from "@/components/ReadingDepthProvider";
 import { PROFILE_TITLE } from "@/lib/professional-profile";
-import { HOME_DESCRIPTION, jsonLd } from "@/lib/structured-data";
+import { HOME_DESCRIPTION, jsonLd, PROFILE_ME_LINKS } from "@/lib/structured-data";
 import { SITE_URL } from "@/lib/site-url";
 
 // Viewport configuration for optimal mobile experience
@@ -66,9 +66,10 @@ export default function RootLayout({
       <head>
         {/* ===== PROGRESSIVE LOADING OPTIMIZATIONS ===== */}
 
-        {/* Preconnect to critical origins for faster resource loading */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* rel="me": identity links to Dico Angelo's verified profiles (same URLs as Person sameAs) */}
+        {PROFILE_ME_LINKS.map((href) => (
+          <link key={href} rel="me" href={href} />
+        ))}
 
         {/* DNS prefetch for third-party services */}
         <link rel="dns-prefetch" href="https://vitals.vercel-insights.com" />

@@ -92,3 +92,16 @@ export const lp4fmArticleJsonLd = {
   sameAs: ["https://openreview.net/forum?id=1E20ig92Zi"],
   about: ["sentence-length dispersion", "burstiness", "prompting", "large language models"],
 };
+
+/**
+ * Verified profile URLs for <link rel="me">. Kept in sync with the Person sameAs list
+ * (arXiv abstract pages are papers, not profiles, so they are not rel="me" targets).
+ */
+export const PROFILE_ME_LINKS = [
+  "https://www.linkedin.com/in/dico-angelo/",
+  "https://x.com/dicoangelo",
+  "https://github.com/Dicoangelo",
+  "https://openreview.net/profile?id=~Dico_Angelo1",
+  "https://orcid.org/0009-0001-6291-7311",
+  "https://scholar.google.com/citations?user=zT3WqY8AAAAJ",
+] as const;
