@@ -60,13 +60,13 @@ export default function QrCardView({ mode = "page", onClose }: QrCardViewProps) 
             />
           </div>
           <div className="min-w-0">
-            <h1 className="text-[17px] font-bold tracking-tight leading-tight truncate">
+            <h1 className="text-[17px] font-bold tracking-tight leading-tight">
               Dico Angelo
             </h1>
-            <p className={`text-[12px] leading-snug truncate ${isLight ? "text-gray-600" : "text-[#9ca3af]"}`}>
+            <p className={`text-[12px] leading-snug ${isLight ? "text-gray-600" : "text-[#cbd5e1]"}`}>
               {CURRENT_ROLE.title} · EZRA
             </p>
-            <p className={`text-[11px] truncate ${isLight ? "text-[#4f46e5]" : "text-[#c084fc]"}`}>
+            <p className={`text-[11px] leading-snug ${isLight ? "text-[#4f46e5]" : "text-[#c084fc]"}`}>
               Metaventions AI · NeurIPS &apos;26 LP4FM
             </p>
           </div>
@@ -199,8 +199,8 @@ export default function QrCardView({ mode = "page", onClose }: QrCardViewProps) 
 
       {/* Footer navigation */}
       <div
-        className={`mt-5 pt-4 border-t flex items-center justify-between text-[12px] ${
-          isLight ? "border-gray-200/80 text-gray-500" : "border-white/[0.08] text-[#9ca3af]"
+        className={`mt-5 pt-4 border-t flex items-center justify-between text-[12px] font-medium ${
+          isLight ? "border-gray-200/80 text-gray-600" : "border-white/[0.10] text-[#cbd5e1]"
         }`}
       >
         {mode === "page" ? (

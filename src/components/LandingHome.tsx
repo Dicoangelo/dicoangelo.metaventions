@@ -39,7 +39,7 @@ const PROOF_TILES = [
   {
     value: "$800M+",
     label: "Shared Pipeline Registered",
-    sub: "Contentsquare · 3-person alliance team",
+    sub: "Contentsquare · 3-person team",
     accent: "#6366f1",
   },
   {
@@ -138,6 +138,7 @@ const ROOM_PHOTOS = [
     caption: "Catalyst Summit",
     meta: "Seattle · 2025",
     unoptimized: false,
+    position: "object-center",
   },
   {
     src: "/gallery/photo-07.webp",
@@ -145,6 +146,7 @@ const ROOM_PHOTOS = [
     caption: "AWS Summit",
     meta: "Los Angeles · 2024",
     unoptimized: false,
+    position: "object-[50%_40%]",
   },
   {
     src: "/gallery/photo-25.webp",
@@ -152,6 +154,7 @@ const ROOM_PHOTOS = [
     caption: "Cayman-Canada Summit",
     meta: "Toronto · 2026",
     unoptimized: true,
+    position: "object-[50%_32%]",
   },
   {
     src: "/gallery/photo-20.webp",
@@ -159,6 +162,7 @@ const ROOM_PHOTOS = [
     caption: "Snowflake World Tour",
     meta: "In the field",
     unoptimized: true,
+    position: "object-[50%_34%]",
   },
   {
     src: "/gallery/photo-27.webp",
@@ -166,6 +170,7 @@ const ROOM_PHOTOS = [
     caption: "Blockchain Futurist",
     meta: "Toronto · 2026",
     unoptimized: true,
+    position: "object-[50%_68%]",
   },
 ];
 
@@ -180,7 +185,7 @@ const FULL_ACCESS_MODULES = [
   },
   {
     title: "240+ Events & Field Gallery",
-    detail: "Searchable 2026 event index, dual photo marquees, and full career timeline.",
+    detail: "Searchable multi-year event index, dual photo marquees, and full career timeline.",
   },
   {
     title: "Full Projects, Clients & Deep Dives",
@@ -362,8 +367,8 @@ export default function LandingHome() {
   }, [showQrModal]);
 
   const surfaceBg = isLight ? "bg-[#fafafa] text-gray-900" : "bg-[#050508] text-[#f3f4f6]";
-  const mutedText = isLight ? "text-gray-600" : "text-[#9ca3af]";
-  const subtleText = isLight ? "text-gray-500" : "text-[#6b7280]";
+  const mutedText = isLight ? "text-gray-600" : "text-[#b8c0ce]";
+  const subtleText = isLight ? "text-gray-600" : "text-[#9ca3af]";
 
   return (
     <div className={`min-h-screen relative overflow-x-clip transition-colors duration-200 ${surfaceBg}`}>
@@ -620,7 +625,7 @@ export default function LandingHome() {
 
       <main id="main-content" tabIndex={-1} className="relative">
         {/* SECTION 1: Executive Hero + 4-Tile Proof Strip */}
-        <section aria-labelledby="landing-hero-title" className="pt-12 sm:pt-16 pb-12 sm:pb-16 px-5 sm:px-6">
+        <section aria-labelledby="landing-hero-title" className="pt-8 sm:pt-14 pb-12 sm:pb-16 px-5 sm:px-6">
           <div className="max-w-5xl mx-auto">
             <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               {/* Left Copy */}
@@ -703,7 +708,7 @@ export default function LandingHome() {
                 </div>
 
                 {/* Quiet Social Strip */}
-                <div className={`mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] font-medium ${subtleText}`}>
+                <div className={`mt-6 sm:mt-7 flex flex-wrap items-center gap-x-3.5 sm:gap-x-5 gap-y-2 text-[12.5px] sm:text-[13px] font-medium ${subtleText}`}>
                   {SOCIAL_LINKS.map((link) => (
                     <a
                       key={link.label}
@@ -908,7 +913,7 @@ export default function LandingHome() {
                   <p className={`mt-2.5 text-[13.5px] leading-relaxed flex-1 ${mutedText}`}>
                     {card.body}
                   </p>
-                  <div className="mt-5 pt-4 border-t border-current/10 flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <div className="mt-5 pt-4 border-t border-current/10 flex flex-wrap items-center gap-x-3 sm:gap-x-4 gap-y-2">
                     {card.links.map((link) =>
                       link.external ? (
                         <a
@@ -986,15 +991,15 @@ export default function LandingHome() {
                       fill
                       unoptimized={photo.unoptimized}
                       sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 200px"
-                      className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                      className={`object-cover ${photo.position} transition-transform duration-500 group-hover:scale-105`}
                     />
                     <div
                       aria-hidden="true"
-                      className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/90 via-black/45 to-transparent"
+                      className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/88 via-black/45 to-transparent"
                     />
                     <div className="absolute inset-x-2.5 bottom-2 text-white">
-                      <p className="text-[11.5px] font-semibold leading-tight truncate">{photo.caption}</p>
-                      <p className="text-[10px] text-white/70 truncate">{photo.meta}</p>
+                      <p className="text-[11px] sm:text-[11.5px] font-semibold leading-tight truncate">{photo.caption}</p>
+                      <p className="text-[10px] text-white/80 truncate">{photo.meta}</p>
                     </div>
                   </button>
                 ))}
@@ -1234,11 +1239,11 @@ export default function LandingHome() {
       {/* Minimal Footer */}
       <footer
         className={`border-t py-8 px-5 sm:px-6 text-[12.5px] ${
-          isLight ? "border-gray-200/80 text-gray-500" : "border-white/[0.06] text-[#6b7280]"
+          isLight ? "border-gray-200/80 text-gray-600" : "border-white/[0.06] text-[#9ca3af]"
         }`}
       >
         <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-          <p>&copy; {new Date().getFullYear()} Dico Angelo · Canadian citizen · Toronto, Canada</p>
+          <p suppressHydrationWarning>&copy; {new Date().getFullYear()} Dico Angelo · Canadian citizen · Toronto, Canada</p>
           <div className="flex flex-wrap items-center gap-4">
             <Link href="/full" className={isLight ? "hover:text-gray-900" : "hover:text-white"}>
               Full Access Mode

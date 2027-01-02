@@ -47,7 +47,7 @@ export default function TLDRBanner() {
             </span>
             <p className={`text-[15.5px] md:text-[16px] leading-relaxed ${isLight ? "text-gray-900" : "text-white"}`}>
               Revenue Technology Manager at EZRA. Independent builder at Metaventions AI.{" "}
-              <span className={isLight ? "text-gray-600" : "text-[#a3a3a3]"}>
+              <span className={isLight ? "text-gray-700" : "text-[#d1d5db]"}>
                 GTM systems, practical AI workflows and adoption are the focus.
               </span>
             </p>

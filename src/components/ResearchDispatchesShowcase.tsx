@@ -53,19 +53,19 @@ const PINFORGE_SPECS = [
 const FEATURED_DISPATCHES = [
   {
     slug: "2026-12-25-seamforge-v03-closing-formal-physical-seam",
-    date: "Dec 25",
+    date: "Dec 25, '26",
     title: "SeamForge: Closing the Formal-to-Physical Seam",
     href: "https://horizon.metaventionsai.com/horizon/2026-12-25-seamforge-v03-closing-formal-physical-seam",
   },
   {
     slug: "2026-12-24-proof-carrying-science-formal-kernels-physical-reality",
-    date: "Dec 24",
+    date: "Dec 24, '26",
     title: "Proof-Carrying Science: Formal Kernels & Physical Reality",
     href: "https://horizon.metaventionsai.com/horizon/2026-12-24-proof-carrying-science-formal-kernels-physical-reality",
   },
   {
     slug: "2026-12-22-cross-silo-compiler-qldpc-cavity-osd-dc-kv-cache",
-    date: "Dec 22",
+    date: "Dec 22, '26",
     title: "Cross-Silo Compiler: qLDPC CavityOSD & KV-Cache",
     href: "https://horizon.metaventionsai.com/horizon/2026-12-22-cross-silo-compiler-qldpc-cavity-osd-dc-kv-cache",
   },
@@ -135,8 +135,8 @@ export default function ResearchDispatchesShowcase({
     };
   }, []);
 
-  const mutedText = isLight ? "text-gray-600" : "text-[#9ca3af]";
-  const subtleText = isLight ? "text-gray-500" : "text-[#8b92a7]";
+  const mutedText = isLight ? "text-gray-600" : "text-[#b8c0ce]";
+  const subtleText = isLight ? "text-gray-600" : "text-[#a1a8bc]";
   const headingText = isLight ? "text-gray-950" : "text-[#f3f4f6]";
   const metricCellSurface = isLight
     ? "bg-slate-50/90 border-indigo-200/60"
@@ -349,7 +349,7 @@ export default function ResearchDispatchesShowcase({
                 PinForge v1.6.0
               </h3>
               <p className={`mt-2 text-[14px] leading-relaxed ${mutedText}`}>
-                CavityOSD C++17 qLDPC decoder compiled with <code className="text-[12.5px]">SEAMFORGE_V03_OPT</code> across <code className="text-[12.5px]">d_Z=d_X=6/10/11</code> codes, paired with a 7B Triton/MLX KV-cache engine.
+                High-throughput qLDPC decoder and custom 7B inference KV-cache engine tuned for deterministic, low-latency execution across Apple Silicon and GPU kernels.
               </p>
 
               {/* Tabular-nums Metrics */}
@@ -612,7 +612,7 @@ export default function ResearchDispatchesShowcase({
                     17 MCP
                   </p>
                   <p className={`mt-1 text-[11px] leading-snug ${subtleText}`}>
-                    Tools + 3 prompts · 97/97 live
+                    Tools + 3 prompts (97/97)
                   </p>
                 </div>
               </div>

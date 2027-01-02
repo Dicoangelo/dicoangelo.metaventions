@@ -40,16 +40,18 @@ export default function Hero() {
 
   return (
     <section id="hero" className="pt-20 pb-16 px-6 relative overflow-hidden min-h-[78vh] flex flex-col justify-center">
-      {/* Hero Background Image (softly masked to remove hard edges/seams) */}
-      <div
-        className="absolute inset-0 -z-30 [mask-image:radial-gradient(ellipse_72%_64%_at_50%_46%,black_15%,transparent_100%)]"
-        style={{
-          backgroundImage: 'url(/hero-bg-v2.png)',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          opacity: isLight ? 0.14 : 0.34,
-        }}
-      />
+      {/* Hero Background Image (dark mode only to avoid vertical shadow seam on light backgrounds) */}
+      {!isLight && (
+        <div
+          className="absolute inset-0 -z-30 [mask-image:radial-gradient(ellipse_72%_64%_at_50%_46%,black_15%,transparent_100%)]"
+          style={{
+            backgroundImage: 'url(/hero-bg-v2.png)',
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            opacity: 0.3,
+          }}
+        />
+      )}
 
       {/* Animated 3D Background - slowest parallax layer */}
       <div

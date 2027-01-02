@@ -23,7 +23,13 @@ export default function CardPageClient() {
         }}
       />
 
-      <div className="fixed top-4 right-4 z-20">
+      <div
+        className={`fixed top-4 right-4 z-20 rounded-2xl border backdrop-blur-md transition-colors ${
+          isLight
+            ? "bg-white/90 border-gray-200/90 text-gray-700 shadow-xs"
+            : "bg-[#10111B]/85 border-white/[0.14] text-[#e5e7eb] shadow-lg"
+        }`}
+      >
         <ThemeToggle />
       </div>
 

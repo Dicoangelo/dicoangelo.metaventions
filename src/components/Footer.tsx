@@ -219,11 +219,11 @@ export default function Footer({ isLight }: FooterProps) {
         {/* Bottom Bar */}
         <div
           className={`pt-6 border-t flex flex-col md:flex-row justify-between items-start md:items-center gap-4 text-[12px] ${
-            isLight ? "border-gray-200/80 text-gray-500" : "border-white/[0.06] text-[#737373]"
+            isLight ? "border-gray-200/80 text-gray-600" : "border-white/[0.06] text-[#9ca3af]"
           }`}
         >
           <div className="flex flex-col md:flex-row gap-2 md:gap-3 md:items-center">
-            <span>&copy; {currentYear} Dico Angelo. All rights reserved.</span>
+            <span suppressHydrationWarning>&copy; {currentYear} Dico Angelo. All rights reserved.</span>
             <span aria-hidden="true" className={`hidden md:inline ${isLight ? "text-gray-300" : "text-[#404040]"}`}>
               ·
             </span>
